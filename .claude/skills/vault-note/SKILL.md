@@ -105,7 +105,7 @@ updated: YYYY-MM-DD
 - **Body**: Summary callout, Implementation Steps (numbered, with file paths), Task Breakdown, Quality Gates, Deployment Notes
 - **When to create**: After spec is approved and implementation plan is generated
 
-### PRD Requirement (`neurogenesis-vault/prd/requirements/`)
+### PRD Requirement (`neurogenesis-vault/prd/`)
 ```yaml
 type: requirement
 status: planned | active | complete
@@ -117,9 +117,9 @@ updated: YYYY-MM-DD
 - **Body**: Summary callout, User stories, Acceptance criteria, Technical notes
 - **When to create**: New product requirement identified
 
-### AI Tooling (`neurogenesis-vault/ai-tooling/`)
+### Tool (`neurogenesis-vault/tools/`)
 ```yaml
-type: ai-tooling
+type: tool
 tool: claude-code | codex | gemini | cross-tool
 category: overview | agent | command | rule | skill | hook | template | plugin | mcp-server | workflow | infrastructure
 scope: project | home | both
@@ -144,8 +144,8 @@ When creating a new note, add a row to the relevant `_index.md`:
 - `neurogenesis-vault/codemap/_index.md`
 - `neurogenesis-vault/specifications/_index.md`
 - `neurogenesis-vault/plans/_index.md`
-- `neurogenesis-vault/prd/requirements/_index.md`
-- `neurogenesis-vault/ai-tooling/_index.md`
+- `neurogenesis-vault/prd/_index.md`
+- `neurogenesis-vault/tools/_index.md`
 - `neurogenesis-vault/backlog/_index.md`
 
 ## Rules
