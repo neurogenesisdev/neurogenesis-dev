@@ -20,7 +20,7 @@ Astro 5 blog on Cloudflare Pages — clean minimal dark design (Linear/Vercel/Ra
 | `npm run typecheck` | tsc --noEmit |
 | `npm run lint` | eslint src/ |
 | `npm run lint:fix` | eslint src/ --fix |
-| `npx astro check` | Astro diagnostics (template types, missing imports) |
+| `npm run check` | Astro diagnostics (template types, missing imports) |
 | `npm run deploy:staging` | Build + deploy to staging |
 | `npm run deploy` | Build + deploy to production |
 
@@ -57,8 +57,8 @@ Astro 5 blog on Cloudflare Pages — clean minimal dark design (Linear/Vercel/Ra
 ```
 neurogenesis-blog/
 ├── astro.config.mjs          # MDX, Tailwind, sitemap, Cloudflare adapter, shiki
-├── content.config.ts         # Content collection schemas (blog, projects)
 ├── src/
+│   ├── content.config.ts     # Content collection schemas (blog, projects)
 │   ├── components/           # Astro components (.astro)
 │   ├── layouts/              # BaseLayout, PostLayout
 │   ├── pages/                # File-based routing

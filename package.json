@@ -1,0 +1,33 @@
+{
+  "name": "neurogenesis-blog",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "check": "astro check",
+    "deploy:staging": "astro build && wrangler pages deploy dist --project-name neurogenesis-blog --branch staging",
+    "deploy": "astro build && wrangler pages deploy dist --project-name neurogenesis-blog --branch main"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^5.0.3",
+    "@astrojs/sitemap": "^3.7.2",
+    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/vite": "^4.2.2",
+    "astro": "^6.1.1",
+    "tailwindcss": "^4.2.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.8",
+    "eslint": "^10.1.0",
+    "eslint-plugin-astro": "^1.6.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.2",
+    "wrangler": "^4.78.0"
+  }
+}
