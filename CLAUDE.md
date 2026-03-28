@@ -41,8 +41,8 @@ Astro 5 blog on Cloudflare Pages — clean minimal dark design (Linear/Vercel/Ra
 
 | Document | Location |
 |----------|----------|
-| Architecture | `docs/architecture.md` |
-| Build plan | `docs/plan.md` |
+| Architecture | `neurogenesis-vault/plans/architecture.md` |
+| Build plan | `neurogenesis-vault/plans/build-plan.md` |
 | Knowledge vault | `neurogenesis-vault/` (Obsidian vault) |
 | Vault navigation | `neurogenesis-vault/CLAUDE.md` |
 | Sessions | `neurogenesis-vault/sessions/` |
@@ -68,7 +68,6 @@ neurogenesis-blog/
 │   ├── blog/                 # MDX blog posts
 │   └── projects/             # Project entries (YAML)
 ├── public/                   # Static assets, fonts
-├── docs/                     # Architecture, build plan
 ├── neurogenesis-vault/       # Obsidian knowledge vault
 └── tools/                    # Review runner scripts
 ```
