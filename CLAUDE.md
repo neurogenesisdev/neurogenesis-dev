@@ -41,7 +41,6 @@ Astro 5 blog on Cloudflare Pages — clean minimal dark design (Linear/Vercel/Ra
 
 | Document | Location |
 |----------|----------|
-| Architecture | `neurogenesis-vault/plans/architecture.md` |
 | Build plan | `neurogenesis-vault/plans/build-plan.md` |
 | Knowledge vault | `neurogenesis-vault/` (Obsidian vault) |
 | Vault navigation | `neurogenesis-vault/CLAUDE.md` |

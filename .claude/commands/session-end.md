@@ -50,7 +50,7 @@ Report the failures clearly and stop. Do not proceed to documentation or commits
 
 4. **Backlog**: Update `neurogenesis-vault/backlog/` — update relevant item notes and `_index.md`.
 
-5. **Architecture doc** (`docs/architecture.md`): Only update if structural changes were made (new pages, new components, config changes).
+5. **Codemap**: If structural changes were made (new pages, components, config), flag stale codemap notes in `neurogenesis-vault/codemap/`.
 
 6. **Flag stale codemap notes**: Cross-reference modified source files against codemap notes:
    a. Run `git diff --name-status HEAD` to get changed files.

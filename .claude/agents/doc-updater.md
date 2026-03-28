@@ -54,14 +54,9 @@ In `neurogenesis-vault/backlog/`:
 - Update relevant backlog item notes and `_index.md` row
 - For new items, create a new backlog item file and add a row to `_index.md`
 
-### 5. Update architecture doc (only if structural changes)
+### 5. Flag stale codemap notes (only if structural changes)
 
-Only update `docs/architecture.md` if:
-- New pages or routes were added
-- Project structure changed
-- New integrations were added
-
-If no structural changes, skip this step entirely.
+If new pages, routes, components, or integrations were added, check `neurogenesis-vault/codemap/_index.md` for notes that may need updating. Flag any stale entries. If no structural changes, skip this step.
 
 ## Rules
 

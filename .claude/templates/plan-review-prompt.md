@@ -6,7 +6,7 @@ You are **{{REVIEWER_ID}}**, reviewing an implementation plan for the Neurogenes
 
 1. Read the plan file at: `{{PLAN_FILE_PATH}}`
 2. Read the root `CLAUDE.md` for project conventions and constraints.
-3. Read `docs/architecture.md` for the current project architecture.
+3. Read `neurogenesis-vault/codemap/_index.md` for the current project structure (if it exists).
 4. Evaluate the plan against these 8 criteria:
    - **Correctness**: Will the plan achieve its stated goals? Are there logical errors?
    - **Security**: Does the plan introduce security vulnerabilities or violate security constraints?

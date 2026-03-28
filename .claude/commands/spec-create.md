@@ -6,7 +6,7 @@ Argument: $ARGUMENTS (required — feature description or PRD requirement note n
 
 1. Read root `CLAUDE.md` for project constraints.
 2. Read `neurogenesis-vault/prd/requirements/_index.md`, identify the matching requirement note by keyword, and read it. If `$ARGUMENTS` contains a specific requirement filename, read that note directly.
-3. Read `docs/architecture.md` for current project structure.
+3. Read `neurogenesis-vault/codemap/_index.md` for current project structure (if it exists).
 4. Read `neurogenesis-vault/features/_index.md` — identify related feature notes. Read the summary callout of any related features.
 5. Read `neurogenesis-vault/specifications/_index.md` — check for existing specs on this topic to avoid duplicates. If a spec already exists, inform the user and ask whether to create a new one or update the existing one.
 6. Read `neurogenesis-vault/lessons/_index.md` — check for lessons related to this feature area.
