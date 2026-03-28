@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => data.published);
+  const tagMap = new Map<string, CollectionEntry<'blog'>[]>();
+
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      if (!tagMap.has(tag)) tagMap.set(tag, []);
+      tagMap.get(tag)!.push(post);
+    }
+  }
+
+  return [...tagMap.entries()].map(([tag, tagPosts]) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: tagPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`Posts tagged '${tag}'`} description={`All posts tagged with ${tag} on neurogenesis.dev`}>
+  <div class="max-w-prose mx-auto px-4 py-12">
+    <h1 class="text-3xl font-semibold text-heading">
+      Posts tagged <span class="text-accent">'{tag}'</span>
+    </h1>
+    <p class="mt-2 text-muted">
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+    </p>
+
+    <div class="mt-8 space-y-4">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+
+    <div class="mt-8">
+      <a href="/tags" class="text-sm text-muted hover:text-accent transition-colors duration-150">
+        ← All tags
+      </a>
+    </div>
+  </div>
+</BaseLayout>

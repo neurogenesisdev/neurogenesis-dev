@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = await getCollection('blog', ({ data }) => data.published);
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+
+const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title="Tags" description="Browse posts by tag on neurogenesis.dev">
+  <div class="max-w-prose mx-auto px-4 py-12">
+    <h1 class="text-3xl font-semibold text-heading">Tags</h1>
+
+    {sortedTags.length > 0 ? (
+      <div class="mt-8 flex flex-wrap gap-3">
+        {sortedTags.map(([tag, count]) => (
+          <a
+            href={`/tags/${tag}`}
+            class="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm text-muted hover:text-accent hover:border-card-hover transition-colors duration-150"
+          >
+            {tag}
+            <span class="text-xs opacity-60">({count})</span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p class="mt-8 text-muted italic">No tags yet.</p>
+    )}
+  </div>
+</BaseLayout>
