@@ -1,0 +1,25 @@
+---
+interface Props {
+  tags: string[];
+  linkable?: boolean;
+}
+
+const { tags, linkable = false } = Astro.props;
+---
+
+<div class="flex flex-wrap gap-2">
+  {tags.map((tag) =>
+    linkable ? (
+      <a
+        href={`/tags/${tag}`}
+        class="text-xs text-muted bg-card px-2 py-0.5 rounded hover:text-accent transition-colors duration-150"
+      >
+        {tag}
+      </a>
+    ) : (
+      <span class="text-xs text-muted bg-card px-2 py-0.5 rounded">
+        {tag}
+      </span>
+    )
+  )}
+</div>
