@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TagList from './TagList.astro';
+import { formatDate, readingTime } from '../lib/utils';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+---
+
+<a
+  href={`/blog/${post.id}`}
+  class="group block border border-border rounded-lg p-5 transition-all duration-150 hover:border-card-hover hover:-translate-y-0.5"
+>
+  <h3 class="text-lg font-semibold text-heading group-hover:text-accent transition-colors duration-150">
+    {post.data.title}
+  </h3>
+  <div class="mt-1 flex items-center gap-2 text-sm text-muted">
+    <time datetime={post.data.date.toISOString()}>
+      {formatDate(post.data.date)}
+    </time>
+    <span aria-hidden="true">&middot;</span>
+    <span>{readingTime(post.body)}</span>
+  </div>
+  <p class="mt-2 text-body line-clamp-2">{post.data.excerpt}</p>
+  {post.data.tags.length > 0 && (
+    <div class="mt-3">
+      <TagList tags={post.data.tags} />
+    </div>
+  )}
+</a>
