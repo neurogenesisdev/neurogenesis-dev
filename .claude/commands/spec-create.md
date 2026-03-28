@@ -36,6 +36,7 @@ Synthesize research into a specification note:
 7. **Dependencies**: Prerequisites, deployment order.
 8. **Research Findings**: Summarize each researcher's report.
 9. **Related**: Wikilinks to relevant features, existing specs.
+10. **Key Decisions**: List any non-trivial architectural or design decisions made during spec authoring. For each, note the decision, the choice made, and brief rationale. Flag any that warrant a standalone ADR in `neurogenesis-vault/decisions/`.
 
 Present draft to user: "Write this spec to `neurogenesis-vault/specifications/{kebab-case-name}.md`? (yes / edit first / cancel)"
 

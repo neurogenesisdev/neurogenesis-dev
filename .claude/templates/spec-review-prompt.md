@@ -21,6 +21,7 @@ You are **{{REVIEWER_ID}}**, reviewing a specification for the Neurogenesis Blog
    - **Security**: Does the spec introduce security concerns? Are data handling considerations addressed?
    - **Testability**: Can a developer write tests directly from the acceptance criteria without ambiguity?
    - **Convention compliance**: Does the spec follow established patterns from CLAUDE.md?
+   - **Decision tracking**: Does the spec identify key architectural decisions that should be recorded as ADRs? Are trade-offs documented?
 
 {{ITERATION_CONTEXT}}
 

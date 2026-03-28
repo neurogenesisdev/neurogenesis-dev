@@ -50,4 +50,5 @@ Concrete suggestions, max 5 bullets.
 - **Pages**: `src/pages/**/*.astro`
 - **Utilities**: `src/lib/*.ts`
 - **Root conventions**: `CLAUDE.md`
-- **Vault indexes**: `neurogenesis-vault/{features,lessons,specifications}/_index.md`
+- **Vault indexes**: `neurogenesis-vault/{features,lessons,specifications,tools,decisions}/_index.md`
+- **PRD chapters**: `neurogenesis-vault/prd/_index.md`

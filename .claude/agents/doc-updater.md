@@ -58,6 +58,10 @@ In `neurogenesis-vault/backlog/`:
 
 If new pages, routes, components, or integrations were added, check `neurogenesis-vault/codemap/_index.md` for notes that may need updating. Flag any stale entries. If no structural changes, skip this step.
 
+### 6. Create decision notes (if flagged)
+
+If the session summary mentions architectural decisions, create ADR notes in `neurogenesis-vault/decisions/` using the vault-note skill schema. Add rows to `neurogenesis-vault/decisions/_index.md`.
+
 ## Rules
 
 - **Match existing format exactly** — look at the last 2-3 entries and replicate their structure

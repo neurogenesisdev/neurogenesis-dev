@@ -58,7 +58,9 @@ Report the failures clearly and stop. Do not proceed to documentation or commits
    c. For each changed file, use Grep for `path: {file-path}` in `neurogenesis-vault/codemap/`. If matched, set `stale: true` in frontmatter.
    d. Report flagged notes or "(No codemap notes flagged)".
 
-7. **Lesson check** (optional): If this session involved 30+ min debugging with non-obvious root cause, an incident, or a non-obvious constraint discovered, ask:
+7. **Decision check**: Review the session's key decisions. If any non-trivial architectural decisions were made (tech selection, pattern adoption, significant design choices), ask whether to create ADR note(s) in `neurogenesis-vault/decisions/`.
+
+8. **Lesson check** (optional): If this session involved 30+ min debugging with non-obvious root cause, an incident, or a non-obvious constraint discovered, ask:
    ```
    ### Lesson candidate detected
    This session involved [brief description].

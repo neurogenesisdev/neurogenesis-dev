@@ -16,6 +16,7 @@ You are **{{REVIEWER_ID}}**, reviewing an implementation plan for the Neurogenes
    - **Content schema impact**: If content collections change, are migration steps included?
    - **Deployment coordination**: Does the plan account for Cloudflare Pages deployment?
    - **Dependency risk**: Does the plan add new dependencies or rely on unstable/unverified tools?
+   - **Decision tracking**: Does the plan identify architectural decisions that should be recorded as ADRs? Are alternatives and trade-offs noted?
 
 {{ITERATION_CONTEXT}}
 

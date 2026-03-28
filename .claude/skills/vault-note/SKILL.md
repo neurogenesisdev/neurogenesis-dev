@@ -66,7 +66,7 @@ date: YYYY-MM-DD
 ```yaml
 type: file
 path: src/components/Header.astro
-language: typescript | astro
+language: typescript | astro | javascript | css
 role: component | layout | page | utility | config | style
 features:
   - "[[feature-name]]"
@@ -76,7 +76,7 @@ updated: YYYY-MM-DD
 - **Filename**: Mirror source path in kebab-case, strip `src/` prefix. E.g., `components-header.md`, `layouts-base-layout.md`
 - **Body**: Summary callout, Key Responsibilities (3-5 bullets), External Interactions, Important Patterns
 - **When to create**: Source file has significant logic (components, layouts, utilities)
-- **When NOT to create**: Boilerplate, auto-generated, config files, trivial re-exports
+- **When NOT to create**: Boilerplate, auto-generated, or trivial config files (significant configs like astro.config.mjs and content.config.ts are allowed)
 
 ### Specification (`neurogenesis-vault/specifications/`)
 ```yaml

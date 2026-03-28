@@ -48,6 +48,9 @@ Astro 5 blog on Cloudflare Pages — clean minimal dark design (Linear/Vercel/Ra
 | Lessons | `neurogenesis-vault/lessons/` |
 | Features | `neurogenesis-vault/features/` |
 | Specifications | `neurogenesis-vault/specifications/` |
+| Tools | `neurogenesis-vault/tools/` |
+| Decisions | `neurogenesis-vault/decisions/` |
+| Codemap | `neurogenesis-vault/codemap/` |
 | Backlog | `neurogenesis-vault/backlog/_index.md` |
 | PRD | `neurogenesis-vault/prd/_index.md` |
 
@@ -68,5 +71,12 @@ neurogenesis-blog/
 │   └── projects/             # Project entries (YAML)
 ├── public/                   # Static assets, fonts
 ├── neurogenesis-vault/       # Obsidian knowledge vault
+│   ├── prd/                  # Product requirements (flat chapters 01-12)
+│   ├── features/             # Feature documentation
+│   ├── codemap/              # Per-file source documentation
+│   ├── tools/                # AI tooling notes (Claude Code, Codex, Gemini)
+│   ├── decisions/            # Architecture Decision Records
+│   ├── _templates/           # Templater templates for Obsidian
+│   └── *.base                # Obsidian Bases dashboards
 └── tools/                    # Review runner scripts
 ```

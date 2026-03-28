@@ -85,11 +85,12 @@ Display structured results with agreed/codex-only/gemini-only findings. Omit emp
 
 If human approves patch: save snapshot, apply changes, generate iteration context, re-invoke (back to Step 2).
 
-## Step 7: Lessons learned
+## Step 7: Lessons & decisions
 
 For each `major`+ finding addressed across iterations:
 1. Draft candidate CLAUDE.md rule → present individually → if approved, delegate to doc-updater
 2. Check for vault lesson candidates → present individually → if approved, run `/vault-insight`
+3. Any architectural decisions in this review worth an ADR? If so, create in `neurogenesis-vault/decisions/` using vault-note skill schema.
 
 ## Step 8: Post-review status update
 

@@ -25,6 +25,8 @@ You explore the neurogenesis-blog project to answer questions about code pattern
 - **Project entries**: `content/projects/*.yaml`
 - **Utilities**: `src/lib/*.ts`
 - **Root conventions**: `CLAUDE.md`
+- **Vault indexes**: `neurogenesis-vault/{features,lessons,specifications,tools,decisions,prd}/_index.md`
+- **Vault navigation**: `neurogenesis-vault/CLAUDE.md`
 
 ## Rules
 

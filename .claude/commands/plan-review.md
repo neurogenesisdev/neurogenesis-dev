@@ -73,8 +73,9 @@ If human approves: save snapshot, apply changes, generate iteration context, re-
 
 **Convergence guard:** If dedup keys identical between iterations, stop early.
 
-## Step 7: Lessons learned
+## Step 7: Lessons & decisions
 
 For each `major`+ addressed finding:
 1. Draft CLAUDE.md rule candidate → present individually → if approved, delegate to doc-updater
 2. Check for vault lesson candidates → present individually → if approved, run `/vault-insight`
+3. Any architectural decisions in this plan worth an ADR? If so, create in `neurogenesis-vault/decisions/` using vault-note skill schema.
