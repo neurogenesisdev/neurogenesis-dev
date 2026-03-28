@@ -78,3 +78,31 @@ body {
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
 }
+
+/* ── Anchor links on headings ─────────────────── */
+
+.anchor-link {
+  position: absolute;
+  left: -1.5em;
+  opacity: 0;
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.anchor-link:hover {
+  color: var(--color-accent);
+}
+
+*:hover > .anchor-link,
+.anchor-link:focus {
+  opacity: 1;
+}
+
+.prose :where(h2, h3, h4) {
+  position: relative;
+}
+
+.anchor-icon {
+  font-size: 0.85em;
+}
