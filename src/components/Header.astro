@@ -1,0 +1,31 @@
+---
+import { SITE, NAV_LINKS } from '../lib/constants';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-sm">
+  <nav class="max-w-prose mx-auto flex items-center justify-between px-4 h-14">
+    <a
+      href="/"
+      class="text-heading font-semibold hover:text-accent transition-colors duration-150"
+    >
+      {SITE.name}
+    </a>
+    <div class="flex items-center gap-6">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'text-sm py-2 transition-colors duration-150',
+            pathname === link.href || pathname.startsWith(link.href + '/')
+              ? 'text-heading font-medium'
+              : 'text-muted hover:text-heading',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
