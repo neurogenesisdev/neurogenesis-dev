@@ -54,7 +54,8 @@ const formId = import.meta.env.PUBLIC_CONVERTKIT_FORM_ID;
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = new FormData(form).get('email_address') as string;
-        const button = form.querySelector('button')!;
+        const button = form.querySelector('button');
+        if (!button) return;
 
         button.disabled = true;
         button.textContent = 'Subscribing...';
