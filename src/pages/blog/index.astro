@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const posts = (await getCollection('blog', ({ data }) => data.published))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title="Blog" description="All blog posts on neurogenesis.dev">
+  <div class="max-w-prose mx-auto px-4 py-12">
+    <h1 class="text-3xl font-semibold text-heading">Blog</h1>
+    <p class="mt-2 text-muted">Thoughts on software engineering, science, and building in public.</p>
+
+    {posts.length > 0 ? (
+      <div class="mt-8 space-y-4">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+    ) : (
+      <p class="mt-8 text-muted italic">No posts yet. Check back soon.</p>
+    )}
+  </div>
+</BaseLayout>

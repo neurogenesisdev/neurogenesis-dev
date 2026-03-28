@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import Callout from '../../components/Callout.astro';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  const publishedPosts = allPosts
+    .filter((p) => p.data.published)
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  // Dev: generate routes for all posts (draft preview)
+  // Prod: only published posts get routes
+  const routePosts = import.meta.env.DEV ? allPosts : publishedPosts;
+
+  return routePosts.map((post) => {
+    const pubIndex = publishedPosts.findIndex((p) => p.id === post.id);
+    const prev = pubIndex >= 0 ? publishedPosts[pubIndex + 1] : undefined;
+    const next = pubIndex >= 0 ? publishedPosts[pubIndex - 1] : undefined;
+
+    return {
+      params: { slug: post.id },
+      props: {
+        entry: post,
+        prevPost: prev ? { slug: prev.id, title: prev.data.title } : undefined,
+        nextPost: next ? { slug: next.id, title: next.data.title } : undefined,
+      },
+    };
+  });
+}
+
+const { entry, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<PostLayout entry={entry} headings={headings} prevPost={prevPost} nextPost={nextPost}>
+  <Content components={{ Callout }} />
+</PostLayout>
