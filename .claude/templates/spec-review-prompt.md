@@ -8,10 +8,14 @@ You are **{{REVIEWER_ID}}**, reviewing a specification for the Neurogenesis Blog
 2. Read the root `CLAUDE.md` for project conventions and constraints.
 3. Read `docs/architecture.md` for the current project architecture.
 4. If the spec's `prd_section` references a requirement note, read it from `neurogenesis-vault/prd/requirements/`. If `prd_section` is empty or "N/A", skip the PRD-faithfulness check and note it was skipped.
-5. Evaluate the specification against these 8 criteria:
+5. **Determine the document type** before evaluating. Check the document's header or metadata for classification:
+   - **PRD (Product Requirements Document)**: Defines *what* to build — features, acceptance criteria, scope, brand, and audience. Does NOT need file/component mapping, implementation phasing, or decomposition into smaller specs. Those belong in the implementation plan. Do NOT penalize a PRD for lacking implementation details.
+   - **Implementation Spec**: Defines *how* to build a specific feature slice — file mapping, component boundaries, dependencies, sequencing. Evaluate fully against all criteria below.
+   - If unclear, infer from content: if it covers the full product scope with feature-area requirements and acceptance criteria but no file paths, it's a PRD.
+6. Evaluate the specification against these 8 criteria (applying document-type awareness from above):
    - **Completeness**: Are all acceptance criteria testable? Are edge cases covered? Are error scenarios specified?
-   - **Scope appropriateness**: Is the spec focused enough for a single implementation cycle? Is anything missing that would block implementation?
-   - **Component boundaries**: Are affected files and components clearly identified?
+   - **Scope appropriateness**: For implementation specs: is it focused enough for a single cycle? For PRDs: is the overall scope well-defined and internally consistent? (A PRD covering 20-30 requirements is normal — it will be decomposed into implementation specs later.)
+   - **Component boundaries**: For implementation specs: are affected files and components clearly identified? For PRDs: skip this criterion.
    - **Dependency accuracy**: Are all prerequisites identified? Are deployment requirements noted?
    - **Content schema impact**: If content collections are affected, are Zod schema changes specified?
    - **Security**: Does the spec introduce security concerns? Are data handling considerations addressed?
