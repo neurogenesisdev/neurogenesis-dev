@@ -1,0 +1,35 @@
+---
+interface Props {
+  prevPost?: { slug: string; title: string };
+  nextPost?: { slug: string; title: string };
+}
+
+const { prevPost, nextPost } = Astro.props;
+
+const show = prevPost || nextPost;
+---
+
+{show && (
+  <nav class="mt-8 flex items-start justify-between gap-4 border-t border-border pt-8" aria-label="Previous and next posts">
+    <div class="flex-1">
+      {prevPost && (
+        <a href={`/blog/${prevPost.slug}`} class="group block">
+          <span class="text-xs uppercase tracking-wider text-muted">← Previous</span>
+          <span class="mt-1 block text-sm text-heading group-hover:text-accent transition-colors duration-150">
+            {prevPost.title}
+          </span>
+        </a>
+      )}
+    </div>
+    <div class="flex-1 text-right">
+      {nextPost && (
+        <a href={`/blog/${nextPost.slug}`} class="group block">
+          <span class="text-xs uppercase tracking-wider text-muted">Next →</span>
+          <span class="mt-1 block text-sm text-heading group-hover:text-accent transition-colors duration-150">
+            {nextPost.title}
+          </span>
+        </a>
+      )}
+    </div>
+  </nav>
+)}

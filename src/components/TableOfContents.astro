@@ -1,0 +1,30 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+
+const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = filteredHeadings.length >= 2;
+---
+
+{showToc && (
+  <nav class="mb-8 rounded-lg border border-border bg-card p-4" aria-label="Table of contents">
+    <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">On this page</h2>
+    <ul class="space-y-1.5 text-sm">
+      {filteredHeadings.map((heading) => (
+        <li class:list={[heading.depth === 3 && 'ml-4']}>
+          <a
+            href={`#${heading.slug}`}
+            class="text-muted hover:text-accent transition-colors duration-150"
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
