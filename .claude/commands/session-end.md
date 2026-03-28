@@ -1,0 +1,82 @@
+Complete the current development session with quality gates, documentation, and commit preparation.
+
+Argument: $ARGUMENTS (required — brief summary of what was accomplished this session)
+
+## Steps
+
+### 1. Check for changes
+
+Run `git status --short` to identify what files have changed.
+
+### 2. Run quality gates
+
+Run the quality gates using `lint:fix` (not `lint`) to auto-fix what's possible:
+
+```bash
+npm run typecheck && npm run lint:fix && npx astro check && npm run build
+```
+
+### 3. Show lint:fix changes (if any)
+
+After running `lint:fix`, check if it modified any files:
+
+```bash
+git diff --stat
+```
+
+If `lint:fix` changed files, show the diff so the user can inspect what was auto-fixed.
+
+### 4. If quality gates FAIL → STOP
+
+Report the failures clearly and stop. Do not proceed to documentation or commits.
+
+### 5. If quality gates PASS → Update documentation
+
+1. **Create vault session note**: Determine the next session number:
+   ```bash
+   ls neurogenesis-vault/sessions/session-*.md | sort | tail -1
+   ```
+   Extract NNN from the filename, increment by 1. If no session files exist, start at 001.
+
+   Create `neurogenesis-vault/sessions/session-NNN-brief-slug.md` using the `vault-note` skill schema:
+   - `projects`: `[blog]`
+   - `features`: wikilinks to relevant feature notes
+   - `date`: today's date
+   - Body: Summary callout, What was done, Key decisions, Files modified, Quality gates
+
+2. **Update feature notes**: If a feature note exists in `neurogenesis-vault/features/` for work done this session, update its Key Files section and `updated` date.
+
+3. **Update vault indexes**: Add rows to `neurogenesis-vault/sessions/_index.md` and `neurogenesis-vault/features/_index.md` if new notes were added.
+
+4. **Backlog**: Update `neurogenesis-vault/backlog/` — update relevant item notes and `_index.md`.
+
+5. **Architecture doc** (`docs/architecture.md`): Only update if structural changes were made (new pages, new components, config changes).
+
+6. **Flag stale codemap notes**: Cross-reference modified source files against codemap notes:
+   a. Run `git diff --name-status HEAD` to get changed files.
+   b. Filter to files under `src/` — skip config, content, docs, vault files.
+   c. For each changed file, use Grep for `path: {file-path}` in `neurogenesis-vault/codemap/`. If matched, set `stale: true` in frontmatter.
+   d. Report flagged notes or "(No codemap notes flagged)".
+
+7. **Lesson check** (optional): If this session involved 30+ min debugging with non-obvious root cause, an incident, or a non-obvious constraint discovered, ask:
+   ```
+   ### Lesson candidate detected
+   This session involved [brief description].
+   Create a lesson note? (yes / skip)
+   ```
+
+### 6. Show commit preparation
+
+Display:
+```
+## Session Complete
+
+### Changes ({N} files changed)
+Suggested commit message:
+> {concise message describing the changes}
+
+### Ready to commit?
+Confirm and I'll create the commit.
+```
+
+**IMPORTANT**: Do NOT auto-commit. Wait for explicit user confirmation.

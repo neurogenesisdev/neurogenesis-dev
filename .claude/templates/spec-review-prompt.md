@@ -1,0 +1,43 @@
+# Spec Review Task
+
+You are **{{REVIEWER_ID}}**, reviewing a specification for the Neurogenesis Blog project.
+
+## Instructions
+
+1. Read the specification file at: `{{PLAN_FILE_PATH}}`
+2. Read the root `CLAUDE.md` for project conventions and constraints.
+3. Read `docs/architecture.md` for the current project architecture.
+4. If the spec's `prd_section` references a requirement note, read it from `neurogenesis-vault/prd/requirements/`. If `prd_section` is empty or "N/A", skip the PRD-faithfulness check and note it was skipped.
+5. Evaluate the specification against these 8 criteria:
+   - **Completeness**: Are all acceptance criteria testable? Are edge cases covered? Are error scenarios specified?
+   - **Scope appropriateness**: Is the spec focused enough for a single implementation cycle? Is anything missing that would block implementation?
+   - **Component boundaries**: Are affected files and components clearly identified?
+   - **Dependency accuracy**: Are all prerequisites identified? Are deployment requirements noted?
+   - **Content schema impact**: If content collections are affected, are Zod schema changes specified?
+   - **Security**: Does the spec introduce security concerns? Are data handling considerations addressed?
+   - **Testability**: Can a developer write tests directly from the acceptance criteria without ambiguity?
+   - **Convention compliance**: Does the spec follow established patterns from CLAUDE.md?
+
+{{ITERATION_CONTEXT}}
+
+## Verdict Rules
+
+- **PASS** — No findings, or `info`-only findings.
+- **PASS_WITH_EDITS** — Has `major` or `minor` findings, but no `critical` findings.
+- **BLOCK** — At least one `critical` finding, OR you cannot complete the review (explain in `summary`).
+
+You must NEVER return a verdict of `ERROR`. If you encounter a problem reviewing, use `BLOCK` and explain in `summary`.
+
+## Finding Requirements
+
+- `plan_section` is **required** for all findings. If a finding applies globally rather than to a specific section, use `"global"` as the `plan_section` value.
+- Use sequential IDs: F1, F2, F3, etc.
+- Be specific in `description` and `recommendation` — vague findings are not actionable.
+
+## OUTPUT RULES
+
+**Your entire response must be a single JSON object. Do not include any text before or after the JSON. Do not wrap it in markdown code fences. Do not add explanation. If you cannot complete the review for any reason, output a JSON object with `"verdict": "BLOCK"` and explain in `"summary"`.**
+
+Output this exact JSON structure:
+
+{"verdict":"PASS | PASS_WITH_EDITS | BLOCK","reviewer":"{{REVIEWER_ID}}","summary":"1-2 sentence assessment","findings":[{"id":"F1","severity":"critical | major | minor | info","category":"architecture | security | performance | correctness | convention | missing-requirement | scope-creep | dependency-risk","description":"What the issue is","recommendation":"What should change","plan_section":"Which section this applies to (use 'global' if not section-specific)"}]}

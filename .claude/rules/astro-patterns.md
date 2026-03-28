@@ -1,0 +1,12 @@
+---
+globs: "src/**/*.astro"
+---
+- Zero client JS by default — use Astro components, not React/Vue
+- Interactive features: Astro islands with explicit `client:*` directives only when needed
+- Active link detection: `Astro.url.pathname` (build-time, no client JS)
+- Content collections for all structured data (blog posts, projects)
+- Typed frontmatter via Zod schemas in `content.config.ts`
+- `getCollection()` / `getEntry()` for content access — never raw file reads
+- View Transitions for SPA-feel navigation: `transition:animate` on elements
+- Keep component props typed with TypeScript interfaces
+- Prefer `.astro` components over framework components for static content

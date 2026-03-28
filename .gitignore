@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Astro
+.astro/
+
+# Cloudflare
+.wrangler/
+.dev.vars
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Claude Code
+.claude/review-output/
+.claude/settings.local.json
+
+# Obsidian volatile state (changes on every interaction)
+neurogenesis-vault/.obsidian/workspace.json
+neurogenesis-vault/.obsidian/workspace-mobile.json
+neurogenesis-vault/.obsidian/graph.json
+
+# Obsidian Sync artifacts
+neurogenesis-vault/.obsidian/sync.json
+neurogenesis-vault/.obsidian/.obsidian-sync/
+neurogenesis-vault/.trash/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~

@@ -1,0 +1,11 @@
+---
+globs: "src/styles/**,**/*.astro,**/*.tsx"
+---
+- Tailwind CSS v4 only — no CSS modules, no inline styles, no styled-components
+- CSS custom properties for design tokens (colors, spacing) in `src/styles/global.css`
+- `@tailwindcss/typography` for prose styling — configure dark mode overrides
+- Self-hosted fonts only (Inter + JetBrains Mono, WOFF2 in `public/fonts/`)
+- No external font CDN requests (Google Fonts, Adobe Fonts)
+- Code blocks: Shiki `github-dark` theme (built into Astro, zero extra deps)
+- Hover effects: CSS transitions only (border-color, transform, opacity)
+- Max prose width: `max-w-prose` (~65ch) for readability

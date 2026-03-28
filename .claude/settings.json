@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit",
+      "Write(*)",
+      "Read(*)",
+      "Bash(*)",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch(*)"
+    ],
+    "deny": [
+      "Bash(format:*)",
+      "Bash(diskpart:*)"
+    ]
+  },
+  "additionalDirectories": [
+    "~/.claude/plans"
+  ]
+}
