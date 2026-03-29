@@ -19,6 +19,9 @@ dist/
 # Claude Code
 .claude/
 
+# Git worktrees
+.worktrees/
+
 # Obsidian inbox (may contain secrets/tokens)
 neurogenesis-vault/_inbox/
 
