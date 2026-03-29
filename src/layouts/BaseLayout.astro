@@ -9,12 +9,57 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  type?: 'website' | 'article';
+  publishedDate?: Date;
 }
 
-const { title, description = SITE.description, ogImage } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  ogImage,
+  type = 'website',
+  publishedDate,
+} = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : new URL(ogImage, SITE.url).href
+  : undefined;
+
+// JSON-LD structured data
+const isHomepage = Astro.url.pathname === '/';
+
+function buildJsonLd() {
+  if (type === 'article' && publishedDate) {
+    const ld: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      datePublished: publishedDate.toISOString(),
+      author: { '@type': 'Person', name: SITE.author },
+      description,
+      url: canonicalURL.href,
+    };
+    if (resolvedOgImage) ld.image = resolvedOgImage;
+    return ld;
+  }
+  if (isHomepage) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+      description: SITE.description,
+      author: { '@type': 'Person', name: SITE.author },
+    };
+  }
+  return null;
+}
+
+const jsonLd = buildJsonLd();
 ---
 
 <!doctype html>
@@ -25,11 +70,29 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
+
+    <!-- Font preloads -->
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- RSS autodiscovery -->
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS Feed`} href="/rss.xml" />
+
+    <!-- Open Graph -->
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.href} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.twitter} />
+
+    <!-- JSON-LD structured data -->
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
     <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col bg-background text-body">

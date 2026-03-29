@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found">
+  <div class="max-w-prose mx-auto px-4 py-24 text-center">
+    <p class="text-6xl font-semibold text-heading">404</p>
+    <h1 class="mt-4 text-xl text-muted">Page not found</h1>
+    <p class="mt-2 text-muted">
+      The page you're looking for doesn't exist or has been moved.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-block text-accent hover:text-accent-hover transition-colors duration-150"
+    >
+      &larr; Back to homepage
+    </a>
+  </div>
+</BaseLayout>
