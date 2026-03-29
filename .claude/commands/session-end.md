@@ -82,3 +82,13 @@ Confirm and I'll create the commit.
 ```
 
 **IMPORTANT**: Do NOT auto-commit. Wait for explicit user confirmation.
+
+### 7. Sync Obsidian vault
+
+After the commit (or if no commit needed), sync the vault:
+
+```bash
+ob sync --path neurogenesis-vault
+```
+
+Report the sync summary (files pushed/pulled).
