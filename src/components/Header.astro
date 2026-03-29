@@ -1,6 +1,7 @@
 ---
 import { SITE, NAV_LINKS } from '../lib/constants';
 import SearchButton from './SearchButton.astro';
+import MobileMenu from './MobileMenu.astro';
 
 const pathname = Astro.url.pathname;
 ---
@@ -13,7 +14,9 @@ const pathname = Astro.url.pathname;
     >
       {SITE.name}
     </a>
-    <div class="flex items-center gap-6">
+
+    <!-- Desktop nav -->
+    <div class="hidden sm:flex items-center gap-6">
       {NAV_LINKS.map((link) => (
         <a
           href={link.href}
@@ -29,5 +32,8 @@ const pathname = Astro.url.pathname;
       ))}
       <SearchButton />
     </div>
+
+    <!-- Mobile nav -->
+    <MobileMenu />
   </nav>
 </header>
