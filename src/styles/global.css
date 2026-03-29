@@ -106,3 +106,27 @@ body {
 .anchor-icon {
   font-size: 0.85em;
 }
+
+/* ── Scroll reveal animations ─────────────────── */
+
+[data-scroll-reveal].scroll-hidden {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+
+[data-scroll-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal].scroll-hidden {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-scroll-reveal].revealed {
+    transition: none;
+  }
+}
