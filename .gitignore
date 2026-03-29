@@ -19,6 +19,10 @@ dist/
 # Claude Code
 .claude/review-output/
 .claude/settings.local.json
+.claude/worktrees/
+
+# Obsidian inbox (may contain secrets/tokens)
+neurogenesis-vault/_inbox/
 
 # Obsidian volatile state (changes on every interaction)
 neurogenesis-vault/.obsidian/workspace.json
