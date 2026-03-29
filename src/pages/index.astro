@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
 
 const posts = (await getCollection('blog', ({ data }) => data.published))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -13,16 +14,24 @@ const projects = (await getCollection('projects'))
 
 <BaseLayout>
   <div class="max-w-prose mx-auto px-4 py-16">
-    <h1 class="text-4xl font-semibold text-heading">neurogenesis.dev</h1>
-    <p class="mt-4 text-muted">
-      Software engineering, science, biohacking, and building in public.
-    </p>
+    <ScrollReveal>
+      <h1 class="text-4xl font-semibold text-heading">neurogenesis.dev</h1>
+      <p class="mt-4 text-muted">
+        Software engineering, science, biohacking, and building in public.
+      </p>
+    </ScrollReveal>
 
     <section class="mt-12">
-      <h2 class="text-2xl font-semibold text-heading">Recent Posts</h2>
+      <ScrollReveal>
+        <h2 class="text-2xl font-semibold text-heading">Recent Posts</h2>
+      </ScrollReveal>
       {posts.length > 0 ? (
         <div class="mt-6 space-y-4">
-          {posts.map((post) => <PostCard post={post} />)}
+          {posts.map((post) => (
+            <ScrollReveal>
+              <PostCard post={post} />
+            </ScrollReveal>
+          ))}
         </div>
       ) : (
         <p class="mt-4 text-muted italic">No published posts yet.</p>
@@ -30,10 +39,16 @@ const projects = (await getCollection('projects'))
     </section>
 
     <section class="mt-12">
-      <h2 class="text-2xl font-semibold text-heading">Projects</h2>
+      <ScrollReveal>
+        <h2 class="text-2xl font-semibold text-heading">Projects</h2>
+      </ScrollReveal>
       {projects.length > 0 ? (
         <div class="mt-6 space-y-4">
-          {projects.map((project) => <ProjectCard project={project} />)}
+          {projects.map((project) => (
+            <ScrollReveal>
+              <ProjectCard project={project} />
+            </ScrollReveal>
+          ))}
         </div>
       ) : (
         <p class="mt-4 text-muted italic">No projects yet.</p>
@@ -41,7 +56,9 @@ const projects = (await getCollection('projects'))
     </section>
 
     <section class="mt-12">
-      <NewsletterForm />
+      <ScrollReveal>
+        <NewsletterForm />
+      </ScrollReveal>
     </section>
   </div>
 </BaseLayout>
