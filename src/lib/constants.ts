@@ -5,7 +5,7 @@ export const SITE = {
     'Personal blog and project showcase — software engineering, science, biohacking, and building in public.',
   url: 'https://neurogenesis.dev',
   author: 'Luis Gordon',
-  twitter: '@LuisGordon',
+  twitter: '@neurogenesisdev',
 } as const;
 
 export const NAV_LINKS = [
@@ -16,5 +16,5 @@ export const NAV_LINKS = [
 
 export const SOCIAL_LINKS = {
   github: 'https://github.com/Luis-Gordon',
-  twitter: 'https://x.com/LuisGordon',
+  twitter: 'https://x.com/neurogenesisdev',
 } as const;
