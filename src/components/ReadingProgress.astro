@@ -1,0 +1,67 @@
+---
+// Reading progress bar — thin accent bar at top of viewport.
+// Only included in PostLayout (AC-33: no bar on non-blog pages).
+---
+
+<div
+  data-reading-progress
+  class="reading-progress"
+  role="progressbar"
+  aria-label="Reading progress"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+></div>
+
+<script>
+  function initReadingProgress(): void {
+    const bar = document.querySelector<HTMLElement>('[data-reading-progress]');
+    if (!bar || bar.dataset.initialized) return;
+    bar.dataset.initialized = 'true';
+
+    let ticking = false;
+
+    function updateProgress(): void {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 100;
+      bar!.style.width = `${progress}%`;
+      bar!.setAttribute('aria-valuenow', String(Math.round(progress)));
+      ticking = false;
+    }
+
+    function onScroll(): void {
+      if (!ticking) {
+        requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Set initial position (may be non-zero on page load)
+    updateProgress();
+  }
+
+  document.addEventListener('astro:page-load', initReadingProgress);
+</script>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-secondary));
+    z-index: 60;
+    transition: width 150ms ease-out;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reading-progress {
+      transition: none;
+    }
+  }
+</style>

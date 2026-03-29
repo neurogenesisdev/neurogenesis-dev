@@ -1,0 +1,106 @@
+---
+// Image lightbox — click-to-enlarge for prose images.
+// Uses native <dialog> for modal behavior (backdrop, Escape, focus trap).
+---
+
+<dialog data-lightbox class="lightbox-dialog" aria-label="Enlarged image">
+  <button data-lightbox-close class="lightbox-close" aria-label="Close">
+    <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+  <img data-lightbox-img src="" alt="" class="lightbox-img" />
+</dialog>
+
+<script>
+  function initImageLightbox(): void {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+    const dialogImg = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const closeBtn = document.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+    if (!dialog || !dialogImg || !closeBtn) return;
+    if (dialog.dataset.initialized) return;
+    dialog.dataset.initialized = 'true';
+
+    // Find all prose images NOT wrapped in links
+    const images = document.querySelectorAll<HTMLImageElement>('.prose img');
+    for (const img of images) {
+      // Skip images wrapped in anchor tags
+      if (img.closest('a')) continue;
+      // Skip already-initialized images
+      if (img.dataset.lightboxInit) continue;
+
+      img.dataset.lightboxInit = 'true';
+      img.style.cursor = 'zoom-in';
+
+      img.addEventListener('click', () => {
+        dialogImg.src = img.src;
+        dialogImg.alt = img.alt || 'Enlarged image';
+        dialog.showModal();
+      });
+    }
+
+    closeBtn.addEventListener('click', () => dialog.close());
+
+    // Close on backdrop click
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  document.addEventListener('astro:page-load', initImageLightbox);
+</script>
+
+<style>
+  .lightbox-dialog {
+    background: transparent;
+    border: none;
+    max-width: 90vw;
+    max-height: 85vh;
+    padding: 0;
+    margin: auto;
+  }
+
+  .lightbox-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox-dialog[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 0.5rem;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    color: var(--color-heading);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .lightbox-close:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox-dialog,
+    .lightbox-close {
+      transition: none;
+    }
+  }
+</style>
