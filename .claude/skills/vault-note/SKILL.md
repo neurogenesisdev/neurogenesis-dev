@@ -120,7 +120,7 @@ updated: YYYY-MM-DD
 ### Tool (`neurogenesis-vault/tools/`)
 ```yaml
 type: tool
-tool: claude-code | codex | gemini | cross-tool
+tool: claude-code | codex | gemini | cross-tool | wrangler | obsidian | rtk | astro | mcp-servers | plugins | cli-tools
 category: overview | agent | command | rule | skill | hook | template | plugin | mcp-server | workflow | infrastructure
 scope: project | home | both
 status: current | outdated | deprecated
@@ -132,7 +132,7 @@ updated: YYYY-MM-DD
 ```
 - **Filename**: `kebab-case.md` (e.g., `claude-agents.md`, `workflow-plan-review.md`)
 - **Body**: Summary callout, Purpose, Configuration, How It Works, Dependencies, Related
-- **When to create**: New AI tool adopted, new command/agent/rule/skill/hook added
+- **When to create**: New AI tool adopted, new command/agent/rule/skill/hook added, new infrastructure or CLI tool documented
 
 ## Index Maintenance
 
