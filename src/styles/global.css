@@ -226,3 +226,46 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* ── Footnotes (remark-gfm) ─────────────────── */
+
+.prose .footnotes {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}
+
+.prose .footnotes ol {
+  padding-left: 1.5rem;
+}
+
+.prose .footnotes li {
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+.prose .footnotes li p {
+  margin: 0;
+}
+
+.prose sup a[data-footnote-ref] {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.prose sup a[data-footnote-ref]:hover {
+  color: var(--color-accent-hover);
+}
+
+.prose [data-footnote-backref] {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.75rem;
+}
+
+.prose [data-footnote-backref]:hover {
+  color: var(--color-accent-hover);
+}
