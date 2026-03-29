@@ -22,11 +22,12 @@
     let ticking = false;
 
     function updateProgress(): void {
+      if (!bar) return;
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 100;
-      bar!.style.width = `${progress}%`;
-      bar!.setAttribute('aria-valuenow', String(Math.round(progress)));
+      bar.style.width = `${progress}%`;
+      bar.setAttribute('aria-valuenow', String(Math.round(progress)));
       ticking = false;
     }
 

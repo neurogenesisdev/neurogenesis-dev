@@ -36,34 +36,36 @@
     }
 
     function showTooltip(link: HTMLElement, title: string, excerpt: string): void {
-      titleEl!.textContent = title;
-      excerptEl!.textContent = excerpt;
+      if (!tooltip || !titleEl || !excerptEl) return;
+      titleEl.textContent = title;
+      excerptEl.textContent = excerpt;
 
       const rect = link.getBoundingClientRect();
       const tooltipWidth = 280;
       let left = rect.left + rect.width / 2 - tooltipWidth / 2;
-      let top = rect.top - 8;
+      const top = rect.top - 8;
 
       // Viewport edge adjustments
       if (left < 8) left = 8;
       if (left + tooltipWidth > window.innerWidth - 8) left = window.innerWidth - tooltipWidth - 8;
 
-      tooltip!.style.left = `${left}px`;
-      tooltip!.style.top = `${top}px`;
-      tooltip!.style.width = `${tooltipWidth}px`;
-      tooltip!.style.transform = 'translateY(-100%)';
-      tooltip!.classList.add('visible');
-      tooltip!.setAttribute('aria-hidden', 'false');
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+      tooltip.style.width = `${tooltipWidth}px`;
+      tooltip.style.transform = 'translateY(-100%)';
+      tooltip.classList.add('visible');
+      tooltip.setAttribute('aria-hidden', 'false');
       isVisible = true;
     }
 
     function hideTooltip(): void {
+      if (!tooltip) return;
       if (hoverTimeout) {
         clearTimeout(hoverTimeout);
         hoverTimeout = null;
       }
-      tooltip!.classList.remove('visible');
-      tooltip!.setAttribute('aria-hidden', 'true');
+      tooltip.classList.remove('visible');
+      tooltip.setAttribute('aria-hidden', 'true');
       isVisible = false;
     }
 
