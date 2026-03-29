@@ -19,8 +19,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         and is not included in the application source code.
       </p>
       <p>
-        Beyond newsletter subscriptions and aggregate analytics, this site does not intentionally collect
-        personal data. No additional cookies are set and no other tracking scripts are loaded by the application.
+        Blog post pages load <a href="https://giscus.app" target="_blank" rel="noopener noreferrer">Giscus</a>,
+        an open-source comment system powered by <a href="https://docs.github.com/en/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.
+        When a blog post page loads, a request is made to giscus.app to retrieve comments.
+        If you post a comment, you authenticate directly with GitHub — no credentials pass through this site.
+        Your comment data is stored in GitHub Discussions under
+        their <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">privacy statement</a>.
+      </p>
+      <p>
+        Beyond newsletter subscriptions, aggregate analytics, and the comment system described above,
+        this site does not intentionally collect personal data. No additional cookies are set by the application.
         The hosting provider (Cloudflare) may process standard request metadata (such as IP addresses)
         as part of normal content delivery and analytics operations.
       </p>
