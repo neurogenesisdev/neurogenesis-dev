@@ -6,11 +6,15 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
     excerpt: z.string(),
     tags: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)).min(1),
     published: z.boolean().default(false),
     cover: z.string().optional(),
-  }),
+  }).refine(
+    (data) => !data.updatedDate || data.updatedDate >= data.date,
+    { message: 'updatedDate must not be before date', path: ['updatedDate'] }
+  ),
 });
 
 const projects = defineCollection({
