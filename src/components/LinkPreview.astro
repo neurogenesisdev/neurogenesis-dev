@@ -1,0 +1,122 @@
+---
+// Link preview tooltip — desktop-only hover tooltip for internal blog links.
+// Fetches /link-previews.json manifest once, attaches to .prose a[href^="/blog/"] links.
+---
+
+<div data-link-preview-tooltip class="link-preview-tooltip" role="tooltip" aria-hidden="true">
+  <div data-link-preview-title class="font-semibold text-heading text-sm"></div>
+  <div data-link-preview-excerpt class="text-muted text-xs mt-1 line-clamp-2"></div>
+</div>
+
+<script>
+  function initLinkPreview(): void {
+    // Desktop-only: skip if no hover capability
+    if (!window.matchMedia('(hover: hover)').matches) return;
+
+    const tooltip = document.querySelector<HTMLElement>('[data-link-preview-tooltip]');
+    const titleEl = document.querySelector<HTMLElement>('[data-link-preview-title]');
+    const excerptEl = document.querySelector<HTMLElement>('[data-link-preview-excerpt]');
+    if (!tooltip || !titleEl || !excerptEl) return;
+    if (tooltip.dataset.initialized) return;
+    tooltip.dataset.initialized = 'true';
+
+    let manifest: Record<string, { title: string; excerpt: string }> | null = null;
+    let hoverTimeout: ReturnType<typeof setTimeout> | null = null;
+    let isVisible = false;
+
+    async function loadManifest(): Promise<typeof manifest> {
+      if (manifest) return manifest;
+      try {
+        const res = await fetch('/link-previews.json');
+        if (res.ok) manifest = await res.json();
+      } catch {
+        // Fail silently — links work normally
+      }
+      return manifest;
+    }
+
+    function showTooltip(link: HTMLElement, title: string, excerpt: string): void {
+      titleEl!.textContent = title;
+      excerptEl!.textContent = excerpt;
+
+      const rect = link.getBoundingClientRect();
+      const tooltipWidth = 280;
+      let left = rect.left + rect.width / 2 - tooltipWidth / 2;
+      let top = rect.top - 8;
+
+      // Viewport edge adjustments
+      if (left < 8) left = 8;
+      if (left + tooltipWidth > window.innerWidth - 8) left = window.innerWidth - tooltipWidth - 8;
+
+      tooltip!.style.left = `${left}px`;
+      tooltip!.style.top = `${top}px`;
+      tooltip!.style.width = `${tooltipWidth}px`;
+      tooltip!.style.transform = 'translateY(-100%)';
+      tooltip!.classList.add('visible');
+      tooltip!.setAttribute('aria-hidden', 'false');
+      isVisible = true;
+    }
+
+    function hideTooltip(): void {
+      if (hoverTimeout) {
+        clearTimeout(hoverTimeout);
+        hoverTimeout = null;
+      }
+      tooltip!.classList.remove('visible');
+      tooltip!.setAttribute('aria-hidden', 'true');
+      isVisible = false;
+    }
+
+    // Attach to all internal blog links in prose content
+    const links = document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="/blog/"]');
+    for (const link of links) {
+      if (link.dataset.previewInit) continue;
+      link.dataset.previewInit = 'true';
+
+      link.addEventListener('mouseenter', () => {
+        hoverTimeout = setTimeout(async () => {
+          const data = await loadManifest();
+          if (!data) return;
+
+          // Extract slug from href: /blog/hello-world → hello-world
+          const slug = link.getAttribute('href')?.replace(/^\/blog\//, '').replace(/\/$/, '');
+          if (!slug || !data[slug]) return;
+
+          // Hide any existing tooltip first
+          if (isVisible) hideTooltip();
+
+          showTooltip(link, data[slug].title, data[slug].excerpt);
+        }, 300);
+      });
+
+      link.addEventListener('mouseleave', hideTooltip);
+    }
+  }
+
+  document.addEventListener('astro:page-load', initLinkPreview);
+</script>
+
+<style>
+  .link-preview-tooltip {
+    position: fixed;
+    z-index: 80;
+    padding: 0.75rem 1rem;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .link-preview-tooltip.visible {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-preview-tooltip {
+      transition: none;
+    }
+  }
+</style>

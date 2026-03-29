@@ -1,0 +1,6 @@
+{
+  "hello-world": {
+    "title": "Hello World",
+    "excerpt": "First post — testing the Astro content pipeline."
+  }
+}
