@@ -17,9 +17,7 @@ dist/
 !.env.example
 
 # Claude Code
-.claude/review-output/
-.claude/settings.local.json
-.claude/worktrees/
+.claude/
 
 # Obsidian inbox (may contain secrets/tokens)
 neurogenesis-vault/_inbox/
