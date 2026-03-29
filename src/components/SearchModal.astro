@@ -92,10 +92,21 @@ const isDev = import.meta.env.DEV;
         document.head.appendChild(link);
       }
 
-      // Dynamic import of Pagefind UI from the built index
-      // @ts-expect-error — Pagefind generates this file post-build; no type declarations exist
-      const { PagefindUI } = await import(/* @vite-ignore */ '/pagefind/pagefind-ui.js');
-      new PagefindUI({
+      // Load Pagefind UI JS via script tag (IIFE sets window.PagefindUI)
+      await new Promise<void>((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '/pagefind/pagefind-ui.js';
+        script.onload = () => resolve();
+        script.onerror = () => reject();
+        document.head.appendChild(script);
+      });
+
+      // Access the IIFE-injected global with a type guard
+      const PF = (window as unknown as Record<string, unknown>).PagefindUI as
+        new (opts: { element: string; showSubResults?: boolean; showImages?: boolean }) => unknown;
+      if (!PF) throw new Error('PagefindUI not found on window');
+
+      new PF({
         element: '#pagefind-ui',
         showSubResults: true,
         showImages: false,
