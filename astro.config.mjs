@@ -3,6 +3,8 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import remarkGfm from 'remark-gfm';
+import rehypeStripFirstH1 from './src/plugins/rehype-strip-first-h1';
 
 export default defineConfig({
   site: 'https://neurogenesis.dev',
@@ -14,7 +16,9 @@ export default defineConfig({
     shikiConfig: {
       theme: 'github-dark',
     },
+    remarkPlugins: [remarkGfm],
     rehypePlugins: [
+      rehypeStripFirstH1,
       [rehypeAutolinkHeadings, {
         behavior: 'prepend',
         properties: {
