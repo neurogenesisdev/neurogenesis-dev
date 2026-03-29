@@ -3,12 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
-import TagList from '../components/TagList.astro';
+import PostFooter from '../components/PostFooter.astro';
 import PrevNextNav from '../components/PrevNextNav.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
-import ShareButtons from '../components/ShareButtons.astro';
 import GiscusComments from '../components/GiscusComments.astro';
-import { formatDate, readingTime } from '../lib/utils';
+import ReadingProgress from '../components/ReadingProgress.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
+import LinkPreview from '../components/LinkPreview.astro';
+import { formatDate, readingTime, isSameDay } from '../lib/utils';
 
 interface Props {
   entry: CollectionEntry<'blog'>;
@@ -19,6 +21,7 @@ interface Props {
 
 const { entry, headings, prevPost, nextPost } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const showUpdatedDate = entry.data.updatedDate && !isSameDay(entry.data.date, entry.data.updatedDate);
 ---
 
 <BaseLayout
@@ -28,13 +31,25 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
   type="article"
   publishedDate={entry.data.date}
 >
+  <ReadingProgress />
+
   <article class="max-w-prose mx-auto px-4 py-12">
     <header class="mb-8">
       <h1 class="text-3xl font-semibold text-heading">{entry.data.title}</h1>
-      <div class="mt-2 flex items-center gap-2 text-sm text-muted">
+      <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
         <time datetime={entry.data.date.toISOString()}>
           {formatDate(entry.data.date)}
         </time>
+        {showUpdatedDate && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span class="text-accent text-xs">
+              Updated <time datetime={entry.data.updatedDate!.toISOString()}>
+                {formatDate(entry.data.updatedDate!)}
+              </time>
+            </span>
+          </>
+        )}
         <span aria-hidden="true">&middot;</span>
         <span>{readingTime(entry.body)}</span>
       </div>
@@ -46,15 +61,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
       <slot />
     </div>
 
-    {entry.data.tags.length > 0 && (
-      <div class="mt-8 pt-8 border-t border-border">
-        <TagList tags={entry.data.tags} linkable={true} />
-      </div>
-    )}
-
-    {entry.data.published && (
-      <ShareButtons title={entry.data.title} url={canonicalUrl} />
-    )}
+    <PostFooter
+      tags={entry.data.tags}
+      title={entry.data.title}
+      url={canonicalUrl}
+      showShare={entry.data.published}
+    />
 
     <PrevNextNav prevPost={prevPost} nextPost={nextPost} />
 
@@ -68,4 +80,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
       </div>
     )}
   </article>
+
+  <ImageLightbox />
+  <LinkPreview />
 </BaseLayout>
