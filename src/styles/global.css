@@ -269,3 +269,59 @@ body {
 .prose [data-footnote-backref]:hover {
   color: var(--color-accent-hover);
 }
+
+/* ── Sidenotes (wide viewport dual rendering) ─ */
+
+/* Sidenote base — hidden by default (mobile-first) */
+[data-sidenote] {
+  display: none;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  border-left: 2px solid var(--color-border);
+  padding-left: 1rem;
+}
+
+[data-sidenote] .sidenote-marker {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.75rem;
+  margin-right: 0.25rem;
+}
+
+[data-sidenote] p {
+  margin: 0;
+}
+
+/* Wide viewport: sidenotes visible via float, footnotes sr-only */
+@media (min-width: 1280px) {
+  :root {
+    --sidenote-width: 280px;
+    --sidenote-gap: 2rem;
+  }
+
+  .prose {
+    padding-right: calc(var(--sidenote-width) + var(--sidenote-gap));
+  }
+
+  [data-sidenote] {
+    display: block;
+    float: right;
+    clear: right;
+    width: var(--sidenote-width);
+    margin-right: calc(-1 * (var(--sidenote-width) + var(--sidenote-gap)));
+    margin-bottom: 0.5rem;
+  }
+
+  /* sr-only pattern: visually hidden but accessible to screen readers (AC-6) */
+  .prose .footnotes {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
