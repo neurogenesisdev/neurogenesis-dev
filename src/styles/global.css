@@ -132,3 +132,65 @@ body {
     transition: none;
   }
 }
+
+/* ── Pagefind dark theme overrides ───────────── */
+
+:root {
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--color-accent);
+  --pagefind-ui-text: var(--color-heading);
+  --pagefind-ui-background: var(--color-card);
+  --pagefind-ui-border: var(--color-border);
+  --pagefind-ui-tag: var(--color-card-hover);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 0.375rem;
+  --pagefind-ui-font: var(--font-sans);
+}
+
+.pagefind-ui__search-input {
+  color: var(--color-heading) !important;
+  background-color: var(--color-background) !important;
+  border-color: var(--color-border) !important;
+}
+
+.pagefind-ui__search-input::placeholder {
+  color: var(--color-muted) !important;
+}
+
+.pagefind-ui__search-input:focus {
+  border-color: var(--color-accent) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--color-accent) !important;
+}
+
+.pagefind-ui__result-link {
+  color: var(--color-accent) !important;
+}
+
+.pagefind-ui__result-link:hover {
+  color: var(--color-accent-hover) !important;
+}
+
+.pagefind-ui__result-excerpt {
+  color: var(--color-body) !important;
+}
+
+.pagefind-ui__message {
+  color: var(--color-muted) !important;
+}
+
+/* ── Search modal reduced motion ─────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-search-backdrop] {
+    backdrop-filter: none;
+  }
+}
+
+/* ── Giscus container ────────────────────────── */
+
+.giscus,
+.giscus-frame {
+  width: 100%;
+  min-height: 150px;
+}

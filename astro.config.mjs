@@ -9,6 +9,11 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      rollupOptions: {
+        external: ['/pagefind/pagefind-ui.js', '/pagefind/pagefind-ui.css'],
+      },
+    },
   },
   markdown: {
     shikiConfig: {
