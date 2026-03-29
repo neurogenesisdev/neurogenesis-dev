@@ -13,15 +13,25 @@ const projects = (await getCollection('projects'))
 ---
 
 <BaseLayout>
-  <div class="max-w-prose mx-auto px-4 py-16">
-    <ScrollReveal>
-      <h1 class="text-4xl font-semibold text-heading">neurogenesis.dev</h1>
-      <p class="mt-4 text-muted">
-        Software engineering, science, biohacking, and building in public.
-      </p>
-    </ScrollReveal>
+  <div class="max-w-prose mx-auto px-4">
+    <!-- Hero — D4: personal intro, not domain name -->
+    <section class="py-20">
+      <ScrollReveal>
+        <h1 class="text-5xl sm:text-5xl text-3xl font-semibold text-heading leading-tight">
+          Hey, I'm <span class="gradient-text">Luis</span>
+        </h1>
+        <p class="mt-4 text-lg text-body">
+          Software engineer building at the intersection of code and curiosity.
+          I write about software engineering, science, biohacking, and building in public.
+        </p>
+      </ScrollReveal>
+    </section>
 
-    <section class="mt-12">
+    <!-- Divider — D12 -->
+    <hr class="border-border" />
+
+    <!-- Recent Posts -->
+    <section class="py-12">
       <ScrollReveal>
         <h2 class="text-2xl font-semibold text-heading">Recent Posts</h2>
       </ScrollReveal>
@@ -38,7 +48,11 @@ const projects = (await getCollection('projects'))
       )}
     </section>
 
-    <section class="mt-12">
+    <!-- Divider — D12 -->
+    <hr class="border-border" />
+
+    <!-- Projects — D6: background variation -->
+    <section class="py-12 -mx-4 px-4 bg-card/30 rounded-lg">
       <ScrollReveal>
         <h2 class="text-2xl font-semibold text-heading">Projects</h2>
       </ScrollReveal>
@@ -55,9 +69,21 @@ const projects = (await getCollection('projects'))
       )}
     </section>
 
-    <section class="mt-12">
+    <!-- Divider — D12 -->
+    <hr class="border-border" />
+
+    <!-- Newsletter CTA — D13: prominent, D6: different background -->
+    <section class="py-16 -mx-4 px-4">
       <ScrollReveal>
-        <NewsletterForm />
+        <div class="rounded-lg border border-border bg-card p-8">
+          <h2 class="text-2xl font-semibold text-heading">Stay in the loop</h2>
+          <p class="mt-2 text-body">
+            Get posts delivered to your inbox — no spam, unsubscribe anytime.
+          </p>
+          <div class="mt-6">
+            <NewsletterForm />
+          </div>
+        </div>
       </ScrollReveal>
     </section>
   </div>
