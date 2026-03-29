@@ -17,13 +17,14 @@ export const NAV_LINKS = [
 export const SOCIAL_LINKS = {
   github: 'https://github.com/Luis-Gordon',
   twitter: 'https://x.com/neurogenesisdev',
+  linkedin: 'https://www.linkedin.com/in/luis-gordon-5b70893bb/',
 } as const;
 
 export const GISCUS = {
   repo: 'Luis-Gordon/neurogenesis-dev' as const,
-  repoId: 'GISCUS_REPO_ID_HERE',
+  repoId: 'R_kgDORAT5aQ',
   category: 'Blog Comments',
-  categoryId: 'GISCUS_CATEGORY_ID_HERE',
+  categoryId: 'DIC_kwDORAT5ac4C5jpF',
   mapping: 'pathname' as const,
   theme: 'noborder_dark' as const,
 } as const;
