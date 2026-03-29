@@ -1,0 +1,58 @@
+---
+// GiscusComments — GitHub Discussions-backed comments (ADR-004).
+// Loads giscus.app/client.js via script tag injection (not a React island).
+// Reinitializes on astro:page-load for View Transition compatibility.
+import { GISCUS } from '../lib/constants';
+---
+
+<div data-giscus-container class="mt-12 pt-8 border-t border-border">
+  <h3 class="text-lg font-semibold text-heading mb-4">Comments</h3>
+  <div data-giscus-target></div>
+</div>
+
+<script define:vars={{ giscus: GISCUS }}>
+  // Giscus reinit on View Transition navigation (ADR-002 / ADR-004).
+  // The script tag loads giscus.app/client.js which creates an iframe.
+  // On navigation, we remove the old iframe and re-inject the script.
+
+  function initGiscus() {
+    const target = document.querySelector('[data-giscus-target]');
+    if (!target) return;
+
+    // Clear any existing Giscus iframe from previous navigation
+    while (target.firstChild) {
+      target.removeChild(target.firstChild);
+    }
+
+    // Show the container (may have been hidden by a previous load failure)
+    const container = document.querySelector('[data-giscus-container]');
+    if (container) container.style.display = '';
+
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', giscus.repo);
+    script.setAttribute('data-repo-id', giscus.repoId);
+    script.setAttribute('data-category', giscus.category);
+    script.setAttribute('data-category-id', giscus.categoryId);
+    script.setAttribute('data-mapping', giscus.mapping);
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'top');
+    script.setAttribute('data-theme', giscus.theme);
+    script.setAttribute('data-lang', 'en');
+    script.setAttribute('data-loading', 'lazy');
+    script.crossOrigin = 'anonymous';
+    script.async = true;
+
+    // Hide the entire comments section if Giscus CDN fails to load (AC-6)
+    script.onerror = () => {
+      const container = document.querySelector('[data-giscus-container]');
+      if (container) container.style.display = 'none';
+    };
+
+    target.appendChild(script);
+  }
+
+  document.addEventListener('astro:page-load', initGiscus);
+</script>
