@@ -17,8 +17,8 @@ process.stdin.on('end', () => {
     console.log(JSON.stringify({
       session_id: j.session_id || '',
       file_path: ti.file_path || '',
-      offset: ti.offset || null,
-      limit: ti.limit || null
+      offset: ti.offset ?? null,
+      limit: ti.limit ?? null
     }));
   } catch { console.log('{}'); }
 });
