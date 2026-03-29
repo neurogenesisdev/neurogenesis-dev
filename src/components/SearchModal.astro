@@ -177,6 +177,7 @@ const isDev = import.meta.env.DEV;
   }
 
   document.addEventListener('keydown', handleKeydown);
+  document.addEventListener('astro:before-preparation', closeModal);
   document.addEventListener('astro:page-load', () => {
     // Reset pagefind state on navigation (modal may have been removed from DOM)
     pagefindLoaded = false;
