@@ -26,7 +26,7 @@ function findFootnoteRefs(node: RootContent | ElementContent): string[] {
       (c): c is Element =>
         c.type === 'element' &&
         c.tagName === 'a' &&
-        Boolean(c.properties?.dataFootnoteRef)
+        'dataFootnoteRef' in (c.properties ?? {})
     );
     if (link) {
       const href = String(link.properties?.href ?? '');
@@ -35,8 +35,10 @@ function findFootnoteRefs(node: RootContent | ElementContent): string[] {
     }
   }
 
-  for (const child of node.children) {
-    refs.push(...findFootnoteRefs(child));
+  if (node.children) {
+    for (const child of node.children) {
+      refs.push(...findFootnoteRefs(child));
+    }
   }
 
   return refs;
@@ -92,11 +94,12 @@ interface FootnoteDefinition {
 const rehypeSidenotes: Plugin<[], Root> = () => {
   return (tree: Root) => {
     // Step 1: Find the footnotes section (produced by remark-gfm)
+    // Note: remark-gfm sets dataFootnotes to an empty string, not true
     const footnotesIdx = tree.children.findIndex(
       (node): node is Element =>
         node.type === 'element' &&
         node.tagName === 'section' &&
-        Boolean(node.properties?.dataFootnotes)
+        'dataFootnotes' in (node.properties ?? {})
     );
     if (footnotesIdx === -1) return; // AC-4: no footnotes → no changes
 
