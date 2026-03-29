@@ -30,7 +30,7 @@
       if (img.dataset.lightboxInit) continue;
 
       img.dataset.lightboxInit = 'true';
-      img.style.cursor = 'zoom-in';
+      img.classList.add('cursor-zoom-in');
 
       img.addEventListener('click', () => {
         dialogImg.src = img.src;
