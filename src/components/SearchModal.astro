@@ -183,8 +183,10 @@ const isDev = import.meta.env.DEV;
     });
 
     // Search trigger button
-    const trigger = document.querySelector('[data-search-trigger]');
-    trigger?.addEventListener('click', openModal);
+    const triggers = document.querySelectorAll('[data-search-trigger]');
+    for (const trigger of triggers) {
+      trigger.addEventListener('click', openModal);
+    }
   }
 
   document.addEventListener('keydown', handleKeydown);
