@@ -6,6 +6,8 @@ import TableOfContents from '../components/TableOfContents.astro';
 import TagList from '../components/TagList.astro';
 import PrevNextNav from '../components/PrevNextNav.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import GiscusComments from '../components/GiscusComments.astro';
 import { formatDate, readingTime } from '../lib/utils';
 
 interface Props {
@@ -16,6 +18,7 @@ interface Props {
 }
 
 const { entry, headings, prevPost, nextPost } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <BaseLayout
@@ -49,10 +52,20 @@ const { entry, headings, prevPost, nextPost } = Astro.props;
       </div>
     )}
 
+    {entry.data.published && (
+      <ShareButtons title={entry.data.title} url={canonicalUrl} />
+    )}
+
     <PrevNextNav prevPost={prevPost} nextPost={nextPost} />
 
     <div class="mt-12">
       <NewsletterForm />
     </div>
+
+    {entry.data.published && (
+      <div class="mt-12">
+        <GiscusComments />
+      </div>
+    )}
   </article>
 </BaseLayout>
