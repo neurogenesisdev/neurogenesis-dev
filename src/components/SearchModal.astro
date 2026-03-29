@@ -93,6 +93,7 @@ const isDev = import.meta.env.DEV;
       }
 
       // Dynamic import of Pagefind UI from the built index
+      // @ts-expect-error — Pagefind generates this file post-build; no type declarations exist
       const { PagefindUI } = await import(/* @vite-ignore */ '/pagefind/pagefind-ui.js');
       new PagefindUI({
         element: '#pagefind-ui',
