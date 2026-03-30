@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "tsx scripts/generate-link-previews.ts && astro build && npx pagefind --site dist",
+    "build": "tsx scripts/generate-link-previews.ts && tsx scripts/copy-katex-assets.ts && astro build && npx pagefind --site dist",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/",
@@ -21,8 +21,11 @@
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.2.2",
     "astro": "^6.1.1",
+    "katex": "^0.16.44",
     "rehype-autolink-headings": "^7.1.0",
+    "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
