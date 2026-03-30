@@ -1,4 +1,8 @@
 {
+  "test-math-embeds": {
+    "title": "Test: Math & Embeds",
+    "excerpt": "Testing KaTeX math rendering and embedded content components."
+  },
   "hello-world": {
     "title": "Hello World",
     "excerpt": "First post — testing the Astro content pipeline."

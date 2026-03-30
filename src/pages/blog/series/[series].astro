@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => data.published && data.series);
+  const seriesMap = new Map<string, CollectionEntry<'blog'>[]>();
+
+  for (const post of posts) {
+    const series = post.data.series!;
+    if (!seriesMap.has(series)) seriesMap.set(series, []);
+    seriesMap.get(series)!.push(post);
+  }
+
+  return [...seriesMap.entries()].map(([series, seriesPosts]) => ({
+    params: { series },
+    props: {
+      series,
+      posts: seriesPosts.sort((a, b) => {
+        const orderDiff = (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0);
+        if (orderDiff !== 0) return orderDiff;
+        return b.data.date.getTime() - a.data.date.getTime();
+      }),
+    },
+  }));
+}
+
+interface Props {
+  series: string;
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { series, posts } = Astro.props;
+---
+
+<BaseLayout title={`Series: ${series}`} description={`All posts in the "${series}" series.`}>
+  <div class="max-w-prose mx-auto px-4 py-12">
+    <h1 class="text-3xl font-semibold text-heading">
+      Series: <span class="text-accent">{series}</span>
+    </h1>
+    <p class="mt-2 text-muted">
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'} in this series
+    </p>
+
+    <div class="mt-8 space-y-4">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+
+    <div class="mt-8">
+      <a href="/blog" class="text-sm text-muted hover:text-accent transition-colors duration-150">
+        &larr; All posts
+      </a>
+    </div>
+  </div>
+</BaseLayout>

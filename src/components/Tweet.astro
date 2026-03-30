@@ -38,7 +38,7 @@ const tweetUrl = `https://twitter.com/i/status/${id}`;
       if (!target || !fallback) return;
 
       // If Twitter widgets already loaded, just re-render
-      const twttr = (window as Record<string, unknown>).twttr as
+      const twttr = (window as unknown as Record<string, unknown>).twttr as
         | { widgets: { load: (el: Element) => void } }
         | undefined;
       if (twttr) {
