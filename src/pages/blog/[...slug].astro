@@ -2,6 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
 import Callout from '../../components/Callout.astro';
+import YouTube from '../../components/YouTube.astro';
+import Tweet from '../../components/Tweet.astro';
+import Gist from '../../components/Gist.astro';
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('blog');
@@ -9,8 +12,6 @@ export async function getStaticPaths() {
     .filter((p) => p.data.published)
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-  // Dev: generate routes for all posts (draft preview)
-  // Prod: only published posts get routes
   const routePosts = import.meta.env.DEV ? allPosts : publishedPosts;
 
   return routePosts.map((post) => {
@@ -18,21 +19,35 @@ export async function getStaticPaths() {
     const prev = pubIndex >= 0 ? publishedPosts[pubIndex + 1] : undefined;
     const next = pubIndex >= 0 ? publishedPosts[pubIndex - 1] : undefined;
 
+    // Use routePosts in dev (includes drafts) so draft series nav works
+    const seriesSource = import.meta.env.DEV ? routePosts : publishedPosts;
+    const seriesPosts = post.data.series
+      ? seriesSource
+          .filter((p) => p.data.series === post.data.series)
+          .sort((a, b) => {
+            const orderDiff = (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0);
+            if (orderDiff !== 0) return orderDiff;
+            return b.data.date.getTime() - a.data.date.getTime();
+          })
+          .map((p) => ({ slug: p.id, title: p.data.title, order: p.data.seriesOrder ?? 0 }))
+      : undefined;
+
     return {
       params: { slug: post.id },
       props: {
         entry: post,
         prevPost: prev ? { slug: prev.id, title: prev.data.title } : undefined,
         nextPost: next ? { slug: next.id, title: next.data.title } : undefined,
+        seriesPosts,
       },
     };
   });
 }
 
-const { entry, prevPost, nextPost } = Astro.props;
+const { entry, prevPost, nextPost, seriesPosts } = Astro.props;
 const { Content, headings } = await render(entry);
 ---
 
-<PostLayout entry={entry} headings={headings} prevPost={prevPost} nextPost={nextPost}>
-  <Content components={{ Callout }} />
+<PostLayout entry={entry} headings={headings} prevPost={prevPost} nextPost={nextPost} seriesPosts={seriesPosts}>
+  <Content components={{ Callout, YouTube, Tweet, Gist }} />
 </PostLayout>

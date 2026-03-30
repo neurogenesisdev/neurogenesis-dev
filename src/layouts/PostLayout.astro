@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SeriesNav from '../components/SeriesNav.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import PostFooter from '../components/PostFooter.astro';
 import PrevNextNav from '../components/PrevNextNav.astro';
@@ -12,14 +14,21 @@ import ImageLightbox from '../components/ImageLightbox.astro';
 import LinkPreview from '../components/LinkPreview.astro';
 import { formatDate, readingTime, isSameDay } from '../lib/utils';
 
+interface SeriesPost {
+  slug: string;
+  title: string;
+  order: number;
+}
+
 interface Props {
   entry: CollectionEntry<'blog'>;
   headings: MarkdownHeading[];
   prevPost?: { slug: string; title: string };
   nextPost?: { slug: string; title: string };
+  seriesPosts?: SeriesPost[];
 }
 
-const { entry, headings, prevPost, nextPost } = Astro.props;
+const { entry, headings, prevPost, nextPost, seriesPosts } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const showUpdatedDate = entry.data.updatedDate && !isSameDay(entry.data.date, entry.data.updatedDate);
 ---
@@ -31,9 +40,19 @@ const showUpdatedDate = entry.data.updatedDate && !isSameDay(entry.data.date, en
   type="article"
   publishedDate={entry.data.date}
 >
+  {entry.data.math && (
+    <link rel="stylesheet" href="/katex/katex.min.css" slot="head" />
+  )}
+
   <ReadingProgress />
 
   <article class="max-w-prose xl:max-w-[calc(65ch+var(--sidenote-width)+var(--sidenote-gap))] mx-auto px-4 py-12">
+    <Breadcrumb items={[
+      { label: 'Home', href: '/' },
+      { label: 'Blog', href: '/blog' },
+      { label: entry.data.title },
+    ]} />
+
     <header class="mb-8">
       <h1 class="text-3xl font-semibold text-heading">{entry.data.title}</h1>
       <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
@@ -55,19 +74,17 @@ const showUpdatedDate = entry.data.updatedDate && !isSameDay(entry.data.date, en
       </div>
     </header>
 
+    {entry.data.series && seriesPosts && (
+      <SeriesNav seriesName={entry.data.series} currentSlug={entry.id} posts={seriesPosts} />
+    )}
+
     <TableOfContents headings={headings} />
 
     <div class="prose max-w-none">
       <slot />
     </div>
 
-    <PostFooter
-      tags={entry.data.tags}
-      title={entry.data.title}
-      url={canonicalUrl}
-      showShare={entry.data.published}
-    />
-
+    <PostFooter tags={entry.data.tags} title={entry.data.title} url={canonicalUrl} showShare={entry.data.published} />
     <PrevNextNav prevPost={prevPost} nextPost={nextPost} />
 
     <div class="mt-12">

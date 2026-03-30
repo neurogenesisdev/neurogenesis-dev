@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import PostCard from '../../components/PostCard.astro';
 
 export async function getStaticPaths() {
@@ -34,6 +35,11 @@ const { tag, posts } = Astro.props;
 
 <BaseLayout title={`Posts tagged '${tag}'`} description={`All posts tagged with ${tag} on neurogenesis.dev`}>
   <div class="max-w-prose mx-auto px-4 py-12">
+    <Breadcrumb items={[
+      { label: 'Home', href: '/' },
+      { label: 'Tags', href: '/tags' },
+      { label: tag },
+    ]} />
     <h1 class="text-3xl font-semibold text-heading">
       Posts tagged <span class="text-accent">'{tag}'</span>
     </h1>

@@ -101,6 +101,7 @@ const jsonLd = buildJsonLd();
     <!-- JSON-LD structured data -->
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
+    <slot name="head" />
     <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col bg-background text-body">
