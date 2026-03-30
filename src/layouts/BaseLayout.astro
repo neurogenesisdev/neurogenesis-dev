@@ -111,7 +111,7 @@ const jsonLd = buildJsonLd();
     <script is:inline>
       (function() {
         try {
-          var stored = localStorage.getItem('theme');
+          const stored = localStorage.getItem('theme');
           if (stored === 'light') {
             document.documentElement.classList.add('light');
           } else if (stored === 'dark') {
@@ -119,7 +119,7 @@ const jsonLd = buildJsonLd();
           } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
             document.documentElement.classList.add('light');
           }
-        } catch (e) {}
+        } catch { /* localStorage unavailable */ }
       })();
     </script>
     <slot name="head" />

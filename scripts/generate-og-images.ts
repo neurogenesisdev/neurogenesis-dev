@@ -53,7 +53,7 @@ let skipped = 0;
 for (const file of files) {
   const fullPath = join(blogDir, file);
   const content = readFileSync(fullPath, 'utf-8');
-  const { data } = matter(content) as { data: PostMeta };
+  const { data } = matter(content) as unknown as { data: PostMeta };
 
   // Only generate for published posts without a manual cover (AC-2)
   if (!data.published) continue;
