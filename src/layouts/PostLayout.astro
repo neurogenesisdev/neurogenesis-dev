@@ -12,6 +12,7 @@ import GiscusComments from '../components/GiscusComments.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import LinkPreview from '../components/LinkPreview.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import { formatDate, readingTime, isSameDay } from '../lib/utils';
 
 interface SeriesPost {
@@ -26,9 +27,10 @@ interface Props {
   prevPost?: { slug: string; title: string };
   nextPost?: { slug: string; title: string };
   seriesPosts?: SeriesPost[];
+  relatedPosts?: CollectionEntry<'blog'>[];
 }
 
-const { entry, headings, prevPost, nextPost, seriesPosts } = Astro.props;
+const { entry, headings, prevPost, nextPost, seriesPosts, relatedPosts } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const showUpdatedDate = entry.data.updatedDate && !isSameDay(entry.data.date, entry.data.updatedDate);
 
@@ -90,6 +92,10 @@ const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
 
     <PostFooter tags={entry.data.tags} title={entry.data.title} url={canonicalUrl} showShare={entry.data.published} />
     <PrevNextNav prevPost={prevPost} nextPost={nextPost} />
+
+    {relatedPosts && relatedPosts.length >= 2 && (
+      <RelatedPosts posts={relatedPosts} />
+    )}
 
     <div class="mt-12">
       <NewsletterForm />

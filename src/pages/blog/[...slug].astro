@@ -6,6 +6,7 @@ import YouTube from '../../components/YouTube.astro';
 import Tweet from '../../components/Tweet.astro';
 import Gist from '../../components/Gist.astro';
 import { isPostVisible } from '../../lib/content-filters';
+import { getRelatedPosts } from '../../lib/related-posts';
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('blog');
@@ -33,6 +34,9 @@ export async function getStaticPaths() {
           .map((p) => ({ slug: p.id, title: p.data.title, order: p.data.seriesOrder ?? 0 }))
       : undefined;
 
+    // E3: Related posts (tag intersection scoring, AC-8, AC-11)
+    const relatedPosts = getRelatedPosts(post, publishedPosts);
+
     return {
       params: { slug: post.id },
       props: {
@@ -40,15 +44,16 @@ export async function getStaticPaths() {
         prevPost: prev ? { slug: prev.id, title: prev.data.title } : undefined,
         nextPost: next ? { slug: next.id, title: next.data.title } : undefined,
         seriesPosts,
+        relatedPosts,
       },
     };
   });
 }
 
-const { entry, prevPost, nextPost, seriesPosts } = Astro.props;
+const { entry, prevPost, nextPost, seriesPosts, relatedPosts } = Astro.props;
 const { Content, headings } = await render(entry);
 ---
 
-<PostLayout entry={entry} headings={headings} prevPost={prevPost} nextPost={nextPost} seriesPosts={seriesPosts}>
+<PostLayout entry={entry} headings={headings} prevPost={prevPost} nextPost={nextPost} seriesPosts={seriesPosts} relatedPosts={relatedPosts}>
   <Content components={{ Callout, YouTube, Tweet, Gist }} />
 </PostLayout>
