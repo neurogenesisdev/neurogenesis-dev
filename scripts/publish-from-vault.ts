@@ -428,7 +428,7 @@ function main(): void {
     if (existingPosts.has(slug) && !force) {
       const existingPath = join(blogOutputDir, `${slug}.mdx`);
       const existingContent = readFileSync(existingPath, 'utf-8');
-      if (!existingContent.includes('<!-- vault-source -->')) {
+      if (!existingContent.includes('{/* vault-source */}')) {
         console.warn(`WARN: ${file} — Slug "${slug}" collides with existing manual post. Use --force to overwrite.`);
         results.push({ slug, status: 'skipped', reason: 'slug collision with manual post' });
         continue;
@@ -483,7 +483,7 @@ function main(): void {
       '---',
       ...frontmatterLines,
       '---',
-      '<!-- vault-source -->',
+      '{/* vault-source */}',
       '',
       transformed.trim(),
       '',
