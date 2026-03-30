@@ -14,6 +14,7 @@ const blog = defineCollection({
     math: z.boolean().default(false),
     series: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
     seriesOrder: z.number().int().positive().optional(),
+    publishDate: z.coerce.date().optional(),
   }).refine(
     (data) => !data.updatedDate || data.updatedDate >= data.date,
     { message: 'updatedDate must not be before date', path: ['updatedDate'] }
@@ -24,6 +25,9 @@ const blog = defineCollection({
       return hasSeries === hasOrder;
     },
     { message: 'series and seriesOrder must both be present or both absent', path: ['series'] }
+  ).refine(
+    (data) => !data.publishDate || data.publishDate >= data.date,
+    { message: 'publishDate must not be before date', path: ['publishDate'] }
   ),
 });
 
