@@ -28,7 +28,8 @@
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "shiki": "^4.0.2",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.2.2",
+    "web-vitals": "^5.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",

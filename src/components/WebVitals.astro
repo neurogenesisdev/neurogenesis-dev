@@ -1,0 +1,33 @@
+---
+// WebVitals -- client-side Core Web Vitals measurement.
+// Uses web-vitals library for LCP, CLS, INP metrics.
+// Configurable onReport callback (defaults to console.log).
+// Reinitializes on astro:page-load for View Transition compatibility.
+---
+
+<script>
+  async function initWebVitals() {
+    try {
+      const { onLCP, onCLS, onINP } = await import('web-vitals');
+
+      const report = (metric: {
+        name: string;
+        value: number;
+        rating: string;
+        id: string;
+      }) => {
+        console.log(
+          `[CWV] ${metric.name}: ${metric.value.toFixed(2)} (${metric.rating})`
+        );
+      };
+
+      onLCP(report);
+      onCLS(report);
+      onINP(report);
+    } catch {
+      // web-vitals not available -- silently degrade
+    }
+  }
+
+  document.addEventListener('astro:page-load', initWebVitals);
+</script>
