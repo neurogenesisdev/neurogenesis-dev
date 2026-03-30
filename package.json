@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/",
     "lint:fix": "eslint src/ --fix",
+    "lint:content": "tsx scripts/lint-content.ts",
     "check": "astro check",
     "deploy:staging": "npm run build && wrangler pages deploy dist --project-name neurogenesis-blog --branch staging",
     "deploy": "npm run build && wrangler pages deploy dist --project-name neurogenesis-blog --branch main"

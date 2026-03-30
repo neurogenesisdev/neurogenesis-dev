@@ -1,4 +1,4 @@
-Run quality gates (typecheck → lint → astro check → build) for the project.
+Run quality gates (typecheck → lint → lint:content → astro check → build) for the project.
 
 No arguments required.
 
@@ -9,6 +9,7 @@ Run checks **sequentially** (stop on first failure):
 ```bash
 npm run typecheck
 npm run lint
+npm run lint:content
 npx astro check
 npm run build
 ```
@@ -26,6 +27,7 @@ Report a summary table with pass/fail per check. On failure, show the **first 15
 |-------|--------|
 | typecheck | PASS |
 | lint | PASS |
+| lint:content | PASS |
 | astro check | PASS |
 | build | PASS |
 
@@ -39,6 +41,7 @@ On failure:
 |-------|--------|
 | typecheck | PASS |
 | lint | FAIL |
+| lint:content | — |
 | astro check | — |
 | build | — |
 
