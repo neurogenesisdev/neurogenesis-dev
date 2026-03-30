@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isPostVisible } from '../../lib/content-filters';
 
-const posts = await getCollection('blog', ({ data }) => data.published);
+const posts = await getCollection('blog', (post) => isPostVisible(post));
 
 const tagCounts = new Map<string, number>();
 for (const post of posts) {

@@ -3,9 +3,10 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/PostCard.astro';
+import { isPostVisible } from '../../../lib/content-filters';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => data.published && data.series);
+  const posts = await getCollection('blog', (post) => isPostVisible(post) && !!post.data.series);
   const seriesMap = new Map<string, CollectionEntry<'blog'>[]>();
 
   for (const post of posts) {

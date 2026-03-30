@@ -5,9 +5,9 @@ import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
+import { getVisiblePosts } from '../lib/content-filters';
 
-const posts = (await getCollection('blog', ({ data }) => data.published))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const posts = await getVisiblePosts();
 const projects = (await getCollection('projects'))
   .sort((a, b) => a.data.order - b.data.order);
 ---

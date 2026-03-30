@@ -5,11 +5,12 @@ import Callout from '../../components/Callout.astro';
 import YouTube from '../../components/YouTube.astro';
 import Tweet from '../../components/Tweet.astro';
 import Gist from '../../components/Gist.astro';
+import { isPostVisible } from '../../lib/content-filters';
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('blog');
   const publishedPosts = allPosts
-    .filter((p) => p.data.published)
+    .filter((p) => isPostVisible(p))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   const routePosts = import.meta.env.DEV ? allPosts : publishedPosts;

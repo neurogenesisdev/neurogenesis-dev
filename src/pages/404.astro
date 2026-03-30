@@ -1,11 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../lib/utils';
+import { getVisiblePosts } from '../lib/content-filters';
 
-const recentPosts = (await getCollection('blog', ({ data }) => data.published))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
+const recentPosts = (await getVisiblePosts()).slice(0, 3);
 ---
 
 <BaseLayout title="Page Not Found">
