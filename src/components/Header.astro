@@ -2,6 +2,7 @@
 import { SITE, NAV_LINKS } from '../lib/constants';
 import SearchButton from './SearchButton.astro';
 import MobileMenu from './MobileMenu.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 const pathname = Astro.url.pathname;
 ---
@@ -30,6 +31,7 @@ const pathname = Astro.url.pathname;
           {link.label}
         </a>
       ))}
+      <ThemeToggle />
       <SearchButton />
     </div>
 

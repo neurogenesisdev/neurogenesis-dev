@@ -1,5 +1,6 @@
 ---
 import { NAV_LINKS } from '../lib/constants';
+import ThemeToggle from './ThemeToggle.astro';
 
 const pathname = Astro.url.pathname;
 ---
@@ -44,6 +45,10 @@ const pathname = Astro.url.pathname;
           </svg>
           Search
         </button>
+        <div class="mt-4 pt-4 border-t border-border flex items-center gap-2">
+          <span class="text-sm text-muted">Theme</span>
+          <ThemeToggle />
+        </div>
       </div>
     </nav>
   </details>

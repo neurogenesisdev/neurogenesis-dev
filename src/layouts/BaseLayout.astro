@@ -106,6 +106,21 @@ const jsonLd = buildJsonLd();
     <!-- JSON-LD structured data -->
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
+    <!-- Theme FOUC prevention: must run synchronously before first paint -->
+    <script is:inline>
+      (function() {
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light') {
+            document.documentElement.classList.add('light');
+          } else if (stored === 'dark') {
+            document.documentElement.classList.remove('light');
+          } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+            document.documentElement.classList.add('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <slot name="head" />
     <ClientRouter />
   </head>
