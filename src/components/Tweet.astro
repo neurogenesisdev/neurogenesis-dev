@@ -1,0 +1,68 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const tweetUrl = `https://twitter.com/i/status/${id}`;
+---
+
+<div class="my-6" data-tweet-container>
+  <div data-tweet-target>
+    <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
+      <a href={tweetUrl}>View tweet</a>
+    </blockquote>
+  </div>
+  <div data-tweet-fallback class="hidden border border-border rounded-lg p-4">
+    <p class="text-muted text-sm">Tweet failed to load.</p>
+    <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-sm">
+      View on Twitter
+    </a>
+  </div>
+  <noscript>
+    <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
+      View on Twitter
+    </a>
+  </noscript>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const containers = document.querySelectorAll<HTMLElement>('[data-tweet-container]');
+    containers.forEach((container) => {
+      if (container.dataset.initialized) return;
+      container.dataset.initialized = 'true';
+
+      const target = container.querySelector('[data-tweet-target]');
+      const fallback = container.querySelector<HTMLElement>('[data-tweet-fallback]');
+      if (!target || !fallback) return;
+
+      // If Twitter widgets already loaded, just re-render
+      const twttr = (window as Record<string, unknown>).twttr as
+        | { widgets: { load: (el: Element) => void } }
+        | undefined;
+      if (twttr) {
+        twttr.widgets.load(target);
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://platform.twitter.com/widgets.js';
+      script.async = true;
+
+      const timeout = setTimeout(() => {
+        fallback.classList.remove('hidden');
+        target.classList.add('hidden');
+      }, 5000);
+
+      script.onload = () => clearTimeout(timeout);
+      script.onerror = () => {
+        clearTimeout(timeout);
+        fallback.classList.remove('hidden');
+        target.classList.add('hidden');
+      };
+
+      target.appendChild(script);
+    });
+  });
+</script>
