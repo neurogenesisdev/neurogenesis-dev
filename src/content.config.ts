@@ -11,14 +11,24 @@ const blog = defineCollection({
     tags: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)).min(1),
     published: z.boolean().default(false),
     cover: z.string().optional(),
+    math: z.boolean().default(false),
+    series: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
+    seriesOrder: z.number().int().positive().optional(),
   }).refine(
     (data) => !data.updatedDate || data.updatedDate >= data.date,
     { message: 'updatedDate must not be before date', path: ['updatedDate'] }
+  ).refine(
+    (data) => {
+      const hasSeries = data.series !== undefined;
+      const hasOrder = data.seriesOrder !== undefined;
+      return hasSeries === hasOrder;
+    },
+    { message: 'series and seriesOrder must both be present or both absent', path: ['series'] }
   ),
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './content/projects' }),
+  loader: glob({ pattern: '**/*.mdx', base: './content/projects' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -27,7 +37,6 @@ const projects = defineCollection({
     tech: z.array(z.string()).min(1),
     status: z.enum(['active', 'shipped', 'archived', 'planned']),
     order: z.number(),
-    slug: z.string().optional(),
   }),
 });
 
