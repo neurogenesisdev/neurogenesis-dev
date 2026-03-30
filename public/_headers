@@ -3,4 +3,4 @@
 # GiscusComments, ReadingProgress, ImageLightbox, LinkPreview, Tweet).
 # Revisit when/if scripts are migrated to external files or hashes.
 /*
-  Content-Security-Policy: frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://giscus.app https://platform.twitter.com https://syndication.twitter.com; script-src 'self' 'unsafe-inline' https://platform.twitter.com https://giscus.app
+  Content-Security-Policy: frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://giscus.app https://platform.twitter.com https://syndication.twitter.com; script-src 'self' 'unsafe-inline' https://platform.twitter.com https://giscus.app https://cdn.jsdelivr.net
