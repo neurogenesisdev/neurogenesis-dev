@@ -1,0 +1,58 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  basePath: string;
+}
+
+const { currentPage, totalPages, basePath } = Astro.props;
+
+const prevPage =
+  currentPage > 1
+    ? currentPage === 2
+      ? basePath
+      : `${basePath}/page/${currentPage - 1}`
+    : undefined;
+
+const nextPage =
+  currentPage < totalPages
+    ? `${basePath}/page/${currentPage + 1}`
+    : undefined;
+---
+
+{totalPages > 1 && (
+  <nav
+    class="mt-8 flex items-center justify-between"
+    aria-label="Blog pagination"
+  >
+    <div class="flex-1">
+      {prevPage ? (
+        <a
+          href={prevPage}
+          class="inline-flex items-center gap-1 text-sm text-muted hover:text-accent transition-colors duration-150"
+        >
+          &larr; Previous
+        </a>
+      ) : (
+        <span class="text-sm text-border">&larr; Previous</span>
+      )}
+    </div>
+
+    <span class="text-sm text-muted">
+      Page {currentPage} of {totalPages}
+    </span>
+
+    <div class="flex-1 text-right">
+      {nextPage ? (
+        <a
+          href={nextPage}
+          class="inline-flex items-center gap-1 text-sm text-muted hover:text-accent transition-colors duration-150"
+        >
+          Next &rarr;
+        </a>
+      ) : (
+        <span class="text-sm text-border">Next &rarr;</span>
+      )}
+    </div>
+  </nav>
+)}

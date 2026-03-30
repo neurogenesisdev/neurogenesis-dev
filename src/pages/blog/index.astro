@@ -1,16 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
+import Pagination from '../../components/Pagination.astro';
 import ScrollReveal from '../../components/ScrollReveal.astro';
 import { getVisiblePosts } from '../../lib/content-filters';
 
-const posts = await getVisiblePosts();
+const POSTS_PER_PAGE = 10;
+
+const allPosts = await getVisiblePosts();
+const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+const posts = allPosts.slice(0, POSTS_PER_PAGE);
 ---
 
 <BaseLayout title="Blog" description="All blog posts on neurogenesis.dev">
   <div class="max-w-prose mx-auto px-4 py-12">
     <h1 class="text-3xl font-semibold text-heading">Blog</h1>
-    <p class="mt-2 text-muted">Thoughts on software engineering, science, and building in public.</p>
+    <p class="mt-2 text-muted">
+      Thoughts on software engineering, science, and building in public.
+    </p>
 
     {posts.length > 0 ? (
       <div class="mt-8 space-y-4">
@@ -23,5 +30,11 @@ const posts = await getVisiblePosts();
     ) : (
       <p class="mt-8 text-muted italic">No posts yet. Check back soon.</p>
     )}
+
+    <Pagination
+      currentPage={1}
+      totalPages={totalPages}
+      basePath="/blog"
+    />
   </div>
 </BaseLayout>
