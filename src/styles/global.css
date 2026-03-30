@@ -42,6 +42,40 @@
   --font-mono: 'JetBrains Mono', ui-monospace, 'Fira Code', monospace;
 }
 
+/* -- Light theme overrides ---------------------- */
+
+html.light {
+  --color-background: #ffffff;
+  --color-card: #f4f4f5;
+  --color-card-hover: #e4e4e7;
+  --color-border: #e4e4e7;
+  --color-body: #3f3f46;
+  --color-heading: #18181b;
+  --color-muted: #71717a;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-accent-secondary: #a855f7;
+  --color-accent-glow: rgba(99, 102, 241, 0.15);
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-code-bg: #f4f4f5;
+  --color-code-text: #18181b;
+  --color-highlight: rgba(99, 102, 241, 0.1);
+  --color-accent-hover-secondary: #7c3aed;
+  --color-accent-secondary-glow: rgba(168, 85, 247, 0.10);
+}
+
+/* Light theme card shadow adjustments */
+html.light .card-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+html.light [data-card]:hover {
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    0 0 20px var(--color-accent-glow);
+}
+
 /* ── Base ──────────────────────────────────────── */
 
 body {
