@@ -11,6 +11,7 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  autoOgImage?: string;
   type?: 'website' | 'article';
   publishedDate?: Date;
 }
@@ -19,6 +20,7 @@ const {
   title,
   description = SITE.description,
   ogImage,
+  autoOgImage,
   type = 'website',
   publishedDate,
 } = Astro.props;
@@ -29,7 +31,9 @@ const resolvedOgImage = ogImage
   ? ogImage.startsWith('http')
     ? ogImage
     : new URL(ogImage, SITE.url).href
-  : undefined;
+  : autoOgImage
+    ? new URL(autoOgImage, SITE.url).href
+    : undefined;
 
 // JSON-LD structured data
 const isHomepage = Astro.url.pathname === '/';
@@ -97,6 +101,7 @@ const jsonLd = buildJsonLd();
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={SITE.twitter} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
 
     <!-- JSON-LD structured data -->
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
