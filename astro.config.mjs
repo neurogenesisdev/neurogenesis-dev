@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
+import remarkMermaid from './src/plugins/remark-mermaid';
 import rehypeKatex from 'rehype-katex';
 import rehypeStripFirstH1 from './src/plugins/rehype-strip-first-h1';
 import rehypeSidenotes from './src/plugins/rehype-sidenotes';
@@ -19,7 +20,7 @@ export default defineConfig({
     shikiConfig: {
       theme: 'github-dark',
     },
-    remarkPlugins: [remarkGfm, remarkMath],
+    remarkPlugins: [remarkGfm, remarkMath, remarkMermaid],
     rehypePlugins: [
       rehypeStripFirstH1,
       rehypeSidenotes,

@@ -47,3 +47,6 @@ Thumbs.db
 
 # Generated OG images (build-time)
 public/og/
+
+# Vault publish config (contains local path)
+.vault-config.json

@@ -110,16 +110,20 @@ const jsonLd = buildJsonLd();
     <!-- Theme FOUC prevention: must run synchronously before first paint -->
     <script is:inline>
       (function() {
-        try {
-          const stored = localStorage.getItem('theme');
-          if (stored === 'light') {
-            document.documentElement.classList.add('light');
-          } else if (stored === 'dark') {
-            document.documentElement.classList.remove('light');
-          } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-            document.documentElement.classList.add('light');
-          }
-        } catch { /* localStorage unavailable */ }
+        function applyTheme() {
+          try {
+            const stored = localStorage.getItem('theme');
+            if (stored === 'light') {
+              document.documentElement.classList.add('light');
+            } else if (stored === 'dark') {
+              document.documentElement.classList.remove('light');
+            } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+              document.documentElement.classList.add('light');
+            }
+          } catch { /* localStorage unavailable */ }
+        }
+        applyTheme();
+        document.addEventListener('astro:after-swap', applyTheme);
       })();
     </script>
     <slot name="head" />

@@ -369,3 +369,11 @@ body {
 .katex .mfrac .frac-line {
   border-color: var(--color-body);
 }
+
+/* ── Mermaid diagram styling ─────────────── */
+
+pre.mermaid {
+  background: transparent;
+  border: none;
+  text-align: center;
+}

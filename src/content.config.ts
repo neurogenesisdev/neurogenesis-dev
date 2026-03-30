@@ -12,6 +12,7 @@ const blog = defineCollection({
     published: z.boolean().default(false),
     cover: z.string().optional(),
     math: z.boolean().default(false),
+    mermaid: z.boolean().default(false),
     series: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
     seriesOrder: z.number().int().positive().optional(),
     publishDate: z.coerce.date().optional(),

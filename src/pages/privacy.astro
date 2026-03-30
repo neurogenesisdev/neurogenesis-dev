@@ -48,6 +48,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <strong>GitHub Gist</strong> (<a href="https://gist.github.com" target="_blank" rel="noopener noreferrer">gist.github.com</a>) --
           Code snippets are fetched from GitHub at build time and rendered as static HTML. Your browser does not make requests to GitHub when viewing Gist embeds.
         </li>
+        <li>
+          <strong>Mermaid Diagrams</strong> (<a href="https://cdn.jsdelivr.net" target="_blank" rel="noopener noreferrer">cdn.jsdelivr.net</a>) --
+          Blog posts containing diagrams load <a href="https://mermaid.js.org" target="_blank" rel="noopener noreferrer">mermaid.js</a> from the jsdelivr CDN to render diagrams client-side. This library is only loaded on posts that explicitly enable it. jsdelivr may log standard request metadata.
+          See <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsdelivr's privacy policy</a>.
+        </li>
       </ul>
       <p>
         Beyond newsletter subscriptions, aggregate analytics, and the comment system described above,
