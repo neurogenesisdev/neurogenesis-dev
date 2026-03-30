@@ -121,18 +121,21 @@ jobs:
           Trigger: $EVENT_NAME"
           git push
 
-      # ── Deploy to staging ──────────────────────
+      # ── Deploy to staging (reuse existing dist/) ─
       - name: Deploy to staging
-        run: npm run deploy:staging
+        if: steps.changes.outputs.has_changes == 'true'
+        run: npx wrangler pages deploy dist --project-name neurogenesis-blog --branch staging
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Wait for CF Pages propagation
+        if: steps.changes.outputs.has_changes == 'true'
         run: sleep 15
 
       # ── Smoke test staging ─────────────────────
       - name: Smoke test staging
+        if: steps.changes.outputs.has_changes == 'true'
         run: |
           curl --fail --silent https://staging.neurogenesis-blog.pages.dev/ | grep -q 'neurogenesis' || (echo "Staging / missing site name in title"; exit 1)
           curl --fail --silent https://staging.neurogenesis-blog.pages.dev/blog | grep -q 'neurogenesis' || (echo "Staging /blog missing site name in title"; exit 1)
@@ -140,7 +143,8 @@ jobs:
 
       # ── Deploy to production ───────────────────
       - name: Deploy to production
-        run: npm run deploy
+        if: steps.changes.outputs.has_changes == 'true'
+        run: npx wrangler pages deploy dist --project-name neurogenesis-blog --branch main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
