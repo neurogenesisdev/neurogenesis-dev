@@ -4,6 +4,7 @@ Astro blog on Cloudflare Pages — clean minimal dark design (Linear/Vercel/Rayc
 
 ## CRITICAL Constraints
 - **NEVER** commit secrets — use `wrangler secret put` or environment variables
+- **NEVER** include real secrets in plan files, specs, or memory notes — use placeholders and reference the runtime secrets file path
 - **NEVER** add inline styles — Tailwind/CSS custom properties only
 - **NEVER** add client-side JS unless explicitly needed (Astro islands)
 - **ALWAYS** validate content schemas with Zod in `content.config.ts`
