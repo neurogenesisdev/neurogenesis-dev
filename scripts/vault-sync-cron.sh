@@ -29,16 +29,11 @@ touch "$LOCK_FILE"
 echo "$(date -Iseconds) Starting Obsidian Sync..."
 if command -v ob &>/dev/null; then
   cd "$VAULT_DIR"
-  SYNC_OUTPUT=$(ob sync 2>&1) && {
-    echo "$(date -Iseconds) Obsidian Sync complete"
-  } || {
-    if echo "$SYNC_OUTPUT" | grep -qi "already running"; then
-      echo "$(date -Iseconds) Obsidian Sync already running, proceeding"
-    else
-      echo "$(date -Iseconds) ob sync failed: $SYNC_OUTPUT"
-      exit 1
-    fi
+  ob sync 2>&1 || {
+    echo "$(date -Iseconds) ob sync failed, aborting"
+    exit 1
   }
+  echo "$(date -Iseconds) Obsidian Sync complete"
 else
   echo "$(date -Iseconds) ob CLI not found, skipping sync step"
 fi
