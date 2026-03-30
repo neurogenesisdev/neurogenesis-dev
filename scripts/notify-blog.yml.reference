@@ -1,0 +1,35 @@
+# Reference: This workflow should be placed at
+# .github/workflows/notify-blog.yml in the neurogenesis-drafts repo.
+#
+# Required secret: BLOG_REPO_TOKEN
+#   Fine-grained PAT scoped to Luis-Gordon/neurogenesis-blog
+#   Permissions: contents: write (required for repository_dispatch)
+
+name: Notify Blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'publish/blog/**'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch to blog repo
+        run: |
+          curl --fail-with-body --silent --show-error -X POST \
+            -H "Accept: application/vnd.github.v3+json" \
+            -H "Authorization: Bearer ${{ secrets.BLOG_REPO_TOKEN }}" \
+            https://api.github.com/repos/Luis-Gordon/neurogenesis-blog/dispatches \
+            -d '{
+              "event_type": "vault-publish",
+              "client_payload": {
+                "source_repo": "${{ github.repository }}",
+                "branch": "${{ github.ref_name }}",
+                "commit_sha": "${{ github.sha }}"
+              }
+            }'
+          echo "Dispatch sent to neurogenesis-blog"
