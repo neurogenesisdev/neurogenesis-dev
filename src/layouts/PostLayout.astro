@@ -13,6 +13,7 @@ import ReadingProgress from '../components/ReadingProgress.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import LinkPreview from '../components/LinkPreview.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
+import MermaidInit from '../components/MermaidInit.astro';
 import { formatDate, readingTime, isSameDay } from '../lib/utils';
 
 interface SeriesPost {
@@ -49,6 +50,7 @@ const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
   {entry.data.math && (
     <link rel="stylesheet" href="/katex/katex.min.css" slot="head" />
   )}
+  {entry.data.mermaid && <MermaidInit />}
 
   <ReadingProgress />
 
