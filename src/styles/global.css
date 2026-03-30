@@ -325,3 +325,13 @@ body {
     border-width: 0;
   }
 }
+
+/* ── KaTeX dark theme overrides ─ */
+.katex {
+  color: var(--color-body);
+  font-size: 1.1em;
+}
+
+.katex .mfrac .frac-line {
+  border-color: var(--color-body);
+}

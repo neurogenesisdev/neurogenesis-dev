@@ -4,6 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 import rehypeStripFirstH1 from './src/plugins/rehype-strip-first-h1';
 import rehypeSidenotes from './src/plugins/rehype-sidenotes';
 
@@ -17,10 +19,11 @@ export default defineConfig({
     shikiConfig: {
       theme: 'github-dark',
     },
-    remarkPlugins: [remarkGfm],
+    remarkPlugins: [remarkGfm, remarkMath],
     rehypePlugins: [
       rehypeStripFirstH1,
       rehypeSidenotes,
+      rehypeKatex,
       [rehypeAutolinkHeadings, {
         behavior: 'prepend',
         properties: {
