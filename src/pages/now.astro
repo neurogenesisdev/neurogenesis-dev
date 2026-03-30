@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/constants';
+---
+
+<BaseLayout title="Now" description={`What ${SITE.author} is focused on right now.`}>
+  <div class="max-w-prose mx-auto px-4 py-12">
+    <h1 class="text-3xl font-semibold text-heading">Now</h1>
+    <p class="mt-2 text-muted">What I'm focused on right now. Updated periodically.</p>
+
+    <div class="mt-8 prose max-w-none">
+      <h2>Currently Working On</h2>
+      <ul>
+        <li>Building <a href="/projects">neurogenesis.dev</a> in public</li>
+        <li>Exploring AI-assisted development workflows</li>
+      </ul>
+
+      <h2>Currently Reading</h2>
+      <ul>
+        <li>Staying curious, always learning</li>
+      </ul>
+
+      <h2>Currently Thinking About</h2>
+      <ul>
+        <li>How to learn faster and retain more</li>
+        <li>The intersection of neuroscience and software engineering</li>
+      </ul>
+    </div>
+
+    <p class="mt-12 text-sm text-muted">
+      This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">now page</a>.
+    </p>
+  </div>
+</BaseLayout>
