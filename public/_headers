@@ -1,0 +1,6 @@
+# CSP: 'unsafe-inline' is required because Astro bundles all component <script>
+# tags as inline type="module" scripts (CodeCopy, SearchModal, ScrollReveal,
+# GiscusComments, ReadingProgress, ImageLightbox, LinkPreview, Tweet, Gist).
+# Revisit when/if scripts are migrated to external files or hashes.
+/*
+  Content-Security-Policy: frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://giscus.app; script-src 'self' 'unsafe-inline' https://platform.twitter.com https://gist.github.com https://giscus.app
