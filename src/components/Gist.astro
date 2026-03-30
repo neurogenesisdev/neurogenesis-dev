@@ -1,110 +1,116 @@
 ---
+import { createHighlighter } from 'shiki';
+import type { BundledLanguage } from 'shiki';
+
 interface Props {
   id: string;
 }
 
 const { id } = Astro.props;
+const gistHash = id.includes('/') ? id.split('/').pop()! : id;
 const gistUrl = `https://gist.github.com/${id}`;
-const gistScriptUrl = `https://gist.github.com/${id}.js`;
 
-// Build the iframe content as a string for srcdoc
-const iframeHtml = `<!DOCTYPE html>
-<html>
-<head>
-<base target="_blank">
-<style>
-body { margin: 0; font-family: 'JetBrains Mono', monospace; background: transparent; }
-.gist .gist-file { border: none !important; }
-.gist .gist-data { background: #0d1117 !important; border: none !important; }
-.gist .gist-meta { background: #161b22 !important; color: #8b949e !important; }
-.gist .gist-meta a { color: #58a6ff !important; }
-.gist .blob-code { color: #c9d1d9 !important; background: #0d1117 !important; }
-.gist .blob-num { color: #484f58 !important; background: #0d1117 !important; }
-</style>
-</head>
-<body>
-<script src="${gistScriptUrl}"><\/script>
-<script>
-// Signal parent when Gist content has rendered
-var poll = setInterval(function() {
-  if (document.querySelector('.gist')) {
-    clearInterval(poll);
-    window.parent.postMessage('gist-loaded', '*');
+// Language alias map: GitHub API display name → Shiki grammar ID
+const LANG_ALIASES: Record<string, string> = {
+  'c++': 'cpp',
+  'c#': 'csharp',
+  'objective-c': 'objc',
+  'objective-c++': 'objc',
+  'shell': 'bash',
+  'viml': 'vim',
+};
+
+function resolveLanguage(githubLang: string | null): string {
+  if (!githubLang) return 'text';
+  const lower = githubLang.toLowerCase();
+  return LANG_ALIASES[lower] ?? lower;
+}
+
+interface GistFile {
+  filename: string;
+  language: string | null;
+  content: string;
+  truncated: boolean;
+  raw_url: string;
+}
+
+let files: GistFile[] = [];
+let fetchError = false;
+
+try {
+  const res = await fetch(`https://api.github.com/gists/${gistHash}`);
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  const data = await res.json();
+  files = Object.values(data.files) as GistFile[];
+
+  // Fetch full content for truncated files
+  for (let i = 0; i < files.length; i++) {
+    if (files[i].truncated && files[i].raw_url) {
+      const rawRes = await fetch(files[i].raw_url);
+      if (rawRes.ok) {
+        files[i].content = await rawRes.text();
+      }
+    }
   }
-}, 200);
-setTimeout(function() { clearInterval(poll); }, 4500);
-<\/script>
-</body>
-</html>`;
+} catch {
+  fetchError = true;
+}
+
+// Highlight all files with Shiki at build time
+let highlightedFiles: { filename: string; html: string }[] = [];
+if (!fetchError && files.length > 0) {
+  const langs = [...new Set(files.map(f => resolveLanguage(f.language)))];
+  const validLangs = langs.filter(l => l !== 'text');
+
+  const highlighter = await createHighlighter({
+    themes: ['github-dark'],
+    langs: validLangs.length > 0 ? validLangs as BundledLanguage[] : ['text' as BundledLanguage],
+  });
+
+  const loadedLangs = highlighter.getLoadedLanguages();
+
+  highlightedFiles = files.map(file => {
+    let lang = resolveLanguage(file.language);
+    if (lang !== 'text' && !loadedLangs.includes(lang)) {
+      lang = 'text';
+    }
+
+    let html = highlighter.codeToHtml(file.content, {
+      lang,
+      theme: 'github-dark',
+    });
+
+    // Add astro-code class for CodeCopy compatibility
+    html = html.replace('class="shiki', 'class="shiki astro-code');
+
+    return { filename: file.filename, html };
+  });
+}
 ---
 
-<div class="my-6" data-gist-container>
-  <div data-gist-target>
-    <iframe
-      srcdoc={iframeHtml}
-      title={`GitHub Gist: ${id}`}
-      class="w-full rounded-lg border border-border"
-      sandbox="allow-scripts allow-same-origin"
-      loading="lazy"
-      referrerpolicy="no-referrer"
-    ></iframe>
-  </div>
-  <div data-gist-fallback class="hidden border border-border rounded-lg p-4">
-    <p class="text-muted text-sm">Gist failed to load.</p>
-    <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-sm">
-      View on GitHub
-    </a>
-  </div>
-  <noscript>
-    <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
-      View on GitHub
-    </a>
-  </noscript>
+<div class="my-6">
+  {fetchError ? (
+    <div class="border border-border rounded-lg p-4">
+      <p class="text-muted text-sm">Gist could not be loaded at build time.</p>
+      <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-sm">
+        View on GitHub
+      </a>
+    </div>
+  ) : (
+    <div class="space-y-2">
+      {highlightedFiles.map(({ filename, html }) => (
+        <div class="rounded-lg border border-border overflow-hidden">
+          <div class="px-4 py-2 text-xs text-muted bg-[var(--color-surface)] border-b border-border font-mono">
+            {filename}
+          </div>
+          <div set:html={html} />
+        </div>
+      ))}
+      <div class="text-right">
+        <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-xs">
+          View on GitHub
+        </a>
+      </div>
+    </div>
+  )}
 </div>
-
-<script>
-  document.addEventListener('astro:page-load', () => {
-    const containers = document.querySelectorAll<HTMLElement>('[data-gist-container]');
-    containers.forEach((container) => {
-      if (container.dataset.initialized) return;
-      container.dataset.initialized = 'true';
-
-      const iframe = container.querySelector('iframe');
-      const fallback = container.querySelector<HTMLElement>('[data-gist-fallback]');
-      const target = container.querySelector<HTMLElement>('[data-gist-target]');
-      if (!iframe || !fallback || !target) return;
-
-      const timeout = setTimeout(() => {
-        fallback.classList.remove('hidden');
-        target.classList.add('hidden');
-      }, 5000);
-
-      // Listen for success signal from inside the iframe via postMessage
-      // srcdoc iframes report origin as 'null' (string literal)
-      const onMessage = (event: MessageEvent) => {
-        if (event.origin !== 'null' && event.origin !== window.location.origin) return;
-        if (event.data === 'gist-loaded') {
-          clearTimeout(timeout);
-          window.removeEventListener('message', onMessage);
-          // Auto-resize iframe to content height
-          // Dynamic height requires inline style (no Tailwind class for runtime px values)
-          try {
-            const doc = iframe.contentDocument;
-            if (doc && doc.body) {
-              iframe.style.height = doc.body.scrollHeight + 'px';
-            }
-          } catch {
-            iframe.style.height = '300px';
-          }
-        }
-      };
-      window.addEventListener('message', onMessage);
-
-      iframe.addEventListener('error', () => {
-        clearTimeout(timeout);
-        fallback.classList.remove('hidden');
-        target.classList.add('hidden');
-      });
-    });
-  });
-</script>
