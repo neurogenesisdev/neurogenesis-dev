@@ -46,6 +46,7 @@ setTimeout(function() { clearInterval(poll); }, 4500);
       class="w-full rounded-lg border border-border"
       sandbox="allow-scripts allow-same-origin"
       loading="lazy"
+      referrerpolicy="no-referrer"
     ></iframe>
   </div>
   <div data-gist-fallback class="hidden border border-border rounded-lg p-4">
@@ -79,11 +80,14 @@ setTimeout(function() { clearInterval(poll); }, 4500);
       }, 5000);
 
       // Listen for success signal from inside the iframe via postMessage
+      // srcdoc iframes report origin as 'null' (string literal)
       const onMessage = (event: MessageEvent) => {
+        if (event.origin !== 'null' && event.origin !== window.location.origin) return;
         if (event.data === 'gist-loaded') {
           clearTimeout(timeout);
           window.removeEventListener('message', onMessage);
           // Auto-resize iframe to content height
+          // Dynamic height requires inline style (no Tailwind class for runtime px values)
           try {
             const doc = iframe.contentDocument;
             if (doc && doc.body) {
