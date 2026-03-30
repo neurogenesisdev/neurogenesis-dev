@@ -2,5 +2,9 @@
   "hello-world": {
     "title": "Hello World",
     "excerpt": "First post — testing the Astro content pipeline."
+  },
+  "building-in-public": {
+    "title": "Building in Public",
+    "excerpt": "Why I chose to document the creation of this blog from day one."
   }
 }
