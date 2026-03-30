@@ -1,0 +1,40 @@
+---
+/**
+ * MermaidInit -- loads mermaid.js from CDN and initializes diagram rendering.
+ * Only included on posts with `mermaid: true` in frontmatter (conditional in PostLayout).
+ *
+ * - Loads mermaid@11 from jsdelivr CDN (AC-1)
+ * - securityLevel: 'strict' prevents XSS via DOMPurify (AC-1)
+ * - Theme-aware: uses 'dark' theme unless html.light is present (AC-4)
+ * - Reinitializes on astro:page-load for View Transitions (AC-9)
+ *
+ * Phase 8b — AC-1, AC-2, AC-4, AC-9
+ */
+---
+
+<script>
+  async function initMermaid() {
+    const mermaidBlocks = document.querySelectorAll('pre.mermaid');
+    if (mermaidBlocks.length === 0) return;
+
+    // Dynamically import mermaid from CDN
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+
+    const isLight = document.documentElement.classList.contains('light');
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: isLight ? 'default' : 'dark',
+    });
+
+    // mermaid.run() renders all <pre class="mermaid"> elements
+    await mermaid.run({ nodes: mermaidBlocks });
+  }
+
+  document.addEventListener('astro:page-load', initMermaid);
+  // Note: In-page theme toggle does NOT re-render existing Mermaid diagrams.
+  // Mermaid marks processed nodes and doesn't support re-theming in place.
+  // Diagrams pick up the correct theme on next page navigation (astro:page-load).
+  // This matches KaTeX behavior (static rendering, no dynamic re-theme).
+</script>
