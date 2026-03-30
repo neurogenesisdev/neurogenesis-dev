@@ -1,0 +1,54 @@
+---
+interface SeriesPost {
+  slug: string;
+  title: string;
+  order: number;
+}
+
+interface Props {
+  seriesName: string;
+  currentSlug: string;
+  posts: SeriesPost[];
+}
+
+const { seriesName, currentSlug, posts } = Astro.props;
+
+const sorted = [...posts].sort((a, b) => a.order - b.order);
+const currentIndex = sorted.findIndex((p) => p.slug === currentSlug);
+const prev = currentIndex > 0 ? sorted[currentIndex - 1] : undefined;
+const next = currentIndex < sorted.length - 1 ? sorted[currentIndex + 1] : undefined;
+const currentPosition = currentIndex + 1;
+---
+
+<div class="my-6 rounded-lg border border-border p-4 bg-card/5">
+  <div class="flex items-center justify-between gap-4">
+    <a
+      href={`/blog/series/${seriesName}`}
+      class="text-sm font-medium text-accent hover:underline"
+    >
+      Series: {seriesName}
+    </a>
+    <span class="text-xs text-muted">
+      Part {currentPosition} of {sorted.length}
+    </span>
+  </div>
+
+  {(prev || next) && (
+    <div class="mt-3 flex items-center justify-between gap-4 text-sm">
+      {prev ? (
+        <a href={`/blog/${prev.slug}`} class="text-muted hover:text-accent transition-colors duration-150 truncate">
+          &larr; {prev.title}
+        </a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a href={`/blog/${next.slug}`} class="text-muted hover:text-accent transition-colors duration-150 truncate text-right">
+          {next.title} &rarr;
+        </a>
+      ) : (
+        <span />
+      )}
+    </div>
+  )}
+</div>
