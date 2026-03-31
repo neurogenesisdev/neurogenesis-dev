@@ -95,7 +95,8 @@ jobs:
       - name: Check for content changes
         id: changes
         run: |
-          git add content/blog/ public/images/ || true
+          git add content/blog/
+          git add public/images/ || true
           if git diff --cached --quiet; then
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
             echo "No content changes detected"
