@@ -1,0 +1,71 @@
+---
+title: "Pipeline Test Post"
+date: 2026-03-30
+excerpt: "Testing the Obsidian to Astro publishing pipeline."
+tags: ["meta"]
+published: true
+math: true
+mermaid: true
+---
+{/* vault-source */}
+
+# Pipeline Test
+
+This post tests the conversion pipeline from Obsidian to Astro MDX.
+
+## Standard Markdown
+
+Regular **bold**, *italic*, and `inline code` should pass through unchanged.
+
+- List item one
+- List item two
+
+## Obsidian-Specific Syntax
+
+Wikilink: Some Internal Note
+
+Wikilink with alias: display text
+
+Highlight: <mark>this should become a mark tag</mark>
+
+Obsidian comment: 
+
+Inline tag:  should be removed
+
+<Callout type="info">
+**Callout Test**
+This Obsidian callout should be converted to an Astro Callout component.
+</Callout>
+
+<Callout type="warning">
+**Watch Out**
+Multi-line callout content.
+Second line of the callout.
+</Callout>
+
+## Code Blocks
+
+```javascript
+const x = 42;
+console.log(x);
+```
+
+## Math (auto-detected)
+
+Inline math: $E = mc^2$
+
+Display math:
+
+$$
+\int_0^1 x^2 \, dx = \frac{1}{3}
+$$
+
+## Mermaid (auto-detected)
+
+```mermaid
+graph TD
+    A[Write in Obsidian] --> B[Push via Git]
+    B --> C[GitHub Action]
+    C --> D[Convert MD to MDX]
+    D --> E[Deploy to Cloudflare]
+```
