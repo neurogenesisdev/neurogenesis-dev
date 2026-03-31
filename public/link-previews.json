@@ -1,4 +1,12 @@
 {
+  "test-pipeline": {
+    "title": "Pipeline Test Post",
+    "excerpt": "Testing the Obsidian to Astro publishing pipeline."
+  },
+  "test-mermaid-diagrams": {
+    "title": "Test: Mermaid Diagrams",
+    "excerpt": "Testing Mermaid diagram rendering — flowchart, sequence, state, and pie chart."
+  },
   "test-math-embeds": {
     "title": "Test: Math & Embeds",
     "excerpt": "Testing KaTeX math rendering and embedded content components."
