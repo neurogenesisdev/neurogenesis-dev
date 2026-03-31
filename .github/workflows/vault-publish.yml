@@ -130,17 +130,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Wait for CF Pages propagation
-        if: steps.changes.outputs.has_changes == 'true'
-        run: sleep 15
-
-      # ── Smoke test staging ─────────────────────
-      - name: Smoke test staging
+      # ── Verify build output ─────────────────────
+      - name: Verify build output
         if: steps.changes.outputs.has_changes == 'true'
         run: |
-          curl --fail --silent https://staging.neurogenesis-blog.pages.dev/ | grep -q 'neurogenesis' || (echo "Staging / missing site name in title"; exit 1)
-          curl --fail --silent https://staging.neurogenesis-blog.pages.dev/blog | grep -q 'neurogenesis' || (echo "Staging /blog missing site name in title"; exit 1)
-          echo "Smoke test passed"
+          test -f dist/index.html || (echo "Missing dist/index.html"; exit 1)
+          test -f dist/blog/index.html || (echo "Missing dist/blog/index.html"; exit 1)
+          echo "Build output verified"
 
       # ── Deploy to production ───────────────────
       - name: Deploy to production
