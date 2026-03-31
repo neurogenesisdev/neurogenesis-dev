@@ -11,6 +11,10 @@
     "title": "Test: Math & Embeds",
     "excerpt": "Testing KaTeX math rendering and embedded content components."
   },
+  "telegram-notifications-claude-code": {
+    "title": "Telegram Notifications for Claude Code: Plugin Setup + Custom Hooks",
+    "excerpt": "Set up real-time Telegram alerts for Claude Code — the official plugin for two-way chat and a custom hook that pings you"
+  },
   "hello-world": {
     "title": "Hello World",
     "excerpt": "First post — testing the Astro content pipeline."
