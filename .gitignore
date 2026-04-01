@@ -35,6 +35,9 @@ neurogenesis-vault/.obsidian/sync.json
 neurogenesis-vault/.obsidian/.obsidian-sync/
 neurogenesis-vault/.trash/
 
+# Playwright MCP
+.playwright-mcp/
+
 # OS
 .DS_Store
 Thumbs.db
