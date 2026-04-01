@@ -85,7 +85,7 @@ A good CLAUDE.md eliminates an entire class of friction. It's the difference bet
 
 ### Anatomy of a Root CLAUDE.md
 
-I've settled on a structure with five sections. Not every project needs all of them, but this covers most of what Claude needs to know session after session:
+I've settled on a structure with six sections. Not every project needs all of them, but this covers most of what Claude needs to know session after session:
 
 ```markdown
 # my-project
@@ -103,6 +103,14 @@ Web application — Express API + React frontend.
 | `npm run dev` | Development server |
 | `npm run test` | Test suite |
 
+## Tooling
+
+### CLI Tools
+| Tool | When to Use |
+|------|-------------|
+| `gh` | PRs, issues, CI checks, releases |
+| `npm` | Package management, running scripts |
+
 ## Repository Structure
 
 src/
@@ -119,7 +127,7 @@ src/
 | Architecture | `docs/architecture.md` |
 ```
 
-The project description up top gives Claude immediate context about what kind of codebase it's in. The constraints section establishes hard rules. The commands table means Claude never guesses at script names. The repository structure gives it a mental map so it doesn't need to explore the file tree every time. And the documentation table points Claude to reference material before it starts guessing.
+The project description up top gives Claude immediate context about what kind of codebase it's in. The constraints section establishes hard rules. The commands table means Claude never guesses at script names. The Tooling section surfaces CLI tools like `gh` so Claude knows to use them for PRs, commits, and issue management — we'll cover this more in the [GitHub CLI section](#essential-tooling-the-github-cli) below. The repository structure gives it a mental map so it doesn't need to explore the file tree every time. And the documentation table points Claude to reference material before it starts guessing.
 
 The [companion repo](https://github.com/Luis-Gordon/neurogenesis-dev/blob/main/CLAUDE.md) has a complete example you can start from.
 
