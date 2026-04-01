@@ -15,6 +15,10 @@
     "title": "Telegram Notifications for Claude Code: Plugin Setup + Custom Hooks",
     "excerpt": "Set up real-time Telegram alerts for Claude Code — the official plugin for two-way chat and a custom hook that pings you"
   },
+  "structured-ai-workflow-01-foundation": {
+    "title": "The Foundation That Changes Everything",
+    "excerpt": "Set up CLAUDE.md, domain rules, and git safety hooks that make every AI coding session start with the right context — a "
+  },
   "hello-world": {
     "title": "Hello World",
     "excerpt": "First post — testing the Astro content pipeline."
