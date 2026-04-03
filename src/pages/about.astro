@@ -4,10 +4,8 @@ import { SITE, SOCIAL_LINKS } from '../lib/constants';
 ---
 
 <BaseLayout title="About" description={`About ${SITE.author} — software engineer, builder, and writer.`}>
-  <div class="max-w-prose mx-auto px-4 py-12">
-    <h1 class="text-3xl font-semibold text-heading">About</h1>
+  <div class="site-container py-12">
 
-    <!-- Avatar + intro — responsive: stacked on mobile, side-by-side on desktop -->
     <div class="mt-8 flex flex-col sm:flex-row gap-6 items-start">
       <div class="shrink-0 mx-auto sm:mx-0">
         <div class="avatar-wrapper size-28 rounded-full border-2 border-border overflow-hidden bg-card flex items-center justify-center">
@@ -25,6 +23,7 @@ import { SITE, SOCIAL_LINKS } from '../lib/constants';
         </div>
       </div>
       <div class="prose max-w-none">
+        <h1 class="text-3xl font-semibold text-heading mt-0">About</h1>
         <p>
           I'm {SITE.author}, a software engineer who builds things at the intersection of
           code and curiosity. I'm fascinated by how the brain works, how software systems
@@ -42,7 +41,7 @@ import { SITE, SOCIAL_LINKS } from '../lib/constants';
       </div>
     </div>
 
-    <div class="mt-12 prose max-w-none">
+    <div class="mt-12 sm:ml-[8.5rem] prose max-w-none">
       <h2>What I Write About</h2>
       <ul>
         <li><strong>Software engineering</strong> — architecture, tooling, and building for the web</li>
@@ -51,7 +50,7 @@ import { SITE, SOCIAL_LINKS } from '../lib/constants';
       </ul>
     </div>
 
-    <div class="mt-12 prose max-w-none">
+    <div class="mt-12 sm:ml-[8.5rem] prose max-w-none">
       <h2>More</h2>
       <ul>
         <li><a href="/now">Now</a> — what I'm currently focused on</li>
@@ -60,7 +59,7 @@ import { SITE, SOCIAL_LINKS } from '../lib/constants';
     </div>
 
     <!-- Elsewhere — styled as icon+text pairs -->
-    <div class="mt-12">
+    <div class="mt-12 sm:ml-[8.5rem]">
       <h2 class="text-xl font-semibold text-heading">Elsewhere</h2>
       <div class="mt-4 flex flex-col gap-3">
         <a

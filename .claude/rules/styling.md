@@ -8,4 +8,4 @@ globs: "src/styles/**,**/*.astro,**/*.tsx"
 - No external font CDN requests (Google Fonts, Adobe Fonts)
 - Code blocks: Shiki `github-dark` theme (built into Astro, zero extra deps)
 - Hover effects: CSS transitions only (border-color, transform, opacity)
-- Max prose width: `max-w-prose` (~65ch) for readability
+- Site container: `site-container` (64rem) for page layouts; `max-w-prose` (~65ch) for blog post body text

@@ -11,6 +11,7 @@
   font-display: swap;
 }
 
+
 @font-face {
   font-family: 'JetBrains Mono';
   src: url('/fonts/jetbrains-mono-regular.woff2') format('woff2');
@@ -18,6 +19,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 
 /* ── Theme tokens ──────────────────────────────── */
 
@@ -40,6 +42,16 @@
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Fira Code', monospace;
+}
+
+
+
+/* ── Layout container ─────────────────────────── */
+
+@utility site-container {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
 
 /* -- Light theme overrides ---------------------- */
@@ -65,16 +77,19 @@ html.light {
   --color-accent-secondary-glow: rgba(168, 85, 247, 0.10);
 }
 
+
 /* Light theme card shadow adjustments */
 html.light .card-shadow {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
+
 
 html.light [data-card]:hover {
   box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.1),
     0 0 20px var(--color-accent-glow);
 }
+
 
 /* ── Base ──────────────────────────────────────── */
 
@@ -84,6 +99,7 @@ body {
   font-family: var(--font-sans);
   line-height: 1.7;
 }
+
 
 /* ── Prose dark overrides ──────────────────────── */
 
@@ -103,9 +119,11 @@ body {
   --tw-prose-bullets: var(--color-muted);
 }
 
+
 .prose a:hover {
   color: var(--color-accent-hover);
 }
+
 
 .prose :where(code):not(:where(pre *)) {
   background-color: var(--color-card);
@@ -114,10 +132,12 @@ body {
   font-size: 0.875em;
 }
 
+
 .prose :where(pre) {
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
 }
+
 
 /* ── Anchor links on headings ─────────────────── */
 
@@ -130,22 +150,27 @@ body {
   transition: opacity 150ms ease;
 }
 
+
 .anchor-link:hover {
   color: var(--color-accent);
 }
+
 
 *:hover > .anchor-link,
 .anchor-link:focus {
   opacity: 1;
 }
 
+
 .prose :where(h2, h3, h4) {
   position: relative;
 }
 
+
 .anchor-icon {
   font-size: 0.85em;
 }
+
 
 /* ── Scroll reveal animations ─────────────────── */
 
@@ -154,11 +179,13 @@ body {
   transform: translateY(1.25rem);
 }
 
+
 [data-scroll-reveal].revealed {
   opacity: 1;
   transform: translateY(0);
   transition: opacity 500ms ease-out, transform 500ms ease-out;
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   [data-scroll-reveal].scroll-hidden {
@@ -170,6 +197,7 @@ body {
     transition: none;
   }
 }
+
 
 /* ── Pagefind dark theme overrides ───────────── */
 
@@ -185,15 +213,18 @@ body {
   --pagefind-ui-font: var(--font-sans);
 }
 
+
 .pagefind-ui__search-input {
   color: var(--color-heading) !important;
   background-color: var(--color-background) !important;
   border-color: var(--color-border) !important;
 }
 
+
 .pagefind-ui__search-input::placeholder {
   color: var(--color-muted) !important;
 }
+
 
 .pagefind-ui__search-input:focus {
   border-color: var(--color-accent) !important;
@@ -201,21 +232,26 @@ body {
   box-shadow: 0 0 0 2px var(--color-accent) !important;
 }
 
+
 .pagefind-ui__result-link {
   color: var(--color-accent) !important;
 }
+
 
 .pagefind-ui__result-link:hover {
   color: var(--color-accent-hover) !important;
 }
 
+
 .pagefind-ui__result-excerpt {
   color: var(--color-body) !important;
 }
 
+
 .pagefind-ui__message {
   color: var(--color-muted) !important;
 }
+
 
 /* ── Search modal reduced motion ─────────────── */
 
@@ -225,6 +261,7 @@ body {
   }
 }
 
+
 /* ── Giscus container ────────────────────────── */
 
 .giscus,
@@ -233,11 +270,13 @@ body {
   min-height: 150px;
 }
 
+
 /* ── Card shadows ────────────────────────────── */
 
 .card-shadow {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
+
 
 [data-card]:hover {
   box-shadow:
@@ -245,12 +284,14 @@ body {
     0 0 20px var(--color-accent-glow);
 }
 
+
 @media (prefers-reduced-motion: reduce) {
   .card-shadow,
   [data-card]:hover {
     transition: none;
   }
 }
+
 
 /* ── Gradient text utility ───────────────────── */
 
@@ -261,6 +302,7 @@ body {
   background-clip: text;
 }
 
+
 /* ── Footnotes (remark-gfm) ─────────────────── */
 
 .prose .footnotes {
@@ -270,18 +312,22 @@ body {
   font-size: 0.875rem;
 }
 
+
 .prose .footnotes ol {
   padding-left: 1.5rem;
 }
+
 
 .prose .footnotes li {
   color: var(--color-muted);
   margin-bottom: 0.5rem;
 }
 
+
 .prose .footnotes li p {
   margin: 0;
 }
+
 
 .prose sup a[data-footnote-ref] {
   color: var(--color-accent);
@@ -290,9 +336,11 @@ body {
   font-size: 0.75rem;
 }
 
+
 .prose sup a[data-footnote-ref]:hover {
   color: var(--color-accent-hover);
 }
+
 
 .prose [data-footnote-backref] {
   color: var(--color-accent);
@@ -300,9 +348,11 @@ body {
   font-size: 0.75rem;
 }
 
+
 .prose [data-footnote-backref]:hover {
   color: var(--color-accent-hover);
 }
+
 
 /* ── Sidenotes (wide viewport dual rendering) ─ */
 
@@ -315,6 +365,7 @@ body {
   padding-left: 1rem;
 }
 
+
 [data-sidenote] .sidenote-marker {
   color: var(--color-accent);
   font-weight: 600;
@@ -322,9 +373,11 @@ body {
   margin-right: 0.25rem;
 }
 
+
 [data-sidenote] p {
   margin: 0;
 }
+
 
 /* Wide viewport: sidenotes visible via float, footnotes sr-only */
 @media (min-width: 1280px) {
@@ -360,15 +413,18 @@ body {
   }
 }
 
+
 /* ── KaTeX dark theme overrides ─ */
 .katex {
   color: var(--color-body);
   font-size: 1.1em;
 }
 
+
 .katex .mfrac .frac-line {
   border-color: var(--color-body);
 }
+
 
 /* ── Mermaid diagram styling ─────────────── */
 
@@ -377,3 +433,4 @@ pre.mermaid {
   border: none;
   text-align: center;
 }
+

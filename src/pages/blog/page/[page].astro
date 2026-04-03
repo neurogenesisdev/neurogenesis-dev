@@ -43,7 +43,7 @@ const { posts, currentPage, totalPages } = Astro.props;
   title={`Blog -- Page ${currentPage}`}
   description={`Blog posts, page ${currentPage} of ${totalPages} on neurogenesis.dev`}
 >
-  <div class="max-w-prose mx-auto px-4 py-12">
+  <div class="site-container py-12">
     <h1 class="text-3xl font-semibold text-heading">Blog</h1>
     <p class="mt-2 text-muted">
       Page {currentPage} of {totalPages}
