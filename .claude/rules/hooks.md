@@ -1,0 +1,3 @@
+- When writing Claude Code hooks that parse stdin JSON, test against the documented hook event schema (not ad-hoc JSON)
+- Hook tests must use real stdin field names (e.g., `prompt` for UserPromptSubmit, `tool_input` for PreToolUse)
+- Hook scripts should exit cleanly (exit 0, no stderr) on unexpected input
