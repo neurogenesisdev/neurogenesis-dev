@@ -117,6 +117,6 @@ neurogenesis-blog/
 ├── scripts/                  # Build scripts (icon generation)
 ├── neurogenesis-vault/       # Obsidian knowledge vault
 │   └── CLAUDE.md             # Vault navigation (see Documentation above)
-├── tools/                    # Review runner scripts
+├── tools/                    # Build and review runner scripts
 └── .claude/rules/            # Glob-scoped convention rules (5 files)
 ```
