@@ -51,4 +51,4 @@ Concrete suggestions, max 5 bullets.
 - **Utilities**: `src/lib/*.ts`
 - **Root conventions**: `CLAUDE.md`
 - **Vault indexes**: `neurogenesis-vault/{features,lessons,specifications,tools,decisions}/_index.md`
-- **PRD chapters**: `neurogenesis-vault/prd/_index.md`
+- **Requirements**: `neurogenesis-vault/requirements/_index.md`

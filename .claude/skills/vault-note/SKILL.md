@@ -83,7 +83,7 @@ updated: YYYY-MM-DD
 type: specification
 status: draft | review | approved | executing | implemented | archived
 parent_feature: "[[feature-name]]"
-prd_section: ""
+requirement_section: ""
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags: []
@@ -105,7 +105,7 @@ updated: YYYY-MM-DD
 - **Body**: Summary callout, Implementation Steps (numbered, with file paths), Task Breakdown, Quality Gates, Deployment Notes
 - **When to create**: After spec is approved and implementation plan is generated
 
-### PRD Requirement (`neurogenesis-vault/prd/`)
+### Requirement (`neurogenesis-vault/requirements/`)
 ```yaml
 type: requirement
 status: planned | active | complete
@@ -144,7 +144,7 @@ When creating a new note, add a row to the relevant `_index.md`:
 - `neurogenesis-vault/codemap/_index.md`
 - `neurogenesis-vault/specifications/_index.md`
 - `neurogenesis-vault/plans/_index.md`
-- `neurogenesis-vault/prd/_index.md`
+- `neurogenesis-vault/requirements/_index.md`
 - `neurogenesis-vault/tools/_index.md`
 - `neurogenesis-vault/backlog/_index.md`
 

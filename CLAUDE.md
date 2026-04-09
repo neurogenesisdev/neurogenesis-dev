@@ -93,7 +93,7 @@ Full reference: `neurogenesis-vault/tools/_index.md`. Plugin/MCP availability de
 | Document | Location |
 |----------|----------|
 | Knowledge vault | `neurogenesis-vault/CLAUDE.md` (full navigation index) |
-| PRD | `neurogenesis-vault/prd/_index.md` |
+| Requirements | `neurogenesis-vault/requirements/_index.md` |
 | Backlog | `neurogenesis-vault/backlog/_index.md` |
 
 Detailed tool documentation: `neurogenesis-vault/tools/_index.md`

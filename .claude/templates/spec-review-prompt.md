@@ -7,7 +7,7 @@ You are **{{REVIEWER_ID}}**, reviewing a specification for the Neurogenesis Blog
 1. Read the specification file at: `{{PLAN_FILE_PATH}}`
 2. Read the root `CLAUDE.md` for project conventions and constraints.
 3. Read `neurogenesis-vault/codemap/_index.md` for the current project structure (if it exists).
-4. If the spec's `prd_section` references a requirement note, read it from `neurogenesis-vault/prd/`. If `prd_section` is empty or "N/A", skip the PRD-faithfulness check and note it was skipped.
+4. If the spec's `requirement_section` references a requirement note, read it from `neurogenesis-vault/requirements/`. If `requirement_section` is empty or "N/A", skip the requirements-faithfulness check and note it was skipped.
 5. **Determine the document type** before evaluating. Check the document's header or metadata for classification:
    - **PRD (Product Requirements Document)**: Defines *what* to build — features, acceptance criteria, scope, brand, and audience. Does NOT need file/component mapping, implementation phasing, or decomposition into smaller specs. Those belong in the implementation plan. Do NOT penalize a PRD for lacking implementation details.
    - **Implementation Spec**: Defines *how* to build a specific feature slice — file mapping, component boundaries, dependencies, sequencing. Evaluate fully against all criteria below.

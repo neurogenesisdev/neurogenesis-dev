@@ -5,7 +5,7 @@ Argument: $ARGUMENTS (required — feature description or PRD requirement note n
 ## Phase 1: Context gathering
 
 1. Read root `CLAUDE.md` for project constraints.
-2. Read `neurogenesis-vault/prd/_index.md`, identify the matching requirement note by keyword, and read it. If `$ARGUMENTS` contains a specific requirement filename, read that note directly.
+2. Read `neurogenesis-vault/requirements/_index.md`, identify the matching requirement note by keyword, and read it. If `$ARGUMENTS` contains a specific requirement filename, read that note directly.
 3. Read `neurogenesis-vault/codemap/_index.md` for current project structure (if it exists).
 4. Read `neurogenesis-vault/features/_index.md` — identify related feature notes. Read the summary callout of any related features.
 5. Read `neurogenesis-vault/specifications/_index.md` — check for existing specs on this topic to avoid duplicates. If a spec already exists, inform the user and ask whether to create a new one or update the existing one.
@@ -27,7 +27,7 @@ If fewer concerns apply, spawn fewer agents (minimum 3). Wait for all to complet
 
 Synthesize research into a specification note:
 
-1. **Frontmatter**: `type: specification`, `status: draft`, `parent_feature`, `prd_section` (wikilink to requirement or "N/A"), `created`/`updated` (today), `tags`.
+1. **Frontmatter**: `type: specification`, `status: draft`, `parent_feature`, `requirement_section` (wikilink to requirement or "N/A"), `created`/`updated` (today), `tags`.
 2. **Summary callout**: One-sentence overview.
 3. **Scope**: In scope / explicitly excluded.
 4. **Acceptance Criteria**: GIVEN/WHEN/THEN format, numbered AC-1, AC-2, etc.
