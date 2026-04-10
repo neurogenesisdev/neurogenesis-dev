@@ -51,8 +51,12 @@ Full reference: `neurogenesis-vault/tools/_index.md`. Plugin/MCP availability de
 | `/spec-create` | Designing a new feature or increment — creates spec with parallel researchers |
 | `/spec-review` | After spec draft — cross-AI review (Codex + Gemini, up to 3 iterations) |
 | `/plan-review` | After plan draft — cross-AI plan review |
-| `/vault-insight "desc"` | Captured a non-obvious debugging insight worth preserving |
-| `/vault-codemap-refresh` | Suspect codemap notes are stale — scans codebase vs docs |
+| `/vault-insight "desc"` | Captured a non-obvious debugging insight worth preserving (vault-manager plugin) |
+| `/vault-decision "desc"` | Capture an architectural decision as an ADR (vault-manager plugin) |
+| `/vault-refresh [scope]` | Periodic vault maintenance — features, tools, backlog, wikilinks, codemap, indexes (vault-manager plugin) |
+| `/vault-validate [scope]` | Read-only schema check; reports violations without writing (vault-manager plugin) |
+
+**Vault plugin commands**: `/vault-insight`, `/vault-decision`, `/vault-refresh`, `/vault-validate` are provided by the `vault-manager` plugin (canonical source: `/home/hive-admin/projects/flashcard-tools/plugins/vault-manager/`). See [[tools/vault-manager-plugin]] for the local reference.
 
 ### Key Skills (auto-invoked when relevant)
 | Skill | When to Use |
@@ -126,3 +130,45 @@ neurogenesis-blog/
 ├── tools/                    # Build and review runner scripts
 └── .claude/rules/            # Glob-scoped convention rules (5 files)
 ```
+
+<!--
+This snippet is installed manually into a project's root CLAUDE.md per the
+vault-manager plugin README. It enables automatic DECISION:/LESSON: marker
+capture to the vault inbox without any hook infrastructure.
+
+Source: plugins/vault-manager/claude-md-snippet.md
+Spec:   memogenesis-vault/specifications/vault-manager-plugin.md § 4.4
+-->
+
+## Vault marker capture (vault-manager plugin)
+
+When you write a line beginning with `DECISION:` or `LESSON:` in any response, you MUST also append a one-line entry to the vault inbox in the same turn, before completing the response.
+
+**Resolving the vault inbox path (runtime discovery, every append):**
+
+1. Check for `.claude/vault-manager.local.md` at project root. If it exists and contains a `vault_path` key, use that path.
+2. Otherwise scan the project root (current working directory) for directories matching the glob `*-vault/` that contain a top-level `_index.md`.
+3. **Exactly one match** (or explicit `vault_path` from step 1) → append to `<that-vault>/_inbox/session-candidates.md`.
+4. **Zero matches** → do not attempt the append. Report inline: `Cannot auto-capture marker: no vault directory found. Run /vault-decision or /vault-insight manually if capture is needed.` Continue with the response.
+5. **Multiple matches** → do not attempt the append. Report inline: `Cannot auto-capture marker: vault path ambiguous (found: <list>). Set vault_path in .claude/vault-manager.local.md or run /vault-decision or /vault-insight manually.` Continue with the response.
+
+Never hardcode a vault path. The resolution runs every time to stay portable across projects that share this globally installed plugin.
+
+**Entry format:**
+`- [DECISION|LESSON] YYYY-MM-DD HH:MM UTC: <one-sentence summary of the marker>`
+
+Use UTC to avoid confusion when sessions span midnight or cross timezones.
+
+**If the inbox file does not exist**, create it with this header before appending:
+
+```
+# Session Candidates — draft
+
+Decisions and lessons flagged during sessions, awaiting review at /session-end.
+```
+
+**Marker usage:**
+- `DECISION:` — architectural or design choice with rationale (trade-off, pattern adoption, pivot)
+- `LESSON:` — non-obvious constraint, integration quirk, pitfall, or "gotcha" discovered
+
+At `/session-end`, vault-manager reviews this file and prompts you to create ADRs or lesson notes for approved entries.
