@@ -87,6 +87,9 @@ Full reference: `neurogenesis-vault/tools/_index.md`. Plugin/MCP availability de
 | `rtk gain` | Check token savings analytics (meta command — use directly) |
 | `codex` / `gemini` | Cross-AI review — invoked by `/spec-review` and `/plan-review`, rarely used directly |
 | `gh` | GitHub CLI — PRs, issues, releases |
+| `curl -s http://localhost:8888/health` | Mem0 health check — expect `{"status":"ok","initialized":true}` |
+| `cd /opt/mem0 && docker compose ps` | Check all 3 Mem0 services (mem0, postgres, neo4j) |
+| `cd /opt/mem0 && docker compose logs mem0 --tail 20` | Debug Mem0 server issues |
 
 ## Documentation
 
@@ -95,6 +98,9 @@ Full reference: `neurogenesis-vault/tools/_index.md`. Plugin/MCP availability de
 | Knowledge vault | `neurogenesis-vault/CLAUDE.md` (full navigation index) |
 | Requirements | `neurogenesis-vault/requirements/_index.md` |
 | Backlog | `neurogenesis-vault/backlog/_index.md` |
+| Mem0 operational guide | `neurogenesis-vault/tools/mem0-memory.md` |
+| Mem0 server + config | `/opt/mem0/` (server.py, config.json, docker-compose.yaml) — system-level, outside repo |
+| Mem0 ingestion + hook scripts | `tools/mem0-ingest/` |
 
 Detailed tool documentation: `neurogenesis-vault/tools/_index.md`
 

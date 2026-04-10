@@ -67,6 +67,33 @@ Report the failures clearly and stop. Do not proceed to documentation or commits
    Create a lesson note? (yes / skip)
    ```
 
+9. **Harvest session memories to Mem0**
+
+   Audit the full conversation context for **durable, non-secret knowledge only**. Write a structured prose summary covering:
+   - Technical decisions and their rationale
+   - Behavioral corrections from the user ("stop doing X", "always ask before Y")
+   - Workflow preferences discovered (naming conventions, design philosophy)
+   - Discovered constraints or non-obvious behaviors
+   - Open questions for next session
+
+   **Exclude**: raw command output, file contents, credentials, tokens, connection strings, and environment variable values. `redact.js` is a secondary safeguard, not the primary filter.
+
+   Pipe the summary through the deterministic scanner, then POST to Mem0:
+
+   ```bash
+   REDACTED=$(echo "$SUMMARY_TEXT" | node tools/mem0-ingest/redact.js)
+   curl -s -X POST http://localhost:8888/memories \
+     -H "Content-Type: application/json" \
+     -d "{\"messages\":[{\"role\":\"user\",\"content\":$(echo "$REDACTED" | python3 -c 'import sys,json; print(json.dumps(sys.stdin.read()))')}],\"user_id\":\"Luis Gordon\",\"agent_id\":\"neurogenesis\",\"app_id\":\"session\",\"run_id\":\"session-${SESSION_NUM}\"}"
+   ```
+
+   If Mem0 is unreachable, log a warning and continue — the vault note is the durable record:
+   ```
+   ⚠️ Mem0 save failed — session memories not captured. Re-run memory harvest when Mem0 recovers.
+   ```
+
+   Report: "Saved {N} memories to Mem0 for session {NNN}."
+
 ### 6. Show commit preparation
 
 Display:

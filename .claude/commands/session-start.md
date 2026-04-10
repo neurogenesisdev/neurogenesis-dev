@@ -10,9 +10,23 @@ No arguments required.
 
 3. **Read backlog**: Read `neurogenesis-vault/backlog/_index.md`.
 
-4. **Check git status**: Run `git status --short` to see any uncommitted work.
+4. **Query Mem0 for cross-session context** (if available):
 
-5. **Check knowledge vault**: If `neurogenesis-vault/` exists:
+   ```bash
+   curl -s -X POST http://localhost:8888/search \
+     -H "Content-Type: application/json" \
+     -d '{"query":"neurogenesis-blog recent decisions and constraints","user_id":"Luis Gordon","agent_id":"neurogenesis","limit":5}' 2>/dev/null
+   ```
+
+   Include relevant results in the output under a "### Mem0 Context" section. If Mem0 is unreachable, report:
+   ```
+   ⚠️ Mem0 is down — session will lack cross-session memory context.
+   Run: cd /opt/mem0 && docker compose up -d
+   ```
+
+5. **Check git status**: Run `git status --short` to see any uncommitted work.
+
+6. **Check knowledge vault**: If `neurogenesis-vault/` exists:
    a. Read `neurogenesis-vault/features/_index.md` and note any features relevant to the session scope. Include 1-2 relevant features in the output summary.
    b. Read `neurogenesis-vault/lessons/_index.md`. If any critical or important lessons exist, include up to 3 in the output under a "### Relevant Lessons" section. If none exist, omit the section entirely.
 
@@ -37,6 +51,9 @@ Produce a concise summary (max 40 lines) with these sections:
 
 ### Relevant Lessons
 - {Up to 3 critical/important lessons — omit this section entirely if none exist}
+
+### Mem0 Context
+- {2-5 most relevant cross-session memories from Mem0, or "Mem0 unavailable" if unreachable — omit this section entirely if no relevant results}
 
 ### Reminders
 - {Any critical constraints from CLAUDE.md relevant to upcoming work}
