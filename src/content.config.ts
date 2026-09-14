@@ -45,4 +45,12 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { blog, projects, legal };
