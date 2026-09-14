@@ -12,7 +12,12 @@ import rehypeSidenotes from './src/plugins/rehype-sidenotes';
 
 export default defineConfig({
   site: 'https://neurogenesis.dev',
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/services'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
