@@ -7,12 +7,20 @@ const { id } = Astro.props;
 const tweetUrl = `https://twitter.com/i/status/${id}`;
 ---
 
-<div class="my-6" data-tweet-container>
-  <div data-tweet-target>
-    <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
-      <a href={tweetUrl} target="_blank" rel="noopener noreferrer">View tweet</a>
-    </blockquote>
+<div class="my-6" data-tweet-container data-tweet-url={tweetUrl}>
+  <div data-tweet-placeholder class="border border-border rounded-lg p-5 card-shadow">
+    <p class="text-body text-sm">
+      Externer Inhalt von X. Beim Laden werden Daten an den Anbieter übertragen.
+    </p>
+    <button
+      type="button"
+      data-tweet-load
+      class="mt-3 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-background hover:bg-accent-hover transition-colors duration-150"
+    >
+      Inhalt laden
+    </button>
   </div>
+  <div data-tweet-target class="hidden"></div>
   <div data-tweet-fallback class="hidden border border-border rounded-lg p-4">
     <p class="text-muted text-sm">Tweet failed to load.</p>
     <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-sm">
@@ -27,42 +35,65 @@ const tweetUrl = `https://twitter.com/i/status/${id}`;
 </div>
 
 <script>
+  const WIDGETS_SRC = 'https://platform.twitter.com/widgets.js';
+
   document.addEventListener('astro:page-load', () => {
     const containers = document.querySelectorAll<HTMLElement>('[data-tweet-container]');
     containers.forEach((container) => {
       if (container.dataset.initialized) return;
       container.dataset.initialized = 'true';
 
-      const target = container.querySelector('[data-tweet-target]');
+      const button = container.querySelector<HTMLButtonElement>('[data-tweet-load]');
+      const placeholder = container.querySelector<HTMLElement>('[data-tweet-placeholder]');
+      const target = container.querySelector<HTMLElement>('[data-tweet-target]');
       const fallback = container.querySelector<HTMLElement>('[data-tweet-fallback]');
-      if (!target || !fallback) return;
+      const { tweetUrl } = container.dataset;
+      if (!button || !placeholder || !target || !fallback || !tweetUrl) return;
 
-      // If Twitter widgets already loaded, just re-render
-      const twttr = (window as unknown as Record<string, unknown>).twttr as
-        | { widgets: { load: (el: Element) => void } }
-        | undefined;
-      if (twttr) {
-        twttr.widgets.load(target);
-        return;
-      }
+      button.addEventListener('click', () => {
+        // Insert the original blockquote only after consent
+        const blockquote = document.createElement('blockquote');
+        blockquote.className = 'twitter-tweet';
+        blockquote.dataset.theme = 'dark';
+        blockquote.dataset.dnt = 'true';
+        const link = document.createElement('a');
+        link.href = tweetUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'View tweet';
+        blockquote.appendChild(link);
+        target.replaceChildren(blockquote);
 
-      const script = document.createElement('script');
-      script.src = 'https://platform.twitter.com/widgets.js';
-      script.async = true;
+        placeholder.classList.add('hidden');
+        target.classList.remove('hidden');
 
-      const timeout = setTimeout(() => {
-        fallback.classList.remove('hidden');
-        target.classList.add('hidden');
-      }, 5000);
+        // If Twitter widgets already loaded, just re-render
+        const twttr = (window as unknown as Record<string, unknown>).twttr as
+          | { widgets: { load: (el: Element) => void } }
+          | undefined;
+        if (twttr) {
+          twttr.widgets.load(target);
+          return;
+        }
 
-      script.onload = () => clearTimeout(timeout);
-      script.onerror = () => {
-        clearTimeout(timeout);
-        fallback.classList.remove('hidden');
-        target.classList.add('hidden');
-      };
+        const script = document.createElement('script');
+        script.src = WIDGETS_SRC;
+        script.async = true;
 
-      target.appendChild(script);
+        const timeout = setTimeout(() => {
+          fallback.classList.remove('hidden');
+          target.classList.add('hidden');
+        }, 5000);
+
+        script.onload = () => clearTimeout(timeout);
+        script.onerror = () => {
+          clearTimeout(timeout);
+          fallback.classList.remove('hidden');
+          target.classList.add('hidden');
+        };
+
+        target.appendChild(script);
+      });
     });
   });
 </script>

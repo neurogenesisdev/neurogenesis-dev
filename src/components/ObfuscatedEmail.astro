@@ -1,0 +1,36 @@
+---
+import { CONTACT_EMAIL } from '../lib/constants';
+
+interface Props {
+  email?: string;
+}
+
+const { email = CONTACT_EMAIL } = Astro.props;
+const [user, domain] = email.split('@');
+const domainParts = (domain ?? '').split('.');
+const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
+---
+
+<span data-obfuscated-email data-user={user} data-domain={domain}>
+  <noscript>{fallback}</noscript>
+</span>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const spans = document.querySelectorAll<HTMLElement>('[data-obfuscated-email]');
+    spans.forEach((span) => {
+      if (span.dataset.initialized) return;
+      span.dataset.initialized = 'true';
+
+      const { user, domain } = span.dataset;
+      if (!user || !domain) return;
+
+      const address = `${user}@${domain}`;
+      const link = document.createElement('a');
+      link.href = `mailto:${address}`;
+      link.textContent = address;
+      link.className = 'text-accent hover:underline';
+      span.replaceChildren(link);
+    });
+  });
+</script>

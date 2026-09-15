@@ -28,3 +28,8 @@ export const GISCUS = {
   mapping: 'pathname' as const,
   theme: 'noborder_dark' as const,
 } as const;
+
+export const CONTACT_EMAIL = 'luiswg@neurogenesis.dev';
+export const BOOKING_URL = 'https://cal.com/luiswg-neurogenesis';
+export const LEGAL_NAME = 'Luis Gordon';
+export const LEGAL_ADDRESS = ['Am Poloplatz 8', '60528 Frankfurt am Main', 'Deutschland'] as const;

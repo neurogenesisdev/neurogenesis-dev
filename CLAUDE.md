@@ -171,3 +171,9 @@ Decisions and lessons flagged during sessions, awaiting review at /session-end.
 - `LESSON:` — non-obvious constraint, integration quirk, pitfall, or "gotcha" discovered
 
 At `/session-end`, vault-manager reviews this file and prompts you to create ADRs or lesson notes for approved entries.
+
+## Agent notes (2026-09-14)
+- Inside the Claude Code sandbox `git status` lists home dotfiles (`.bashrc`, `.zshrc`, `.mcp.json`, …) as untracked in the project root. They are not in the repo. Never `git add -A`; add files by name.
+- `npm run build` fails in the sandbox (tsx IPC socket). Gate: `node --import tsx scripts/generate-link-previews.ts && node --import tsx scripts/copy-katex-assets.ts && node --import tsx scripts/generate-og-images.ts && astro build && npx pagefind --site dist && npm run check && npm run lint`.
+- `npm run check` has one known pre-existing error in `src/plugins/rehype-sidenotes.ts` (`ariaHidden` typing). Any other error is a real failure. Backlog: fix it.
+- The build rewrites `public/katex/katex.min.css` after a katex update; commit that change with the dependency bump, not with feature work.
