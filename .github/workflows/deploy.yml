@@ -1,0 +1,60 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Git ref to build and deploy to staging (defaults to the ref the workflow is run from)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+# One deploy per target at a time: a second push to main waits for the running
+# production deploy instead of racing it (never cancelled mid-deploy).
+concurrency:
+  group: deploy-${{ github.event_name == 'push' && 'production' || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch || github.ref }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint content
+        run: npm run lint:content
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to production
+        if: github.event_name == 'push'
+        run: npx wrangler pages deploy dist --project-name neurogenesis-blog --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy to staging
+        if: github.event_name == 'workflow_dispatch'
+        run: npx wrangler pages deploy dist --project-name neurogenesis-blog --branch staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
