@@ -37,7 +37,7 @@ Quality gates passed. Delegate vault writes to the `vault-manager` agent from th
 a. Resolve the vault path explicitly to avoid ambiguity:
 
 ```bash
-VAULT_PATH="neurogenesis-vault"
+VAULT_PATH="neurogenesis-dev"
 ```
 
 b. Collect changed files for codemap diff-aware staleness flagging:
@@ -48,19 +48,19 @@ CHANGED_FILES=$(git diff --name-status HEAD)
 
 c. Spawn the vault-manager agent with the following parameters:
 
-- `--vault-path neurogenesis-vault`
+- `--vault-path neurogenesis-dev`
 - Session summary: `$ARGUMENTS`
 - Modified files: from step 1
 - Changed files: `$CHANGED_FILES`
 
 The agent performs (per the canonical agent spec at `/home/hive-admin/projects/flashcard-tools/plugins/vault-manager/agents/vault-manager.md` § Scenario 1):
 
-1. Determines the next session number and creates `neurogenesis-vault/sessions/session-NNN-{slug}.md` with the correct schema
+1. Determines the next session number and creates `neurogenesis-dev/sessions/session-NNN-{slug}.md` with the correct schema
 2. Updates touched feature notes' `updated` timestamp and Key Files
 3. Reconciles `sessions/_index.md` and `features/_index.md`
 4. Flags stale codemap notes in diff-aware mode using the changed-files list
 5. Updates relevant backlog items
-6. Reviews `neurogenesis-vault/_inbox/session-candidates.md`:
+6. Reviews `neurogenesis-dev/_inbox/session-candidates.md`:
    - Presents each entry to the user with context
    - User confirms: promote to ADR/lesson, skip, or edit
    - Approved entries become notes via internal `/vault-decision` or `/vault-insight` flow
@@ -119,7 +119,7 @@ Confirm and I'll create the commit.
 After the commit (or if no commit needed), sync the vault:
 
 ```bash
-ob sync --path neurogenesis-vault
+ob sync --path neurogenesis-dev
 ```
 
 Report the sync summary (files pushed/pulled).

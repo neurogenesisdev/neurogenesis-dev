@@ -23,17 +23,17 @@ dist/
 .worktrees/
 
 # Obsidian inbox (may contain secrets/tokens)
-neurogenesis-vault/_inbox/
+neurogenesis-dev/_inbox/
 
 # Obsidian volatile state (changes on every interaction)
-neurogenesis-vault/.obsidian/workspace.json
-neurogenesis-vault/.obsidian/workspace-mobile.json
-neurogenesis-vault/.obsidian/graph.json
+neurogenesis-dev/.obsidian/workspace.json
+neurogenesis-dev/.obsidian/workspace-mobile.json
+neurogenesis-dev/.obsidian/graph.json
 
 # Obsidian Sync artifacts
-neurogenesis-vault/.obsidian/sync.json
-neurogenesis-vault/.obsidian/.obsidian-sync/
-neurogenesis-vault/.trash/
+neurogenesis-dev/.obsidian/sync.json
+neurogenesis-dev/.obsidian/.obsidian-sync/
+neurogenesis-dev/.trash/
 
 # Playwright MCP
 .playwright-mcp/

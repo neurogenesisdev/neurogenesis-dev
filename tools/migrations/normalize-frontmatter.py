@@ -30,7 +30,7 @@ from ruamel.yaml.comments import CommentedSeq
 
 # ─── Configuration ────────────────────────────────────────────────────
 
-VAULT_DIR = Path("neurogenesis-vault")
+VAULT_DIR = Path("neurogenesis-dev")
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 # Canonical tags from tag-taxonomy.md
@@ -449,7 +449,7 @@ def consolidate_tags(tags: list, note_type: str) -> list:
 def determine_project(filepath: str, note_type: str) -> list:
     """Determine the projects field based on directory and type."""
     parts = Path(filepath).parts
-    # neurogenesis-vault/<dir>/...
+    # neurogenesis-dev/<dir>/...
     if len(parts) >= 2:
         subdir = parts[1]
         if subdir in VAULT_INTERNAL_DIRS:

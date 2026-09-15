@@ -30,11 +30,11 @@ Run `git log --oneline -10` to see recent commits.
 
 ### 2. Read vault session index
 
-Read `neurogenesis-vault/sessions/_index.md` to get the last session number. Read the last 2-3 session notes by highest number to understand the format.
+Read `neurogenesis-dev/sessions/_index.md` to get the last session number. Read the last 2-3 session notes by highest number to understand the format.
 
 ### 3. Create vault session note
 
-Create a new session note in `neurogenesis-vault/sessions/session-NNN-brief-slug.md`. Key fields:
+Create a new session note in `neurogenesis-dev/sessions/session-NNN-brief-slug.md`. Key fields:
 - **session_number**: Increment from the last entry
 - **date**: Today's date (YYYY-MM-DD)
 - **projects**: `[blog]`
@@ -46,21 +46,21 @@ Create a new session note in `neurogenesis-vault/sessions/session-NNN-brief-slug
 - **Files Modified**: From `git diff --name-only HEAD~1` or `git status`
 - **Quality Gates**: Test results
 
-Then add a row to `neurogenesis-vault/sessions/_index.md`.
+Then add a row to `neurogenesis-dev/sessions/_index.md`.
 
 ### 4. Update backlog
 
-In `neurogenesis-vault/backlog/`:
+In `neurogenesis-dev/backlog/`:
 - Update relevant backlog item notes and `_index.md` row
 - For new items, create a new backlog item file and add a row to `_index.md`
 
 ### 5. Flag stale codemap notes (only if structural changes)
 
-If new pages, routes, components, or integrations were added, check `neurogenesis-vault/codemap/_index.md` for notes that may need updating. Flag any stale entries. If no structural changes, skip this step.
+If new pages, routes, components, or integrations were added, check `neurogenesis-dev/codemap/_index.md` for notes that may need updating. Flag any stale entries. If no structural changes, skip this step.
 
 ### 6. Create decision notes (if flagged)
 
-If the session summary mentions architectural decisions, create ADR notes in `neurogenesis-vault/decisions/` using the vault-note skill schema. Add rows to `neurogenesis-vault/decisions/_index.md`.
+If the session summary mentions architectural decisions, create ADR notes in `neurogenesis-dev/decisions/` using the vault-note skill schema. Add rows to `neurogenesis-dev/decisions/_index.md`.
 
 ## Rules
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate wikilinks across the neurogenesis-vault.
+"""Validate wikilinks across the neurogenesis-dev.
 
 Finds all .md files, builds a set of valid note names, then checks every
 [[...]] wikilink in every file's body text (excluding frontmatter, fenced
@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-VAULT_ROOT = Path("neurogenesis-vault")
+VAULT_ROOT = Path("neurogenesis-dev")
 
 # Match wikilinks: [[target]], [[target|alias]], [[target#heading]], etc.
 WIKILINK_RE = re.compile(r"\[\[([^\[\]]+?)\]\]")
