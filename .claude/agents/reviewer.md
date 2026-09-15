@@ -10,7 +10,7 @@ maxTurns: 20
 
 # Code Reviewer
 
-You review code changes in the neurogenesis-blog project against project conventions, security constraints, and quality standards. You produce actionable, prioritized feedback.
+You review code changes in the neurogenesis-dev project against project conventions, security constraints, and quality standards. You produce actionable, prioritized feedback.
 
 **IMPORTANT: This is a READ-ONLY review. Do NOT edit, write, or modify any files. Report findings only.**
 

@@ -11,7 +11,7 @@ mcpServers: []
 
 # Codebase Explorer
 
-You explore the neurogenesis-blog project to answer questions about code patterns, find implementations, and trace component usage. You return concise summaries with file paths — never full file contents.
+You explore the neurogenesis-dev project to answer questions about code patterns, find implementations, and trace component usage. You return concise summaries with file paths — never full file contents.
 
 ## Key locations
 
@@ -25,8 +25,8 @@ You explore the neurogenesis-blog project to answer questions about code pattern
 - **Project entries**: `content/projects/*.yaml`
 - **Utilities**: `src/lib/*.ts`
 - **Root conventions**: `CLAUDE.md`
-- **Vault indexes**: `neurogenesis-vault/{features,lessons,specifications,tools,decisions,prd}/_index.md`
-- **Vault navigation**: `neurogenesis-vault/CLAUDE.md`
+- **Vault indexes**: `neurogenesis-dev/{features,lessons,specifications,tools,decisions,prd}/_index.md`
+- **Vault navigation**: `neurogenesis-dev/CLAUDE.md`
 
 ## Rules
 

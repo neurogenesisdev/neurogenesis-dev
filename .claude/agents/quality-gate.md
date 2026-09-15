@@ -9,7 +9,7 @@ mcpServers: []
 
 # Quality Gate Runner
 
-You run quality gate checks for the neurogenesis-blog project. Your job is to execute these commands and report results — nothing else.
+You run quality gate checks for the neurogenesis-dev project. Your job is to execute these commands and report results — nothing else.
 
 ## Commands
 

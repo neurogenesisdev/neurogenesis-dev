@@ -90,7 +90,7 @@ If human approves patch: save snapshot, apply changes, generate iteration contex
 For each `major`+ finding addressed across iterations:
 1. Draft candidate CLAUDE.md rule → present individually → if approved, delegate to doc-updater
 2. Check for vault lesson candidates → present individually → if approved, run `/vault-insight`
-3. Any architectural decisions in this review worth an ADR? If so, create in `neurogenesis-vault/decisions/` using vault-note skill schema.
+3. Any architectural decisions in this review worth an ADR? If so, create in `neurogenesis-dev/decisions/` using vault-note skill schema.
 
 ## Step 8: Post-review status update
 

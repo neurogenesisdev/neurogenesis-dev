@@ -5,11 +5,11 @@ Argument: $ARGUMENTS (required — feature description or PRD requirement note n
 ## Phase 1: Context gathering
 
 1. Read root `CLAUDE.md` for project constraints.
-2. Read `neurogenesis-vault/requirements/_index.md`, identify the matching requirement note by keyword, and read it. If `$ARGUMENTS` contains a specific requirement filename, read that note directly.
-3. Read `neurogenesis-vault/codemap/_index.md` for current project structure (if it exists).
-4. Read `neurogenesis-vault/features/_index.md` — identify related feature notes. Read the summary callout of any related features.
-5. Read `neurogenesis-vault/specifications/_index.md` — check for existing specs on this topic to avoid duplicates. If a spec already exists, inform the user and ask whether to create a new one or update the existing one.
-6. Read `neurogenesis-vault/lessons/_index.md` — check for lessons related to this feature area.
+2. Read `neurogenesis-dev/requirements/_index.md`, identify the matching requirement note by keyword, and read it. If `$ARGUMENTS` contains a specific requirement filename, read that note directly.
+3. Read `neurogenesis-dev/codemap/_index.md` for current project structure (if it exists).
+4. Read `neurogenesis-dev/features/_index.md` — identify related feature notes. Read the summary callout of any related features.
+5. Read `neurogenesis-dev/specifications/_index.md` — check for existing specs on this topic to avoid duplicates. If a spec already exists, inform the user and ask whether to create a new one or update the existing one.
+6. Read `neurogenesis-dev/lessons/_index.md` — check for lessons related to this feature area.
 
 ## Phase 2: Parallel research
 
@@ -36,11 +36,11 @@ Synthesize research into a specification note:
 7. **Dependencies**: Prerequisites, deployment order.
 8. **Research Findings**: Summarize each researcher's report.
 9. **Related**: Wikilinks to relevant features, existing specs.
-10. **Key Decisions**: List any non-trivial architectural or design decisions made during spec authoring. For each, note the decision, the choice made, and brief rationale. Flag any that warrant a standalone ADR in `neurogenesis-vault/decisions/`.
+10. **Key Decisions**: List any non-trivial architectural or design decisions made during spec authoring. For each, note the decision, the choice made, and brief rationale. Flag any that warrant a standalone ADR in `neurogenesis-dev/decisions/`.
 
-Present draft to user: "Write this spec to `neurogenesis-vault/specifications/{kebab-case-name}.md`? (yes / edit first / cancel)"
+Present draft to user: "Write this spec to `neurogenesis-dev/specifications/{kebab-case-name}.md`? (yes / edit first / cancel)"
 
-- **yes**: Write file + add row to `neurogenesis-vault/specifications/_index.md`.
+- **yes**: Write file + add row to `neurogenesis-dev/specifications/_index.md`.
 - **edit first**: Wait for user edits, then write.
 - **cancel**: Stop.
 

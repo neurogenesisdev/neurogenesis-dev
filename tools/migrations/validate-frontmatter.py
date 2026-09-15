@@ -23,7 +23,7 @@ from ruamel.yaml import YAML
 
 # ─── Configuration ────────────────────────────────────────────────────
 
-VAULT_DIR = Path("neurogenesis-vault")
+VAULT_DIR = Path("neurogenesis-dev")
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 CANONICAL_TAGS = {

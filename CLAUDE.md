@@ -39,7 +39,7 @@ Astro blog on Cloudflare Pages — clean minimal dark design (Linear/Vercel/Rayc
 
 ## Tooling
 
-Full reference: `neurogenesis-vault/tools/_index.md`. Plugin/MCP availability depends on current environment config.
+Full reference: `neurogenesis-dev/tools/_index.md`. Plugin/MCP availability depends on current environment config.
 
 ### Project Commands
 | Command | When to Use |
@@ -86,8 +86,8 @@ Full reference: `neurogenesis-vault/tools/_index.md`. Plugin/MCP availability de
 ### CLI Tools
 | Tool | When to Use |
 |------|-------------|
-| `ob sync --path neurogenesis-vault/` | **Sync vault to Obsidian cloud** — after vault changes, before ending session |
-| `ob publish --path neurogenesis-vault/` | Publish vault to Obsidian Publish site |
+| `ob sync --path neurogenesis-dev/` | **Sync vault to Obsidian cloud** — after vault changes, before ending session |
+| `ob publish --path neurogenesis-dev/` | Publish vault to Obsidian Publish site |
 | `rtk gain` | Check token savings analytics (meta command — use directly) |
 | `codex` / `gemini` | Cross-AI review — invoked by `/spec-review` and `/plan-review`, rarely used directly |
 | `gh` | GitHub CLI — PRs, issues, releases |
@@ -99,19 +99,19 @@ Full reference: `neurogenesis-vault/tools/_index.md`. Plugin/MCP availability de
 
 | Document | Location |
 |----------|----------|
-| Knowledge vault | `neurogenesis-vault/CLAUDE.md` (full navigation index) |
-| Requirements | `neurogenesis-vault/requirements/_index.md` |
-| Backlog | `neurogenesis-vault/backlog/_index.md` |
-| Mem0 operational guide | `neurogenesis-vault/tools/mem0-memory.md` |
+| Knowledge vault | `neurogenesis-dev/CLAUDE.md` (full navigation index) |
+| Requirements | `neurogenesis-dev/requirements/_index.md` |
+| Backlog | `neurogenesis-dev/backlog/_index.md` |
+| Mem0 operational guide | `neurogenesis-dev/tools/mem0-memory.md` |
 | Mem0 server + config | `/opt/mem0/` (server.py, config.json, docker-compose.yaml) — system-level, outside repo |
 | Mem0 ingestion + hook scripts | `tools/mem0-ingest/` |
 
-Detailed tool documentation: `neurogenesis-vault/tools/_index.md`
+Detailed tool documentation: `neurogenesis-dev/tools/_index.md`
 
 ## Repository Structure
 
 ```
-neurogenesis-blog/
+neurogenesis-dev/
 ├── astro.config.mjs          # MDX, sitemap, Tailwind v4 (Vite), shiki, rehype-autolink
 ├── src/
 │   ├── content.config.ts     # Content collection schemas (blog, projects)
@@ -125,7 +125,7 @@ neurogenesis-blog/
 │   └── projects/             # Project entries (YAML)
 ├── public/                   # Static assets, fonts, favicon, manifest
 ├── scripts/                  # Build scripts (icon generation)
-├── neurogenesis-vault/       # Obsidian knowledge vault
+├── neurogenesis-dev/       # Obsidian knowledge vault
 │   └── CLAUDE.md             # Vault navigation (see Documentation above)
 ├── tools/                    # Build and review runner scripts
 └── .claude/rules/            # Glob-scoped convention rules (5 files)
@@ -147,12 +147,11 @@ When you write a line beginning with `DECISION:` or `LESSON:` in any response, y
 **Resolving the vault inbox path (runtime discovery, every append):**
 
 1. Check for `.claude/vault-manager.local.md` at project root. If it exists and contains a `vault_path` key, use that path.
-2. Otherwise scan the project root (current working directory) for directories matching the glob `*-vault/` that contain a top-level `_index.md`.
-3. **Exactly one match** (or explicit `vault_path` from step 1) → append to `<that-vault>/_inbox/session-candidates.md`.
-4. **Zero matches** → do not attempt the append. Report inline: `Cannot auto-capture marker: no vault directory found. Run /vault-decision or /vault-insight manually if capture is needed.` Continue with the response.
-5. **Multiple matches** → do not attempt the append. Report inline: `Cannot auto-capture marker: vault path ambiguous (found: <list>). Set vault_path in .claude/vault-manager.local.md or run /vault-decision or /vault-insight manually.` Continue with the response.
+2. Otherwise use the explicit glob `neurogenesis-dev/_inbox/` — the vault folder in this repo is `neurogenesis-dev/` (it contains a top-level `_index.md`). Do not fall back to a generic `*-vault/` scan; this repo's vault folder does not end in `-vault`.
+3. **Vault folder exists** (or explicit `vault_path` from step 1) → append to `neurogenesis-dev/_inbox/session-candidates.md`.
+4. **Vault folder missing** → do not attempt the append. Report inline: `Cannot auto-capture marker: neurogenesis-dev/ vault directory not found. Run /vault-decision or /vault-insight manually if capture is needed.` Continue with the response.
 
-Never hardcode a vault path. The resolution runs every time to stay portable across projects that share this globally installed plugin.
+The `vault_path` override in `.claude/vault-manager.local.md` remains the portable escape hatch for other projects that share this globally installed plugin.
 
 **Entry format:**
 `- [DECISION|LESSON] YYYY-MM-DD HH:MM UTC: <one-sentence summary of the marker>`

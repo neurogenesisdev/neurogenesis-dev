@@ -5,11 +5,11 @@ description: When and how to create/update knowledge vault notes — features, d
 
 # Vault Note Guide
 
-Conventions for maintaining `neurogenesis-vault/` vault notes. Read `neurogenesis-vault/CLAUDE.md` for navigation.
+Conventions for maintaining `neurogenesis-dev/` vault notes. Read `neurogenesis-dev/CLAUDE.md` for navigation.
 
 ## Note Types & Frontmatter
 
-### Feature (`neurogenesis-vault/features/`)
+### Feature (`neurogenesis-dev/features/`)
 ```yaml
 type: feature
 status: planned | active | complete | deprecated
@@ -23,7 +23,7 @@ commit: ""
 - **When to create**: New feature designed or implemented
 - **When to update**: Feature touched during a session — update Key files, status, `updated` date
 
-### Decision (`neurogenesis-vault/decisions/`)
+### Decision (`neurogenesis-dev/decisions/`)
 ```yaml
 type: decision
 status: proposed | accepted | superseded | deprecated
@@ -35,7 +35,7 @@ commit: ""
 - **Body**: Summary callout, Context, Decision, Alternatives considered, Consequences
 - **When to create**: Non-trivial architectural choice made (tech selection, pattern adoption)
 
-### Session (`neurogenesis-vault/sessions/`)
+### Session (`neurogenesis-dev/sessions/`)
 ```yaml
 type: session
 session_number: NNN
@@ -51,7 +51,7 @@ commit: ""
 - **Body**: Summary callout, What was done, Key decisions, Files modified, Quality gates
 - **When to create**: At session-end, after quality gates pass
 
-### Lesson (`neurogenesis-vault/lessons/`)
+### Lesson (`neurogenesis-dev/lessons/`)
 ```yaml
 type: lesson
 severity: critical | important | minor
@@ -66,7 +66,7 @@ commit: ""
 - **When to create**: Non-trivial debugging insight, incident, non-obvious constraint
 - **When NOT to create**: Routine bug fixes, typos, config tweaks
 
-### Codemap File (`neurogenesis-vault/codemap/`)
+### Codemap File (`neurogenesis-dev/codemap/`)
 ```yaml
 type: file
 path: src/components/Header.astro
@@ -83,7 +83,7 @@ commit: ""
 - **When to create**: Source file has significant logic (components, layouts, utilities)
 - **When NOT to create**: Boilerplate, auto-generated, or trivial config files (significant configs like astro.config.mjs and content.config.ts are allowed)
 
-### Specification (`neurogenesis-vault/specifications/`)
+### Specification (`neurogenesis-dev/specifications/`)
 ```yaml
 type: specification
 status: draft | review | approved | executing | implemented | archived
@@ -99,7 +99,7 @@ commit: ""
 - **When to create**: New feature increment designed (via `/spec-create`)
 - **Lifecycle**: draft → review → approved → executing → implemented → archived
 
-### Plan (`neurogenesis-vault/plans/`)
+### Plan (`neurogenesis-dev/plans/`)
 ```yaml
 type: plan
 status: draft | review | approved | executing | complete
@@ -112,7 +112,7 @@ commit: ""
 - **Body**: Summary callout, Implementation Steps (numbered, with file paths), Task Breakdown, Quality Gates, Deployment Notes
 - **When to create**: After spec is approved and implementation plan is generated
 
-### Requirement (`neurogenesis-vault/requirements/`)
+### Requirement (`neurogenesis-dev/requirements/`)
 ```yaml
 type: requirement
 status: planned | active | complete
@@ -125,7 +125,7 @@ commit: ""
 - **Body**: Summary callout, User stories, Acceptance criteria, Technical notes
 - **When to create**: New product requirement identified
 
-### Tool (`neurogenesis-vault/tools/`)
+### Tool (`neurogenesis-dev/tools/`)
 ```yaml
 type: tool
 tool: claude-code | codex | gemini | cross-tool | wrangler | obsidian | rtk | astro | mcp-servers | plugins | cli-tools
@@ -143,7 +143,7 @@ commit: ""
 - **Body**: Summary callout, Purpose, Configuration, How It Works, Dependencies, Related
 - **When to create**: New AI tool adopted, new command/agent/rule/skill/hook added, new infrastructure or CLI tool documented
 
-### Guide (`neurogenesis-vault/guides/`)
+### Guide (`neurogenesis-dev/guides/`)
 ```yaml
 type: guide
 status: current | outdated | deprecated
@@ -157,7 +157,7 @@ commit: ""
 - **When to create**: New workflow guide, setup guide, or reference guide for AI tooling
 - **When to update**: Guide content becomes outdated due to tooling or workflow changes
 
-### Reference (`neurogenesis-vault/references/`)
+### Reference (`neurogenesis-dev/references/`)
 ```yaml
 type: reference
 status: current | outdated | deprecated
@@ -171,7 +171,7 @@ commit: ""
 - **When to create**: New controlled vocabulary, taxonomy, or cross-cutting reference material
 - **When to update**: Reference data changes (new tags added, categories updated)
 
-### Profile (`neurogenesis-vault/profile/`)
+### Profile (`neurogenesis-dev/profile/`)
 ```yaml
 type: profile
 tags: []
@@ -186,19 +186,19 @@ commit: ""
 ## Index Maintenance
 
 When creating a new note, add a row to the relevant `_index.md`:
-- `neurogenesis-vault/features/_index.md`
-- `neurogenesis-vault/decisions/_index.md`
-- `neurogenesis-vault/sessions/_index.md`
-- `neurogenesis-vault/lessons/_index.md`
-- `neurogenesis-vault/codemap/_index.md`
-- `neurogenesis-vault/specifications/_index.md`
-- `neurogenesis-vault/plans/_index.md`
-- `neurogenesis-vault/requirements/_index.md`
-- `neurogenesis-vault/tools/_index.md`
-- `neurogenesis-vault/backlog/_index.md`
-- `neurogenesis-vault/guides/_index.md`
-- `neurogenesis-vault/references/_index.md`
-- `neurogenesis-vault/profile/_index.md`
+- `neurogenesis-dev/features/_index.md`
+- `neurogenesis-dev/decisions/_index.md`
+- `neurogenesis-dev/sessions/_index.md`
+- `neurogenesis-dev/lessons/_index.md`
+- `neurogenesis-dev/codemap/_index.md`
+- `neurogenesis-dev/specifications/_index.md`
+- `neurogenesis-dev/plans/_index.md`
+- `neurogenesis-dev/requirements/_index.md`
+- `neurogenesis-dev/tools/_index.md`
+- `neurogenesis-dev/backlog/_index.md`
+- `neurogenesis-dev/guides/_index.md`
+- `neurogenesis-dev/references/_index.md`
+- `neurogenesis-dev/profile/_index.md`
 
 ## Rules
 
@@ -209,4 +209,4 @@ When creating a new note, add a row to the relevant `_index.md`:
 - kebab-case filenames, no spaces
 - Don't create notes for trivial changes
 - Don't duplicate CLAUDE.md rules — vault holds knowledge, not rules
-- Use `neurogenesis-vault/_inbox/` for scratch artifacts — never put drafts in content folders
+- Use `neurogenesis-dev/_inbox/` for scratch artifacts — never put drafts in content folders
