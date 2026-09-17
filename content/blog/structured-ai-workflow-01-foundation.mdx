@@ -129,7 +129,7 @@ src/
 
 The project description up top gives Claude immediate context about what kind of codebase it's in. The constraints section establishes hard rules. The commands table means Claude never guesses at script names. The Tooling section surfaces CLI tools like `gh` so Claude knows to use them for PRs, commits, and issue management — we'll cover this more in the [GitHub CLI section](#essential-tooling-the-github-cli) below. The repository structure gives it a mental map so it doesn't need to explore the file tree every time. And the documentation table points Claude to reference material before it starts guessing.
 
-The [companion repo](https://github.com/Luis-Gordon/neurogenesis-dev/blob/main/CLAUDE.md) has a complete example you can start from.
+The [companion repo](https://github.com/neurogenesisdev/neurogenesis-dev/blob/main/CLAUDE.md) has a complete example you can start from.
 
 ### Critical Constraints
 
@@ -187,7 +187,7 @@ I typically end up with four or five rule files per project: one for TypeScript 
 - **Deployment**: staging-first flow, build verification, platform constraints
 - **Content**: schema validation, frontmatter requirements, file naming
 
-The [companion repo](https://github.com/Luis-Gordon/neurogenesis-dev/tree/main/.claude/rules) has full examples for each of these.
+The [companion repo](https://github.com/neurogenesisdev/neurogenesis-dev/tree/main/.claude/rules) has full examples for each of these.
 
 <Callout type="tip">
 A good rule of thumb: if a convention applies to all files, it belongs in CLAUDE.md. If it only matters when editing a specific file type, put it in a rule file. Ten to twenty actionable conventions per file is the sweet spot.
@@ -316,7 +316,7 @@ Here's the hook registration that goes in your settings:
 }
 ```
 
-This goes in `settings.local.json`, which we'll set up fully in Post 3 when we wire up session commands and quality agents alongside the safety guard. The [full script is in the companion repo](https://github.com/Luis-Gordon/neurogenesis-dev/blob/main/.claude/hooks/pre-tool-guard.sh).
+This goes in `settings.local.json`, which we'll set up fully in Post 3 when we wire up session commands and quality agents alongside the safety guard. The [full script is in the companion repo](https://github.com/neurogenesisdev/neurogenesis-dev/blob/main/.claude/hooks/pre-tool-guard.sh).
 
 <Callout type="warning">
 A hook that crashes or returns invalid JSON will block Claude Code entirely. The pre-tool-guard always exits 0 and returns valid JSON — even when blocking a command. Test it before registering it.
@@ -328,4 +328,4 @@ With CLAUDE.md, domain rules, project settings, and a safety hook, every Claude 
 
 In the next post, we'll build the knowledge base layer: a structured vault where session notes, feature documentation, architectural decisions, and debugging insights accumulate over time. It's what gives your project institutional memory — so Claude doesn't just know your conventions, it knows your history.
 
-All files from this post are available in the [companion repo](https://github.com/Luis-Gordon/neurogenesis-dev).
+All files from this post are available in the [companion repo](https://github.com/neurogenesisdev/neurogenesis-dev).
