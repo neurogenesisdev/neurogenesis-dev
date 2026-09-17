@@ -90,6 +90,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          PUBLIC_CONVERTKIT_FORM_ID: ${{ vars.PUBLIC_CONVERTKIT_FORM_ID }}
 
       # ── Check for changes ──────────────────────
       - name: Check for content changes

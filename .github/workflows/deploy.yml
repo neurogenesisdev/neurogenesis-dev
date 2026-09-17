@@ -44,6 +44,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          PUBLIC_CONVERTKIT_FORM_ID: ${{ vars.PUBLIC_CONVERTKIT_FORM_ID }}
 
       - name: Deploy to production
         if: github.event_name == 'push'
