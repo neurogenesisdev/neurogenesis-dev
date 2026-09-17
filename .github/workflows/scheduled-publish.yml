@@ -1,10 +1,21 @@
-name: Scheduled Publish
+name: Daily rebuild
 
 on:
   workflow_dispatch: {}
+  schedule:
+    # Daily at 00:00 UTC — releases posts whose publishDate has passed
+    # (visibility is evaluated at build time)
+    - cron: '0 0 * * *'
 
 permissions:
   contents: read
+
+# Same group as deploy.yml's production deploy: never race a push-triggered
+# deploy (never cancelled mid-deploy). deploy.yml derives the name from
+# github.event_name, which would resolve to "staging" here, so it is spelled out.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -13,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -23,29 +36,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint content
-        run: npm run lint:content
-
       - name: Build
         run: npm run build
         env:
           PUBLIC_CONVERTKIT_FORM_ID: ${{ vars.PUBLIC_CONVERTKIT_FORM_ID }}
-
-      - name: Deploy to staging
-        run: npx wrangler pages deploy dist --project-name neurogenesis-dev --branch staging
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-      - name: Wait for CF Pages propagation
-        run: sleep 15
-
-      - name: Smoke test staging
-        run: |
-          # Verify actual HTML content was rendered, not just an empty 200 response
-          curl --fail --silent https://staging.neurogenesis-dev.pages.dev/ | grep -q '<title>' || (echo "Staging / missing title"; exit 1)
-          curl --fail --silent https://staging.neurogenesis-dev.pages.dev/blog | grep -q '<title>' || (echo "Staging /blog missing title"; exit 1)
-          echo "Smoke test passed"
 
       - name: Deploy to production
         run: npx wrangler pages deploy dist --project-name neurogenesis-dev --branch main

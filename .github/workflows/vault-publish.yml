@@ -4,9 +4,6 @@ on:
   repository_dispatch:
     types: [vault-publish]
   workflow_dispatch: {}
-  schedule:
-    # Daily at 00:00 UTC — replaces scheduled-publish.yml daily cron
-    - cron: '0 0 * * *'
 
 permissions:
   contents: write
