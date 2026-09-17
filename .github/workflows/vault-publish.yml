@@ -44,8 +44,13 @@ jobs:
           fi
 
       # ── Checkout blog repo ──────────────────────
+      # Pushes made with the default GITHUB_TOKEN never trigger other workflows,
+      # so deploy.yml would not run. Persist VAULT_REPO_TOKEN as the push
+      # credential instead (needs contents: write on this repo).
       - name: Checkout blog repo
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.VAULT_REPO_TOKEN }}
 
       # ── Checkout drafts repo at exact SHA ───────
       - name: Checkout drafts repo
@@ -124,29 +129,7 @@ jobs:
           Trigger: $EVENT_NAME"
           git push
 
-      # ── Deploy to staging (reuse existing dist/) ─
-      - name: Deploy to staging
-        if: steps.changes.outputs.has_changes == 'true'
-        run: npx wrangler pages deploy dist --project-name neurogenesis-dev --branch staging
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-      # ── Verify build output ─────────────────────
-      - name: Verify build output
-        if: steps.changes.outputs.has_changes == 'true'
-        run: |
-          test -f dist/index.html || (echo "Missing dist/index.html"; exit 1)
-          test -f dist/blog/index.html || (echo "Missing dist/blog/index.html"; exit 1)
-          echo "Build output verified"
-
-      # ── Deploy to production ───────────────────
-      - name: Deploy to production
-        if: steps.changes.outputs.has_changes == 'true'
-        run: npx wrangler pages deploy dist --project-name neurogenesis-dev --branch main
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Deployment is handled by deploy.yml, triggered by the push above.
 
       # ── Cleanup ────────────────────────────────
       - name: Cleanup drafts checkout
