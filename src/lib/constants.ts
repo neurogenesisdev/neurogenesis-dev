@@ -17,7 +17,7 @@ export const NAV_LINKS = [
 export const SOCIAL_LINKS = {
   github: 'https://github.com/neurogenesisdev',
   twitter: 'https://x.com/neurogenesisdev',
-  linkedin: 'https://www.linkedin.com/in/luis-gordon-5b70893bb/',
+  linkedin: 'https://www.linkedin.com/in/neurogenesisdev/',
 } as const;
 
 export const GISCUS = {

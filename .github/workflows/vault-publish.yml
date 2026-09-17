@@ -125,7 +125,7 @@ jobs:
       # ── Deploy to staging (reuse existing dist/) ─
       - name: Deploy to staging
         if: steps.changes.outputs.has_changes == 'true'
-        run: npx wrangler pages deploy dist --project-name neurogenesis-blog --branch staging
+        run: npx wrangler pages deploy dist --project-name neurogenesis-dev --branch staging
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -141,7 +141,7 @@ jobs:
       # ── Deploy to production ───────────────────
       - name: Deploy to production
         if: steps.changes.outputs.has_changes == 'true'
-        run: npx wrangler pages deploy dist --project-name neurogenesis-blog --branch main
+        run: npx wrangler pages deploy dist --project-name neurogenesis-dev --branch main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
