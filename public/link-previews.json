@@ -1,16 +1,4 @@
 {
-  "test-pipeline": {
-    "title": "Pipeline Test Post",
-    "excerpt": "Testing the Obsidian to Astro publishing pipeline."
-  },
-  "test-mermaid-diagrams": {
-    "title": "Test: Mermaid Diagrams",
-    "excerpt": "Testing Mermaid diagram rendering — flowchart, sequence, state, and pie chart."
-  },
-  "test-math-embeds": {
-    "title": "Test: Math & Embeds",
-    "excerpt": "Testing KaTeX math rendering and embedded content components."
-  },
   "telegram-notifications-claude-code": {
     "title": "Telegram Notifications for Claude Code: Plugin Setup + Custom Hooks",
     "excerpt": "Set up real-time Telegram alerts for Claude Code — the official plugin for two-way chat and a custom hook that pings you"
