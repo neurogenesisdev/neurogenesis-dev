@@ -12,7 +12,7 @@ const { items } = Astro.props;
 ---
 
 {items.length > 1 && (
-  <nav aria-label="Breadcrumb" class="mb-6 text-sm text-muted">
+  <nav aria-label="Breadcrumb" class="mb-6 text-sm text-ink-2">
     <ol class="flex flex-wrap items-center gap-1.5">
       {items.map((item, index) => (
         <li class="flex items-center gap-1.5">
@@ -22,7 +22,7 @@ const { items } = Astro.props;
               {item.label}
             </a>
           ) : (
-            <span aria-current="page" class="text-body truncate max-w-[20ch]">
+            <span aria-current="page" class="text-paper-1 truncate max-w-[20ch]">
               {item.label}
             </span>
           )}

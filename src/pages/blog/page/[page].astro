@@ -44,8 +44,8 @@ const { posts, currentPage, totalPages } = Astro.props;
   description={`Blog posts, page ${currentPage} of ${totalPages} on neurogenesis.dev`}
 >
   <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-heading">Blog</h1>
-    <p class="mt-2 text-muted">
+    <h1 class="text-3xl font-semibold text-paper-0">Blog</h1>
+    <p class="mt-2 text-ink-2">
       Page {currentPage} of {totalPages}
     </p>
 
@@ -58,7 +58,7 @@ const { posts, currentPage, totalPages } = Astro.props;
         ))}
       </div>
     ) : (
-      <p class="mt-8 text-muted italic">No posts on this page.</p>
+      <p class="mt-8 text-ink-2 italic">No posts on this page.</p>
     )}
 
     <Pagination

@@ -18,11 +18,11 @@ const isDev = import.meta.env.DEV;
 
   <!-- Modal panel -->
   <div class="relative mx-auto mt-[10vh] w-full max-w-xl px-4">
-    <div class="rounded-lg border border-border bg-card shadow-2xl overflow-hidden">
+    <div class="rounded-lg border border-border bg-bg-1 shadow-2xl overflow-hidden">
       {isDev ? (
         <div class="p-8 text-center">
-          <p class="text-muted text-sm">Search is available in production builds.</p>
-          <p class="text-muted text-xs mt-2">Run <code class="text-heading">npm run build && npm run preview</code> to test search.</p>
+          <p class="text-ink-2 text-sm">Search is available in production builds.</p>
+          <p class="text-ink-2 text-xs mt-2">Run <code class="text-paper-0">npm run build && npm run preview</code> to test search.</p>
         </div>
       ) : (
         <div data-search-container class="p-4">
@@ -114,7 +114,7 @@ const isDev = import.meta.env.DEV;
     } catch {
       // Safe: hardcoded fallback text, no user-controlled content
       const msg = document.createElement('p');
-      msg.className = 'text-muted text-sm p-4';
+      msg.className = 'text-ink-2 text-sm p-4';
       msg.textContent = 'Search index not found.';
       container.appendChild(msg);
     }

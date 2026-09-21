@@ -6,7 +6,7 @@ import { SITE, BOOKING_URL } from '../lib/constants';
 
 <BaseLayout title="Kontakt" description={`Kontakt zu ${SITE.author} — E-Mail oder kostenloses 30-Minuten-Gespräch.`}>
   <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-heading">Kontakt</h1>
+    <h1 class="text-3xl font-semibold text-paper-0">Kontakt</h1>
 
     <div class="mt-8 prose max-w-none">
       <p>Schreiben Sie mir eine E-Mail oder buchen Sie direkt ein kostenloses 30-Minuten-Gespräch.</p>
@@ -16,13 +16,13 @@ import { SITE, BOOKING_URL } from '../lib/constants';
           href={BOOKING_URL}
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-background no-underline hover:bg-accent-hover transition-colors duration-150"
+          class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg-0 no-underline hover:bg-accent-hover transition-colors duration-150"
         >
           30-Minuten-Gespräch buchen
         </a>
       </p>
       <p>Antwort in der Regel innerhalb von 1 Werktag.</p>
-      <p class="text-sm text-muted">
+      <p class="text-sm text-ink-2">
         Die Terminbuchung öffnet Cal.com in einem neuen Fenster. Details dazu finden Sie in der
         <a href="/datenschutz">Datenschutzerklärung</a>.
       </p>

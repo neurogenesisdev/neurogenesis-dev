@@ -6,7 +6,7 @@ import { GISCUS } from '../lib/constants';
 ---
 
 <div data-giscus-container class="mt-12 pt-8 border-t border-border">
-  <h3 class="text-lg font-semibold text-heading mb-4">Comments</h3>
+  <h3 class="text-lg font-semibold text-paper-0 mb-4">Comments</h3>
   <div data-giscus-target></div>
 </div>
 
@@ -39,8 +39,7 @@ import { GISCUS } from '../lib/constants';
     script.setAttribute('data-reactions-enabled', '1');
     script.setAttribute('data-emit-metadata', '0');
     script.setAttribute('data-input-position', 'top');
-    const isLight = document.documentElement.classList.contains('light');
-    script.setAttribute('data-theme', isLight ? 'noborder_light' : 'noborder_dark');
+    script.setAttribute('data-theme', 'noborder_dark');
     script.setAttribute('data-lang', 'en');
     script.setAttribute('data-loading', 'lazy');
     script.crossOrigin = 'anonymous';

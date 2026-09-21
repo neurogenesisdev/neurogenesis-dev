@@ -8,9 +8,9 @@ const recentPosts = (await getVisiblePosts()).slice(0, 3);
 
 <BaseLayout title="Page Not Found">
   <div class="site-container py-24 text-center">
-    <p class="text-7xl font-bold gradient-text inline-block">404</p>
-    <h1 class="mt-4 text-2xl font-semibold text-heading">Lost in the neural network</h1>
-    <p class="mt-3 text-body max-w-md mx-auto">
+    <p class="text-7xl font-bold text-accent inline-block">404</p>
+    <h1 class="mt-4 text-2xl font-semibold text-paper-0">Lost in the neural network</h1>
+    <p class="mt-3 text-paper-1 max-w-md mx-auto">
       The page you're looking for doesn't exist or has been moved.
       It might have been a synapse that didn't fire.
     </p>
@@ -18,13 +18,13 @@ const recentPosts = (await getVisiblePosts()).slice(0, 3);
     <div class="mt-8 flex items-center justify-center gap-4">
       <a
         href="/"
-        class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-background hover:bg-accent-hover transition-colors duration-150"
+        class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg-0 hover:bg-accent-hover transition-colors duration-150"
       >
         &larr; Homepage
       </a>
       <button
         data-search-trigger
-        class="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm text-muted hover:text-heading hover:border-card-hover transition-colors duration-150"
+        class="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm text-ink-2 hover:text-paper-0 hover:border-bg-2 transition-colors duration-150"
       >
         <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -35,18 +35,18 @@ const recentPosts = (await getVisiblePosts()).slice(0, 3);
 
     {recentPosts.length > 0 && (
       <div class="mt-16 text-left">
-        <h2 class="text-lg font-semibold text-heading">Recent posts</h2>
+        <h2 class="text-lg font-semibold text-paper-0">Recent posts</h2>
         <ul class="mt-4 space-y-3">
           {recentPosts.map((post) => (
             <li>
               <a
                 href={`/blog/${post.id}`}
-                class="group block rounded-md border border-border p-4 hover:border-card-hover transition-colors duration-150"
+                class="group block rounded-md border border-border p-4 hover:border-bg-2 transition-colors duration-150"
               >
-                <span class="text-heading group-hover:text-accent transition-colors duration-150">
+                <span class="text-paper-0 group-hover:text-accent transition-colors duration-150">
                   {post.data.title}
                 </span>
-                <span class="block mt-1 text-sm text-muted">
+                <span class="block mt-1 text-sm text-ink-2">
                   {formatDate(post.data.date)}
                 </span>
               </a>

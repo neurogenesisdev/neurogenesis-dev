@@ -17,10 +17,10 @@ const projects = (await getCollection('projects'))
     <!-- Hero — D4: personal intro, not domain name -->
     <section class="py-20">
       <ScrollReveal>
-        <h1 class="text-5xl sm:text-5xl text-3xl font-semibold text-heading leading-tight">
-          Hey, I'm <span class="gradient-text">Luis</span>
+        <h1 class="text-5xl sm:text-5xl text-3xl font-semibold text-paper-0 leading-tight">
+          Hey, I'm <span class="text-accent">Luis</span>
         </h1>
-        <p class="mt-4 text-lg text-body">
+        <p class="mt-4 text-lg text-paper-1">
           Software engineer building at the intersection of code and curiosity.
           I write about software engineering, science, biohacking, and building in public.
         </p>
@@ -33,7 +33,7 @@ const projects = (await getCollection('projects'))
     <!-- Recent Posts -->
     <section class="py-12">
       <ScrollReveal>
-        <h2 class="text-2xl font-semibold text-heading">Recent Posts</h2>
+        <h2 class="text-2xl font-semibold text-paper-0">Recent Posts</h2>
       </ScrollReveal>
       {posts.length > 0 ? (
         <div class="mt-6 space-y-4">
@@ -44,7 +44,7 @@ const projects = (await getCollection('projects'))
           ))}
         </div>
       ) : (
-        <p class="mt-4 text-muted italic">No published posts yet.</p>
+        <p class="mt-4 text-ink-2 italic">No published posts yet.</p>
       )}
     </section>
 
@@ -52,9 +52,9 @@ const projects = (await getCollection('projects'))
     <hr class="border-border" />
 
     <!-- Projects — D6: background variation -->
-    <section class="py-12 -mx-4 px-4 bg-card/30 rounded-lg">
+    <section class="py-12 -mx-4 px-4 bg-bg-1/30 rounded-lg">
       <ScrollReveal>
-        <h2 class="text-2xl font-semibold text-heading">Projects</h2>
+        <h2 class="text-2xl font-semibold text-paper-0">Projects</h2>
       </ScrollReveal>
       {projects.length > 0 ? (
         <div class="mt-6 space-y-4">
@@ -65,7 +65,7 @@ const projects = (await getCollection('projects'))
           ))}
         </div>
       ) : (
-        <p class="mt-4 text-muted italic">No projects yet.</p>
+        <p class="mt-4 text-ink-2 italic">No projects yet.</p>
       )}
     </section>
 
@@ -75,9 +75,9 @@ const projects = (await getCollection('projects'))
     <!-- Newsletter CTA — D13: prominent, D6: different background -->
     <section class="py-16 -mx-4 px-4">
       <ScrollReveal>
-        <div class="rounded-lg border border-border bg-card p-8">
-          <h2 class="text-2xl font-semibold text-heading">Stay in the loop</h2>
-          <p class="mt-2 text-body">
+        <div class="rounded-lg border border-border bg-bg-1 p-8">
+          <h2 class="text-2xl font-semibold text-paper-0">Stay in the loop</h2>
+          <p class="mt-2 text-paper-1">
             Get posts delivered to your inbox — no spam, unsubscribe anytime.
           </p>
           <div class="mt-6">

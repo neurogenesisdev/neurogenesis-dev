@@ -30,7 +30,7 @@ const offers: Offer[] = [
   <meta slot="head" name="robots" content="noindex, nofollow" />
 
   <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-heading">Leistungen</h1>
+    <h1 class="text-3xl font-semibold text-paper-0">Leistungen</h1>
 
     <div class="mt-8 prose max-w-none">
       <p>
@@ -41,9 +41,9 @@ const offers: Offer[] = [
 
     <div class="mt-8 grid gap-4 sm:grid-cols-3">
       {offers.map((offer) => (
-        <div class="border border-border rounded-lg p-5 card-shadow transition-all duration-150 hover:border-card-hover hover:-translate-y-0.5" data-card>
-          <h2 class="text-lg font-semibold text-heading">{offer.title}</h2>
-          <p class="mt-2 text-body">{offer.description}</p>
+        <div class="border border-border rounded-lg p-5 card-shadow transition-all duration-150 hover:border-bg-2 hover:-translate-y-0.5" data-card>
+          <h2 class="text-lg font-semibold text-paper-0">{offer.title}</h2>
+          <p class="mt-2 text-paper-1">{offer.description}</p>
         </div>
       ))}
     </div>
@@ -55,7 +55,7 @@ const offers: Offer[] = [
           href={BOOKING_URL}
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-background no-underline hover:bg-accent-hover transition-colors duration-150"
+          class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg-0 no-underline hover:bg-accent-hover transition-colors duration-150"
         >
           30-Minuten-Gespräch buchen
         </a>

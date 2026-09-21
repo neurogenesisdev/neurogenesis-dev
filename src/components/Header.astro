@@ -2,16 +2,15 @@
 import { SITE, NAV_LINKS } from '../lib/constants';
 import SearchButton from './SearchButton.astro';
 import MobileMenu from './MobileMenu.astro';
-import ThemeToggle from './ThemeToggle.astro';
 
 const pathname = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-sm">
+<header class="sticky top-0 z-50 border-b border-border bg-bg-0/80 backdrop-blur-sm">
   <nav class="site-container flex items-center justify-between h-14">
     <a
       href="/"
-      class="text-heading font-semibold hover:text-accent transition-colors duration-150"
+      class="text-paper-0 font-semibold hover:text-accent transition-colors duration-150"
     >
       {SITE.name}
     </a>
@@ -24,14 +23,13 @@ const pathname = Astro.url.pathname;
           class:list={[
             'text-sm py-2 transition-colors duration-150',
             pathname === link.href || pathname.startsWith(link.href + '/')
-              ? 'text-heading font-medium'
-              : 'text-muted hover:text-heading',
+              ? 'text-paper-0 font-medium'
+              : 'text-ink-2 hover:text-paper-0',
           ]}
         >
           {link.label}
         </a>
       ))}
-      <ThemeToggle />
       <SearchButton />
     </div>
 

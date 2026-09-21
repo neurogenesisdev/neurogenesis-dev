@@ -14,8 +14,8 @@ const show = prevPost || nextPost;
     <div class="flex-1">
       {prevPost && (
         <a href={`/blog/${prevPost.slug}`} class="group block">
-          <span class="text-xs uppercase tracking-wider text-muted">← Previous</span>
-          <span class="mt-1 block text-sm text-heading group-hover:text-accent transition-colors duration-150">
+          <span class="text-xs uppercase tracking-wider text-ink-2">← Previous</span>
+          <span class="mt-1 block text-sm text-paper-0 group-hover:text-accent transition-colors duration-150">
             {prevPost.title}
           </span>
         </a>
@@ -24,8 +24,8 @@ const show = prevPost || nextPost;
     <div class="flex-1 text-right">
       {nextPost && (
         <a href={`/blog/${nextPost.slug}`} class="group block">
-          <span class="text-xs uppercase tracking-wider text-muted">Next →</span>
-          <span class="mt-1 block text-sm text-heading group-hover:text-accent transition-colors duration-150">
+          <span class="text-xs uppercase tracking-wider text-ink-2">Next →</span>
+          <span class="mt-1 block text-sm text-paper-0 group-hover:text-accent transition-colors duration-150">
             {nextPost.title}
           </span>
         </a>

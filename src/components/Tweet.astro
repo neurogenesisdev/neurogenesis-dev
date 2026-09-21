@@ -9,20 +9,20 @@ const tweetUrl = `https://twitter.com/i/status/${id}`;
 
 <div class="my-6" data-tweet-container data-tweet-url={tweetUrl}>
   <div data-tweet-placeholder class="border border-border rounded-lg p-5 card-shadow">
-    <p class="text-body text-sm">
+    <p class="text-paper-1 text-sm">
       Externer Inhalt von X. Beim Laden werden Daten an den Anbieter übertragen.
     </p>
     <button
       type="button"
       data-tweet-load
-      class="mt-3 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-background hover:bg-accent-hover transition-colors duration-150"
+      class="mt-3 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg-0 hover:bg-accent-hover transition-colors duration-150"
     >
       Inhalt laden
     </button>
   </div>
   <div data-tweet-target class="hidden"></div>
   <div data-tweet-fallback class="hidden border border-border rounded-lg p-4">
-    <p class="text-muted text-sm">Tweet failed to load.</p>
+    <p class="text-ink-2 text-sm">Tweet failed to load.</p>
     <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-sm">
       View on Twitter
     </a>
