@@ -29,7 +29,7 @@ const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
       const link = document.createElement('a');
       link.href = `mailto:${address}`;
       link.textContent = address;
-      link.className = 'text-accent hover:underline';
+      link.className = 'text-accent-text hover:underline';
       span.replaceChildren(link);
     });
   });

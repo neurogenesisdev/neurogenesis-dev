@@ -15,7 +15,7 @@ const tweetUrl = `https://twitter.com/i/status/${id}`;
     <button
       type="button"
       data-tweet-load
-      class="mt-3 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg-0 hover:bg-accent-hover transition-colors duration-150"
+      class="mt-3 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150"
     >
       Inhalt laden
     </button>
@@ -23,12 +23,12 @@ const tweetUrl = `https://twitter.com/i/status/${id}`;
   <div data-tweet-target class="hidden"></div>
   <div data-tweet-fallback class="hidden border border-border rounded-lg p-4">
     <p class="text-ink-2 text-sm">Tweet failed to load.</p>
-    <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-sm">
+    <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent-text hover:underline text-sm">
       View on Twitter
     </a>
   </div>
   <noscript>
-    <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
+    <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent-text hover:underline">
       View on Twitter
     </a>
   </noscript>

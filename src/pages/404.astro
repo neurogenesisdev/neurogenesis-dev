@@ -8,7 +8,7 @@ const recentPosts = (await getVisiblePosts()).slice(0, 3);
 
 <BaseLayout title="Page Not Found">
   <div class="site-container py-24 text-center">
-    <p class="text-7xl font-bold text-accent inline-block">404</p>
+    <p class="text-7xl font-bold text-accent-text inline-block">404</p>
     <h1 class="mt-4 text-2xl font-semibold text-paper-0">Lost in the neural network</h1>
     <p class="mt-3 text-paper-1 max-w-md mx-auto">
       The page you're looking for doesn't exist or has been moved.
@@ -18,7 +18,7 @@ const recentPosts = (await getVisiblePosts()).slice(0, 3);
     <div class="mt-8 flex items-center justify-center gap-4">
       <a
         href="/"
-        class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg-0 hover:bg-accent-hover transition-colors duration-150"
+        class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150"
       >
         &larr; Homepage
       </a>
@@ -43,7 +43,7 @@ const recentPosts = (await getVisiblePosts()).slice(0, 3);
                 href={`/blog/${post.id}`}
                 class="group block rounded-md border border-border p-4 hover:border-bg-2 transition-colors duration-150"
               >
-                <span class="text-paper-0 group-hover:text-accent transition-colors duration-150">
+                <span class="text-paper-0 group-hover:text-accent-text transition-colors duration-150">
                   {post.data.title}
                 </span>
                 <span class="block mt-1 text-sm text-ink-2">

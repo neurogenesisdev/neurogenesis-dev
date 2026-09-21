@@ -70,7 +70,7 @@ const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
         {showUpdatedDate && (
           <>
             <span aria-hidden="true">&middot;</span>
-            <span class="text-accent text-xs">
+            <span class="text-accent-text text-xs">
               Updated <time datetime={entry.data.updatedDate!.toISOString()}>
                 {formatDate(entry.data.updatedDate!)}
               </time>

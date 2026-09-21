@@ -1,0 +1,64 @@
+// WCAG contrast gate for the design tokens in src/styles/global.css.
+// Exits 1 if any text pair falls below 4.5:1 (AA, normal text).
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const MIN_RATIO = 4.5;
+
+const css = readFileSync(
+  join(process.cwd(), 'src', 'styles', 'global.css'),
+  'utf-8'
+);
+
+const tokens = {};
+for (const [, name, hex] of css.matchAll(
+  /--color-([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\b/g
+)) {
+  tokens[name] ??= hex;
+}
+
+// [foreground, background] — token names or literal hex
+const pairs = [
+  ['accent-text', 'bg-0'],
+  ['accent-text', 'bg-1'],
+  ['#ffffff', 'accent'],
+  ['#ffffff', 'accent-hover'],
+  ['ink-1', 'surface-0'],
+  ['paper-1', 'bg-0'],
+];
+
+function resolve(ref) {
+  if (ref.startsWith('#')) return ref;
+  const hex = tokens[ref];
+  if (!hex) throw new Error(`Unknown colour token: --color-${ref}`);
+  return hex;
+}
+
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function ratio(fg, bg) {
+  const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+let failed = 0;
+for (const [fg, bg] of pairs) {
+  const value = ratio(resolve(fg), resolve(bg));
+  const ok = value >= MIN_RATIO;
+  if (!ok) failed++;
+  console.log(
+    `${ok ? 'PASS' : 'FAIL'}  ${value.toFixed(2)}:1  ${fg} (${resolve(fg)}) on ${bg} (${resolve(bg)})`
+  );
+}
+
+if (failed > 0) {
+  console.error(`Contrast check: ${failed} pair(s) below ${MIN_RATIO}:1`);
+  process.exit(1);
+}
+console.log(`Contrast check: all ${pairs.length} pairs >= ${MIN_RATIO}:1`);

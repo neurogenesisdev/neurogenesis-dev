@@ -8,7 +8,7 @@
     "build": "tsx scripts/generate-link-previews.ts && tsx scripts/copy-katex-assets.ts && tsx scripts/generate-og-images.ts && astro build && npx pagefind --site dist",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src/",
+    "lint": "eslint src/ && node scripts/check-contrast.mjs",
     "lint:fix": "eslint src/ --fix",
     "lint:content": "tsx scripts/lint-content.ts",
     "publish:vault": "tsx scripts/publish-from-vault.ts",

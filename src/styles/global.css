@@ -43,6 +43,7 @@
   --color-border-light: #e5e5e5;
   --color-accent: #1F6FEB;
   --color-accent-hover: #1A63D6;
+  --color-accent-text: #6CA8FF; /* accent for text, rings and thin marks on dark */
   --color-success: #4ade80;
   --color-error: #f87171;
 
@@ -75,7 +76,7 @@ body {
 .prose {
   --tw-prose-body: var(--color-paper-1);
   --tw-prose-headings: var(--color-paper-0);
-  --tw-prose-links: var(--color-accent);
+  --tw-prose-links: var(--color-accent-text);
   --tw-prose-bold: var(--color-paper-0);
   --tw-prose-code: var(--color-paper-0);
   --tw-prose-pre-bg: var(--color-bg-1);
@@ -86,11 +87,6 @@ body {
   --tw-prose-td-borders: var(--color-border);
   --tw-prose-counters: var(--color-ink-2);
   --tw-prose-bullets: var(--color-ink-2);
-}
-
-
-.prose a:hover {
-  color: var(--color-accent-hover);
 }
 
 
@@ -121,7 +117,7 @@ body {
 
 
 .anchor-link:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 
@@ -172,7 +168,7 @@ body {
 
 :root {
   --pagefind-ui-scale: 0.9;
-  --pagefind-ui-primary: var(--color-accent);
+  --pagefind-ui-primary: var(--color-accent-text);
   --pagefind-ui-text: var(--color-paper-0);
   --pagefind-ui-background: var(--color-bg-1);
   --pagefind-ui-border: var(--color-border);
@@ -196,19 +192,19 @@ body {
 
 
 .pagefind-ui__search-input:focus {
-  border-color: var(--color-accent) !important;
+  border-color: var(--color-accent-text) !important;
   outline: none !important;
-  box-shadow: 0 0 0 2px var(--color-accent) !important;
+  box-shadow: 0 0 0 2px var(--color-accent-text) !important;
 }
 
 
 .pagefind-ui__result-link {
-  color: var(--color-accent) !important;
+  color: var(--color-accent-text) !important;
 }
 
 
 .pagefind-ui__result-link:hover {
-  color: var(--color-accent-hover) !important;
+  text-decoration: underline !important;
 }
 
 
@@ -287,7 +283,7 @@ body {
 
 
 .prose sup a[data-footnote-ref] {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.75rem;
@@ -295,19 +291,19 @@ body {
 
 
 .prose sup a[data-footnote-ref]:hover {
-  color: var(--color-accent-hover);
+  text-decoration: underline;
 }
 
 
 .prose [data-footnote-backref] {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: none;
   font-size: 0.75rem;
 }
 
 
 .prose [data-footnote-backref]:hover {
-  color: var(--color-accent-hover);
+  text-decoration: underline;
 }
 
 
@@ -324,7 +320,7 @@ body {
 
 
 [data-sidenote] .sidenote-marker {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: 600;
   font-size: 0.75rem;
   margin-right: 0.25rem;

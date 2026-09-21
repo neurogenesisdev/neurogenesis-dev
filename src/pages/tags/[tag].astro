@@ -42,7 +42,7 @@ const { tag, posts } = Astro.props;
       { label: tag },
     ]} />
     <h1 class="text-3xl font-semibold text-paper-0">
-      Posts tagged <span class="text-accent">'{tag}'</span>
+      Posts tagged <span class="text-accent-text">'{tag}'</span>
     </h1>
     <p class="mt-2 text-ink-2">
       {posts.length} {posts.length === 1 ? 'post' : 'posts'}
@@ -53,7 +53,7 @@ const { tag, posts } = Astro.props;
     </div>
 
     <div class="mt-8">
-      <a href="/tags" class="text-sm text-ink-2 hover:text-accent transition-colors duration-150">
+      <a href="/tags" class="text-sm text-ink-2 hover:text-accent-text transition-colors duration-150">
         ← All tags
       </a>
     </div>

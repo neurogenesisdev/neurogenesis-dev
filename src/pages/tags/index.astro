@@ -25,7 +25,7 @@ const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
         {sortedTags.map(([tag, count]) => (
           <a
             href={`/tags/${tag}`}
-            class="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-1 px-3 py-1.5 text-sm text-ink-2 hover:text-accent hover:border-bg-2 transition-colors duration-150"
+            class="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-1 px-3 py-1.5 text-sm text-ink-2 hover:text-accent-text hover:border-bg-2 transition-colors duration-150"
           >
             {tag}
             <span class="text-xs opacity-60">({count})</span>
