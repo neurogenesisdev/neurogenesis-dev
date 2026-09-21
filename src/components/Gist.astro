@@ -100,7 +100,7 @@ if (!fetchError && files.length > 0) {
     <div class="space-y-2">
       {highlightedFiles.map(({ filename, html }) => (
         <div class="rounded-lg border border-border overflow-hidden">
-          <div class="px-4 py-2 text-xs text-ink-2 bg-[var(--color-surface)] border-b border-border font-mono">
+          <div class="px-4 py-2 text-xs text-ink-2 bg-[var(--color-bg-1)] border-b border-border font-mono">
             {filename}
           </div>
           <div set:html={html} />

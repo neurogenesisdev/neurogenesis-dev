@@ -53,3 +53,6 @@ public/og/
 
 # Vault publish config (contains local path)
 .vault-config.json
+
+# Sandbox artefacts
+**/.mcp.json

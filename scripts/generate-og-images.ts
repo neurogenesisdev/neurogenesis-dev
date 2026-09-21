@@ -45,6 +45,9 @@ if (existsSync(manifestPath)) {
 }
 const newManifest: Record<string, string> = {};
 
+// Part of the cache hash so a template recolour invalidates cached images
+const ACCENT = '#1F6FEB';
+
 const files = globSync('**/*.mdx', { cwd: blogDir });
 
 let generated = 0;
@@ -68,7 +71,7 @@ for (const file of files) {
 
   // Hash title+excerpt for idempotency
   const hash = createHash('sha256')
-    .update(`${title}|${excerpt}`)
+    .update(`${title}|${excerpt}|${ACCENT}`)
     .digest('hex')
     .slice(0, 16);
 
@@ -151,7 +154,7 @@ for (const file of files) {
                 {
                   type: 'div',
                   props: {
-                    style: { fontSize: '20px', color: '#818cf8' },
+                    style: { fontSize: '20px', color: ACCENT },
                     children: 'neurogenesis.dev',
                   },
                 },
