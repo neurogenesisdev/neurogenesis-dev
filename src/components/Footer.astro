@@ -1,5 +1,6 @@
 ---
-// Footer — muted band: copyright, socials, shell links from ui.ts.
+// Footer — dark band (bg-1, paper-1 text, paper-2 muted): copyright, socials, shell links from ui.ts.
+// No accent here: blue is reserved for the Contact/booking action (design brief, round one).
 // Legal link targets differ per language (T3 adds the /de/ routes).
 import { SITE, SOCIAL_LINKS, langRoot } from '../lib/constants';
 import { t, type Lang } from '../i18n/ui';
@@ -24,13 +25,13 @@ const links = [
   { label: strings.footer.contact, href: legal.contact },
 ];
 
-const linkClass = 'text-sm text-ink-2 hover:text-ink-0 transition-colors duration-150';
-const iconClass = 'text-ink-2 hover:text-ink-0 transition-colors duration-150';
+const linkClass = 'text-sm text-paper-2 hover:text-paper-0 transition-colors duration-150';
+const iconClass = 'text-paper-2 hover:text-paper-0 transition-colors duration-150';
 ---
 
-<footer class="bg-surface-1 text-ink-0 border-t border-border-light">
+<footer class="bg-bg-1 text-paper-1 border-t border-border">
   <div class="site-container py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <p class="text-sm text-ink-2">
+    <p class="text-sm text-paper-2">
       &copy; {year} {SITE.author}
     </p>
     <div class="flex flex-wrap items-center justify-center gap-4">
