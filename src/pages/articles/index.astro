@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Pagination from '../../components/Pagination.astro';
+import SearchButton from '../../components/SearchButton.astro';
 import { getVisiblePosts } from '../../lib/content-filters';
 
 const POSTS_PER_PAGE = 10;
@@ -11,9 +12,12 @@ const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
 const posts = allPosts.slice(0, POSTS_PER_PAGE);
 ---
 
-<BaseLayout title="Blog" description="All blog posts on neurogenesis.dev">
+<BaseLayout title="Articles" description="All articles on neurogenesis.dev">
   <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">Blog</h1>
+    <div class="flex items-center justify-between gap-4">
+      <h1 class="text-3xl font-semibold text-paper-0">Articles</h1>
+      <SearchButton />
+    </div>
     <p class="mt-2 text-paper-2">
       Thoughts on software engineering, science, and building in public.
     </p>
@@ -31,7 +35,7 @@ const posts = allPosts.slice(0, POSTS_PER_PAGE);
     <Pagination
       currentPage={1}
       totalPages={totalPages}
-      basePath="/blog"
+      basePath="/articles"
     />
   </div>
 </BaseLayout>

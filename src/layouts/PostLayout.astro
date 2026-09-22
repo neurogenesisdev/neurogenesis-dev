@@ -14,6 +14,7 @@ import ImageLightbox from '../components/ImageLightbox.astro';
 import LinkPreview from '../components/LinkPreview.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import MermaidInit from '../components/MermaidInit.astro';
+import SearchButton from '../components/SearchButton.astro';
 import { formatDate, readingTime, isSameDay } from '../lib/utils';
 
 interface SeriesPost {
@@ -57,12 +58,15 @@ const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
   <article class="max-w-prose xl:max-w-[calc(65ch+var(--sidenote-width)+var(--sidenote-gap))] mx-auto px-4 py-12">
     <Breadcrumb items={[
       { label: 'Home', href: '/' },
-      { label: 'Blog', href: '/blog' },
+      { label: 'Articles', href: '/articles' },
       { label: entry.data.title },
     ]} />
 
     <header class="mb-8">
-      <h1 class="text-3xl font-semibold text-paper-0">{entry.data.title}</h1>
+      <div class="flex items-start justify-between gap-4">
+        <h1 class="text-3xl font-semibold text-paper-0">{entry.data.title}</h1>
+        <div class="shrink-0 pt-2"><SearchButton /></div>
+      </div>
       <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-paper-2">
         <time datetime={entry.data.date.toISOString()}>
           {formatDate(entry.data.date)}

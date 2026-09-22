@@ -13,7 +13,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   const paths = [];
 
-  // AC-25: Skip page 1 — handled by _redirects rule (301 to /blog)
+  // AC-25: Skip page 1 — handled by _redirects rule (301 to /articles)
   for (let page = 2; page <= totalPages; page++) {
     const start = (page - 1) * POSTS_PER_PAGE;
     paths.push({
@@ -39,11 +39,11 @@ const { posts, currentPage, totalPages } = Astro.props;
 ---
 
 <BaseLayout
-  title={`Blog -- Page ${currentPage}`}
-  description={`Blog posts, page ${currentPage} of ${totalPages} on neurogenesis.dev`}
+  title={`Articles -- Page ${currentPage}`}
+  description={`Articles, page ${currentPage} of ${totalPages} on neurogenesis.dev`}
 >
   <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">Blog</h1>
+    <h1 class="text-3xl font-semibold text-paper-0">Articles</h1>
     <p class="mt-2 text-paper-2">
       Page {currentPage} of {totalPages}
     </p>
@@ -61,7 +61,7 @@ const { posts, currentPage, totalPages } = Astro.props;
     <Pagination
       currentPage={currentPage}
       totalPages={totalPages}
-      basePath="/blog"
+      basePath="/articles"
     />
   </div>
 </BaseLayout>
