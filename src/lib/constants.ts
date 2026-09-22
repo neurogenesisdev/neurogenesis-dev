@@ -38,6 +38,21 @@ export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
   return links;
 }
 
+/**
+ * Legacy prefixes that still count as "inside" a nav section until the detail
+ * routes move (T6: /projects/<slug> → /work, T7: /blog/<slug> → /articles).
+ */
+const LEGACY_ROUTE_ALIASES: Record<string, readonly string[]> = {
+  '/articles': ['/blog'],
+  '/work': ['/projects'],
+};
+
+/** True when `pathname` is `href` or lives under it (or under one of its legacy aliases). */
+export function isActivePath(pathname: string, href: string): boolean {
+  const roots = [href, ...(LEGACY_ROUTE_ALIASES[href] ?? [])];
+  return roots.some((root) => pathname === root || pathname.startsWith(root + '/'));
+}
+
 /** Contact is the single accent action in the header, kept separate from NAV_LINKS. */
 export function CONTACT_LINK(lang: Lang = 'en'): NavLink {
   // TODO(T3): `${langRoot(lang)}contact` once the /de/ routes exist.

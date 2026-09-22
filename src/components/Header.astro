@@ -3,7 +3,7 @@
 // Left: name + one-line offer. Right: primary nav, Contact as the single
 // accent action, and a `switch` slot for T3's LangSwitch.
 // Sticky, solid bg-0, no backdrop blur, no client JS on desktop.
-import { NAV_LINKS, CONTACT_LINK, LEGAL_NAME, langRoot } from '../lib/constants';
+import { NAV_LINKS, CONTACT_LINK, LEGAL_NAME, langRoot, isActivePath } from '../lib/constants';
 import { t, type Lang } from '../i18n/ui';
 import MobileMenu from './MobileMenu.astro';
 
@@ -18,9 +18,7 @@ const contact = CONTACT_LINK(lang);
 const home = langRoot(lang);
 const pathname = Astro.url.pathname;
 
-function isActive(href: string): boolean {
-  return pathname === href || pathname.startsWith(href + '/');
-}
+const isActive = (href: string): boolean => isActivePath(pathname, href);
 ---
 
 <header class="sticky top-0 z-50 border-b border-border bg-bg-0">

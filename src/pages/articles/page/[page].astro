@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Pagination from '../../../components/Pagination.astro';
+import SearchButton from '../../../components/SearchButton.astro';
 import { getVisiblePosts } from '../../../lib/content-filters';
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -43,7 +44,10 @@ const { posts, currentPage, totalPages } = Astro.props;
   description={`Articles, page ${currentPage} of ${totalPages} on neurogenesis.dev`}
 >
   <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">Articles</h1>
+    <div class="flex items-center justify-between gap-4">
+      <h1 class="text-3xl font-semibold text-paper-0">Articles</h1>
+      <SearchButton />
+    </div>
     <p class="mt-2 text-paper-2">
       Page {currentPage} of {totalPages}
     </p>

@@ -1,7 +1,7 @@
 ---
 // MobileMenu — details/summary disclosure for the primary nav on small screens.
 // Receives the same links as the desktop nav; Contact lives outside it in Header.
-import type { NavLink } from '../lib/constants';
+import { isActivePath, type NavLink } from '../lib/constants';
 
 interface Props {
   links: NavLink[];
@@ -10,9 +10,7 @@ interface Props {
 const { links } = Astro.props;
 const pathname = Astro.url.pathname;
 
-function isActive(href: string): boolean {
-  return pathname === href || pathname.startsWith(href + '/');
-}
+const isActive = (href: string): boolean => isActivePath(pathname, href);
 ---
 
 <div class="sm:hidden" data-mobile-menu>
