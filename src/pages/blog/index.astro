@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Pagination from '../../components/Pagination.astro';
-import ScrollReveal from '../../components/ScrollReveal.astro';
 import { getVisiblePosts } from '../../lib/content-filters';
 
 const POSTS_PER_PAGE = 10;
@@ -15,20 +14,18 @@ const posts = allPosts.slice(0, POSTS_PER_PAGE);
 <BaseLayout title="Blog" description="All blog posts on neurogenesis.dev">
   <div class="site-container py-12">
     <h1 class="text-3xl font-semibold text-paper-0">Blog</h1>
-    <p class="mt-2 text-ink-2">
+    <p class="mt-2 text-paper-2">
       Thoughts on software engineering, science, and building in public.
     </p>
 
     {posts.length > 0 ? (
       <div class="mt-8 space-y-4">
         {posts.map((post) => (
-          <ScrollReveal>
             <PostCard post={post} />
-          </ScrollReveal>
         ))}
       </div>
     ) : (
-      <p class="mt-8 text-ink-2 italic">No posts yet. Check back soon.</p>
+      <p class="mt-8 text-paper-2 italic">No posts yet. Check back soon.</p>
     )}
 
     <Pagination

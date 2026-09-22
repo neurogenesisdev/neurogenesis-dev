@@ -4,7 +4,6 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Pagination from '../../../components/Pagination.astro';
-import ScrollReveal from '../../../components/ScrollReveal.astro';
 import { getVisiblePosts } from '../../../lib/content-filters';
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -45,20 +44,18 @@ const { posts, currentPage, totalPages } = Astro.props;
 >
   <div class="site-container py-12">
     <h1 class="text-3xl font-semibold text-paper-0">Blog</h1>
-    <p class="mt-2 text-ink-2">
+    <p class="mt-2 text-paper-2">
       Page {currentPage} of {totalPages}
     </p>
 
     {posts.length > 0 ? (
       <div class="mt-8 space-y-4">
         {posts.map((post) => (
-          <ScrollReveal>
             <PostCard post={post} />
-          </ScrollReveal>
         ))}
       </div>
     ) : (
-      <p class="mt-8 text-ink-2 italic">No posts on this page.</p>
+      <p class="mt-8 text-paper-2 italic">No posts on this page.</p>
     )}
 
     <Pagination

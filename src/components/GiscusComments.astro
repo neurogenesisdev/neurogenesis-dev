@@ -1,7 +1,6 @@
 ---
 // GiscusComments — GitHub Discussions-backed comments (ADR-004).
 // Loads giscus.app/client.js via script tag injection (not a React island).
-// Reinitializes on astro:page-load for View Transition compatibility.
 import { GISCUS } from '../lib/constants';
 ---
 
@@ -54,5 +53,5 @@ import { GISCUS } from '../lib/constants';
     target.appendChild(script);
   }
 
-  document.addEventListener('astro:page-load', initGiscus);
+  initGiscus();
 </script>

@@ -8,7 +8,7 @@ const formId = import.meta.env.PUBLIC_CONVERTKIT_FORM_ID;
     class="rounded-lg border border-border bg-bg-1 p-6"
   >
     <h3 class="text-lg font-semibold text-paper-0">Stay in the loop</h3>
-    <p class="mt-1 text-sm text-ink-2">
+    <p class="mt-1 text-sm text-paper-2">
       Get notified when I publish new posts. No spam, unsubscribe anytime.
     </p>
     <form
@@ -21,7 +21,7 @@ const formId = import.meta.env.PUBLIC_CONVERTKIT_FORM_ID;
         name="email_address"
         placeholder="you@example.com"
         required
-        class="flex-1 rounded-md border border-border bg-bg-0 px-3 py-2 text-sm text-paper-0 placeholder:text-ink-2 focus:border-accent-text focus:outline-none"
+        class="flex-1 rounded-md border border-border bg-bg-0 px-3 py-2 text-sm text-paper-0 placeholder:text-paper-2 focus:border-accent-text focus:outline-none"
       />
       <button
         type="submit"
@@ -34,7 +34,7 @@ const formId = import.meta.env.PUBLIC_CONVERTKIT_FORM_ID;
       You're subscribed! Check your inbox to confirm.
     </p>
     <p data-newsletter-error class="mt-3 hidden text-sm text-amber-400"></p>
-    <p class="mt-3 text-xs text-ink-2">
+    <p class="mt-3 text-xs text-paper-2">
       Your email is stored by ConvertKit.
       <a href="/datenschutz" class="underline hover:text-accent-text transition-colors duration-150">
         Privacy policy
@@ -43,7 +43,7 @@ const formId = import.meta.env.PUBLIC_CONVERTKIT_FORM_ID;
   </div>
 
   <script>
-    document.addEventListener('astro:page-load', () => {
+    (() => {
       const form = document.querySelector<HTMLFormElement>('[data-form-container]');
       if (!form) return;
 
@@ -86,10 +86,10 @@ const formId = import.meta.env.PUBLIC_CONVERTKIT_FORM_ID;
           button.textContent = 'Subscribe';
         }
       });
-    });
+    })();
   </script>
 ) : (
   <div class="rounded-lg border border-border bg-bg-1 p-6">
-    <p class="text-sm text-ink-2 italic">Newsletter signup coming soon.</p>
+    <p class="text-sm text-paper-2 italic">Newsletter signup coming soon.</p>
   </div>
 )}

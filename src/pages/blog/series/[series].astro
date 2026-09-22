@@ -41,7 +41,7 @@ const { series, posts } = Astro.props;
     <h1 class="text-3xl font-semibold text-paper-0">
       Series: <span class="text-accent-text">{series}</span>
     </h1>
-    <p class="mt-2 text-ink-2">
+    <p class="mt-2 text-paper-2">
       {posts.length} {posts.length === 1 ? 'post' : 'posts'} in this series
     </p>
 
@@ -50,7 +50,7 @@ const { series, posts } = Astro.props;
     </div>
 
     <div class="mt-8">
-      <a href="/blog" class="text-sm text-ink-2 hover:text-accent-text transition-colors duration-150">
+      <a href="/blog" class="text-sm text-paper-2 hover:text-accent-text transition-colors duration-150">
         &larr; All posts
       </a>
     </div>

@@ -6,7 +6,6 @@
  * - Loads mermaid@11 from jsdelivr CDN (AC-1)
  * - securityLevel: 'strict' prevents XSS via DOMPurify (AC-1)
  * - Always uses Mermaid's 'dark' theme (site is dark-only) (AC-4)
- * - Reinitializes on astro:page-load for View Transitions (AC-9)
  *
  * Phase 8b — AC-1, AC-2, AC-4, AC-9
  */
@@ -31,7 +30,7 @@
     await mermaid.run({ nodes: mermaidBlocks });
   }
 
-  document.addEventListener('astro:page-load', initMermaid);
+  initMermaid();
   // Note: Mermaid marks processed nodes and doesn't support re-theming in place.
   // This matches KaTeX behavior (static rendering, no dynamic re-theme).
 </script>

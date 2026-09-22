@@ -1,5 +1,6 @@
 // WCAG contrast gate for the design tokens in src/styles/global.css.
-// Exits 1 if any text pair falls below 4.5:1 (AA, normal text).
+// Exits 1 if any text pair falls below its threshold: 4.5:1 (AA, normal text)
+// by default, 3.0:1 for pairs labelled "secondary" (muted/large text).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -17,7 +18,7 @@ for (const [, name, hex] of css.matchAll(
   tokens[name] ??= hex;
 }
 
-// [foreground, background] — token names or literal hex
+// [foreground, background, threshold?, label?] — token names or literal hex
 const pairs = [
   ['accent-text', 'bg-0'],
   ['accent-text', 'bg-1'],
@@ -25,6 +26,7 @@ const pairs = [
   ['#ffffff', 'accent-hover'],
   ['ink-1', 'surface-0'],
   ['paper-1', 'bg-0'],
+  ['paper-2', 'bg-0', 3.0, 'secondary'],
 ];
 
 function resolve(ref) {
@@ -48,17 +50,18 @@ function ratio(fg, bg) {
 }
 
 let failed = 0;
-for (const [fg, bg] of pairs) {
+for (const [fg, bg, min = MIN_RATIO, label = ''] of pairs) {
   const value = ratio(resolve(fg), resolve(bg));
-  const ok = value >= MIN_RATIO;
+  const ok = value >= min;
   if (!ok) failed++;
+  const tag = label ? ` [${label}, min ${min}:1]` : '';
   console.log(
-    `${ok ? 'PASS' : 'FAIL'}  ${value.toFixed(2)}:1  ${fg} (${resolve(fg)}) on ${bg} (${resolve(bg)})`
+    `${ok ? 'PASS' : 'FAIL'}  ${value.toFixed(2)}:1  ${fg} (${resolve(fg)}) on ${bg} (${resolve(bg)})${tag}`
   );
 }
 
 if (failed > 0) {
-  console.error(`Contrast check: ${failed} pair(s) below ${MIN_RATIO}:1`);
+  console.error(`Contrast check: ${failed} pair(s) below threshold`);
   process.exit(1);
 }
-console.log(`Contrast check: all ${pairs.length} pairs >= ${MIN_RATIO}:1`);
+console.log(`Contrast check: all ${pairs.length} pairs pass`);

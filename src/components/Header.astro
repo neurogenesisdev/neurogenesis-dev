@@ -1,39 +1,69 @@
 ---
-import { SITE, NAV_LINKS } from '../lib/constants';
-import SearchButton from './SearchButton.astro';
+// Header — site shell top bar (site/t2).
+// Left: name + one-line offer. Right: primary nav, Contact as the single
+// accent action, and a `switch` slot for T3's LangSwitch.
+// Sticky, solid bg-0, no backdrop blur, no client JS on desktop.
+import { NAV_LINKS, CONTACT_LINK, LEGAL_NAME, langRoot } from '../lib/constants';
+import { t, type Lang } from '../i18n/ui';
 import MobileMenu from './MobileMenu.astro';
 
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const strings = t(lang);
+const links = NAV_LINKS(lang);
+const contact = CONTACT_LINK(lang);
+const home = langRoot(lang);
 const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  return pathname === href || pathname.startsWith(href + '/');
+}
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-bg-0/80 backdrop-blur-sm">
-  <nav class="site-container flex items-center justify-between h-14">
-    <a
-      href="/"
-      class="text-paper-0 font-semibold hover:text-accent-text transition-colors duration-150"
-    >
-      {SITE.name}
+<header class="sticky top-0 z-50 border-b border-border bg-bg-0">
+  <nav class="site-container flex items-center justify-between gap-4 py-3">
+    <a href={home} class="group block min-w-0">
+      <span class="block text-paper-0 font-semibold leading-tight group-hover:text-accent-text transition-colors duration-150">
+        {LEGAL_NAME}
+      </span>
+      <span class="block text-xs text-paper-1 leading-snug truncate">
+        {strings.offer}
+      </span>
     </a>
 
-    <!-- Desktop nav -->
-    <div class="hidden sm:flex items-center gap-6">
-      {NAV_LINKS.map((link) => (
-        <a
-          href={link.href}
-          class:list={[
-            'text-sm py-2 transition-colors duration-150',
-            pathname === link.href || pathname.startsWith(link.href + '/')
-              ? 'text-paper-0 font-medium'
-              : 'text-ink-2 hover:text-paper-0',
-          ]}
-        >
-          {link.label}
-        </a>
-      ))}
-      <SearchButton />
-    </div>
+    <div class="flex items-center gap-2 sm:gap-6">
+      <!-- Desktop nav -->
+      <div class="hidden sm:flex items-center gap-6">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'text-sm py-2 transition-colors duration-150',
+              isActive(link.href) ? 'text-paper-0 font-medium' : 'text-paper-1 hover:text-paper-0',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
 
-    <!-- Mobile nav -->
-    <MobileMenu />
+      <!-- Contact: single accent action, visible on all breakpoints -->
+      <a
+        href={contact.href}
+        class="inline-flex items-center rounded-md bg-accent px-3.5 py-1.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-text focus-visible:outline-offset-2"
+      >
+        {contact.label}
+      </a>
+
+      <!-- T3: LangSwitch mounts here -->
+      <slot name="switch" />
+
+      <!-- Mobile nav -->
+      <MobileMenu links={links} />
+    </div>
   </nav>
 </header>

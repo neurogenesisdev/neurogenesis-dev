@@ -18,14 +18,14 @@ const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
 <BaseLayout title="Tags" description="Browse posts by tag on neurogenesis.dev">
   <div class="site-container py-12">
     <h1 class="text-3xl font-semibold text-paper-0">Tags</h1>
-    <p class="mt-2 text-ink-2">Browse all topics. Select a tag to see related posts.</p>
+    <p class="mt-2 text-paper-2">Browse all topics. Select a tag to see related posts.</p>
 
     {sortedTags.length > 0 ? (
       <div class="mt-8 flex flex-wrap gap-3">
         {sortedTags.map(([tag, count]) => (
           <a
             href={`/tags/${tag}`}
-            class="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-1 px-3 py-1.5 text-sm text-ink-2 hover:text-accent-text hover:border-bg-2 transition-colors duration-150"
+            class="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-1 px-3 py-1.5 text-sm text-paper-2 hover:text-accent-text hover:border-bg-2 transition-colors duration-150"
           >
             {tag}
             <span class="text-xs opacity-60">({count})</span>
@@ -33,7 +33,7 @@ const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
         ))}
       </div>
     ) : (
-      <p class="mt-8 text-ink-2 italic">No tags yet.</p>
+      <p class="mt-8 text-paper-2 italic">No tags yet.</p>
     )}
   </div>
 </BaseLayout>

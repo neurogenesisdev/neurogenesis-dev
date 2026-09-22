@@ -63,7 +63,7 @@ const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
 
     <header class="mb-8">
       <h1 class="text-3xl font-semibold text-paper-0">{entry.data.title}</h1>
-      <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-2">
+      <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-paper-2">
         <time datetime={entry.data.date.toISOString()}>
           {formatDate(entry.data.date)}
         </time>

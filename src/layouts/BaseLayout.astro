@@ -1,6 +1,6 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import { SITE } from '../lib/constants';
+import type { Lang } from '../i18n/ui';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CodeCopy from '../components/CodeCopy.astro';
@@ -15,6 +15,10 @@ interface Props {
   autoOgImage?: string;
   type?: 'website' | 'article';
   publishedDate?: Date;
+  /** Page language → <html lang>, header/footer strings. T3 adds /de/ routes. */
+  lang?: Lang;
+  /** Path of this page in each language; emits hreflang alternates (x-default = en). */
+  alternates?: { en: string; de: string };
 }
 
 const {
@@ -24,7 +28,17 @@ const {
   autoOgImage,
   type = 'website',
   publishedDate,
+  lang = 'en',
+  alternates,
 } = Astro.props;
+
+const hreflangs = alternates
+  ? [
+      { hreflang: 'en', href: new URL(alternates.en, Astro.site).href },
+      { hreflang: 'de', href: new URL(alternates.de, Astro.site).href },
+      { hreflang: 'x-default', href: new URL(alternates.en, Astro.site).href },
+    ]
+  : [];
 
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -70,13 +84,16 @@ const jsonLd = buildJsonLd();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
+    {hreflangs.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
 
     <!-- Favicon & manifest -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -108,7 +125,6 @@ const jsonLd = buildJsonLd();
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <slot name="head" />
-    <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col bg-bg-0 text-paper-1">
     <a
@@ -117,13 +133,23 @@ const jsonLd = buildJsonLd();
     >
       Skip to content
     </a>
-    <Header />
-    <main id="main-content" tabindex="-1" class="flex-1" transition:animate="fade">
+    <Header lang={lang}>
+      <slot name="switch" slot="switch" />
+    </Header>
+    <main id="main-content" tabindex="-1" class="flex-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <CodeCopy />
     <SearchModal />
     <WebVitals />
+    <script>
+      // Compat: ObfuscatedEmail.astro still listens for `astro:page-load`, which only the
+      // removed view-transitions router used to dispatch. Module scripts run before DOMContentLoaded,
+      // so every listener is registered by the time this fires. Drop once it's migrated.
+      document.addEventListener('DOMContentLoaded', () => {
+        document.dispatchEvent(new Event('astro:page-load'));
+      });
+    </script>
   </body>
 </html>

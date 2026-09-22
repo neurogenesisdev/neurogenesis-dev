@@ -1,3 +1,5 @@
+import { t, type Lang } from '../i18n/ui';
+
 export const SITE = {
   name: 'neurogenesis.dev',
   title: 'neurogenesis.dev',
@@ -8,11 +10,37 @@ export const SITE = {
   twitter: '@neurogenesisdev',
 } as const;
 
-export const NAV_LINKS = [
-  { label: 'Blog', href: '/blog' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'About', href: '/about' },
-] as const;
+/** Flip to true once /services is ready to be linked from the header. */
+export const SERVICES_LIVE = false;
+
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+/** Root path for a language: '/' for EN, '/de/' for DE (T3 adds the routes). */
+export function langRoot(lang: Lang): string {
+  return lang === 'en' ? '/' : `/${lang}/`;
+}
+
+/** Primary nav for the header. Services is included only when SERVICES_LIVE. */
+export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
+  const strings = t(lang);
+  const root = langRoot(lang);
+  const links: NavLink[] = [];
+  if (SERVICES_LIVE) links.push({ label: strings.nav.services, href: `${root}services` });
+  links.push(
+    { label: strings.nav.work, href: `${root}work` },
+    { label: strings.nav.articles, href: `${root}articles` },
+    { label: strings.nav.about, href: `${root}about` }
+  );
+  return links;
+}
+
+/** Contact is the single accent action in the header, kept separate from NAV_LINKS. */
+export function CONTACT_LINK(lang: Lang = 'en'): NavLink {
+  return { label: t(lang).nav.contact, href: `${langRoot(lang)}contact` };
+}
 
 export const SOCIAL_LINKS = {
   github: 'https://github.com/neurogenesisdev',

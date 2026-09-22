@@ -2,7 +2,6 @@
 // CodeCopy — injects a clipboard copy button into every Shiki code block.
 // No template output; purely behavioral via inline script.
 // Uses navigator.clipboard with progressive enhancement (no-op if unavailable).
-// Re-initialises on astro:page-load for View Transition compatibility (ADR-002).
 ---
 
 <script>
@@ -55,7 +54,7 @@
     }
   }
 
-  document.addEventListener('astro:page-load', initCodeCopy);
+  initCodeCopy();
 </script>
 
 <style is:global>
@@ -75,7 +74,7 @@
     border: 1px solid var(--color-border);
     border-radius: 0.375rem;
     background-color: var(--color-bg-1);
-    color: var(--color-ink-2);
+    color: var(--color-paper-2);
     opacity: 0;
     cursor: pointer;
     transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;

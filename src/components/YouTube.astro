@@ -30,7 +30,7 @@ const watchUrl = `https://www.youtube.com/watch?v=${id}`;
 </div>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  (() => {
     const containers = document.querySelectorAll<HTMLElement>('[data-youtube-consent]');
     containers.forEach((container) => {
       if (container.dataset.initialized) return;
@@ -53,5 +53,5 @@ const watchUrl = `https://www.youtube.com/watch?v=${id}`;
         placeholder.replaceWith(iframe);
       });
     });
-  });
+  })();
 </script>

@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
-import ScrollReveal from '../components/ScrollReveal.astro';
 import { getVisiblePosts } from '../lib/content-filters';
 
 const posts = await getVisiblePosts();
@@ -16,7 +15,6 @@ const projects = (await getCollection('projects'))
   <div class="site-container">
     <!-- Hero — D4: personal intro, not domain name -->
     <section class="py-20">
-      <ScrollReveal>
         <h1 class="text-5xl sm:text-5xl text-3xl font-semibold text-paper-0 leading-tight">
           Hey, I'm <span class="text-accent-text">Luis</span>
         </h1>
@@ -24,7 +22,6 @@ const projects = (await getCollection('projects'))
           Software engineer building at the intersection of code and curiosity.
           I write about software engineering, science, biohacking, and building in public.
         </p>
-      </ScrollReveal>
     </section>
 
     <!-- Divider — D12 -->
@@ -32,19 +29,15 @@ const projects = (await getCollection('projects'))
 
     <!-- Recent Posts -->
     <section class="py-12">
-      <ScrollReveal>
         <h2 class="text-2xl font-semibold text-paper-0">Recent Posts</h2>
-      </ScrollReveal>
       {posts.length > 0 ? (
         <div class="mt-6 space-y-4">
           {posts.map((post) => (
-            <ScrollReveal>
               <PostCard post={post} />
-            </ScrollReveal>
           ))}
         </div>
       ) : (
-        <p class="mt-4 text-ink-2 italic">No published posts yet.</p>
+        <p class="mt-4 text-paper-2 italic">No published posts yet.</p>
       )}
     </section>
 
@@ -53,19 +46,15 @@ const projects = (await getCollection('projects'))
 
     <!-- Projects — D6: background variation -->
     <section class="py-12 -mx-4 px-4 bg-bg-1/30 rounded-lg">
-      <ScrollReveal>
         <h2 class="text-2xl font-semibold text-paper-0">Projects</h2>
-      </ScrollReveal>
       {projects.length > 0 ? (
         <div class="mt-6 space-y-4">
           {projects.map((project) => (
-            <ScrollReveal>
               <ProjectCard project={project} />
-            </ScrollReveal>
           ))}
         </div>
       ) : (
-        <p class="mt-4 text-ink-2 italic">No projects yet.</p>
+        <p class="mt-4 text-paper-2 italic">No projects yet.</p>
       )}
     </section>
 
@@ -74,7 +63,6 @@ const projects = (await getCollection('projects'))
 
     <!-- Newsletter CTA — D13: prominent, D6: different background -->
     <section class="py-16 -mx-4 px-4">
-      <ScrollReveal>
         <div class="rounded-lg border border-border bg-bg-1 p-8">
           <h2 class="text-2xl font-semibold text-paper-0">Stay in the loop</h2>
           <p class="mt-2 text-paper-1">
@@ -84,7 +72,6 @@ const projects = (await getCollection('projects'))
             <NewsletterForm />
           </div>
         </div>
-      </ScrollReveal>
     </section>
   </div>
 </BaseLayout>

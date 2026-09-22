@@ -22,7 +22,7 @@ const tweetUrl = `https://twitter.com/i/status/${id}`;
   </div>
   <div data-tweet-target class="hidden"></div>
   <div data-tweet-fallback class="hidden border border-border rounded-lg p-4">
-    <p class="text-ink-2 text-sm">Tweet failed to load.</p>
+    <p class="text-paper-2 text-sm">Tweet failed to load.</p>
     <a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="text-accent-text hover:underline text-sm">
       View on Twitter
     </a>
@@ -37,7 +37,7 @@ const tweetUrl = `https://twitter.com/i/status/${id}`;
 <script>
   const WIDGETS_SRC = 'https://platform.twitter.com/widgets.js';
 
-  document.addEventListener('astro:page-load', () => {
+  (() => {
     const containers = document.querySelectorAll<HTMLElement>('[data-tweet-container]');
     containers.forEach((container) => {
       if (container.dataset.initialized) return;
@@ -95,5 +95,5 @@ const tweetUrl = `https://twitter.com/i/status/${id}`;
         target.appendChild(script);
       });
     });
-  });
+  })();
 </script>
