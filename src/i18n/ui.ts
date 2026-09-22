@@ -64,7 +64,7 @@ const en: UiStrings = {
 const de: UiStrings = {
   nav: {
     services: 'Leistungen',
-    work: 'Arbeiten',
+    work: 'Projekte',
     articles: 'Artikel',
     about: 'Über mich',
     contact: 'Kontakt',
