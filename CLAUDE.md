@@ -124,6 +124,7 @@ neurogenesis-dev/
 │   ├── blog/                 # MDX blog posts
 │   └── projects/             # Project entries (YAML)
 ├── public/                   # Static assets, fonts, favicon, manifest
+├── references/               # Visual references (screenshots) — match, don't describe
 ├── scripts/                  # Build scripts (icon generation)
 ├── neurogenesis-dev/       # Obsidian knowledge vault
 │   └── CLAUDE.md             # Vault navigation (see Documentation above)
