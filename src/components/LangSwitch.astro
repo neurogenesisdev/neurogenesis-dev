@@ -1,28 +1,29 @@
 ---
 // LangSwitch — EN/DE links, no JS, no cookie (ADR-0038).
-// Counterpart URL by rule from the current path: /x ↔ /de/x (/ ↔ /de/).
-// EN-only routes (articles, tags, changelog, newsletter, now, uses) send the
-// DE link to /de/ with a hint; a page can override with `switchTo`.
-import { isEnOnlyPath } from '../lib/constants';
+// A page that has a counterpart passes `alternates` (via BaseLayout); a page can
+// override the target with `switchTo`. Everything else — articles, tags,
+// changelog, newsletter, now, uses, 404 — is English-only: the DE link goes to
+// /de/ with a hint, so the switch never points at a URL that does not exist.
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  alternates?: { en: string; de: string };
   switchTo?: string;
 }
 
-const { lang, switchTo } = Astro.props;
+const { lang, alternates, switchTo } = Astro.props;
 const strings = t(lang);
 // Build-time pathnames carry a trailing slash; internal links on the site do not.
 const pathname = Astro.url.pathname.replace(/(.)\/$/, '$1').replace(/^\/de$/, '/de/');
+const otherLang: Lang = lang === 'en' ? 'de' : 'en';
 
 const EN_ONLY_HINT = 'Artikel gibt es nur auf Englisch';
 
 function counterpart(): { href: string; title?: string } {
   if (switchTo) return { href: switchTo };
-  if (lang === 'de') return { href: pathname.replace(/^\/de\//, '/') };
-  if (isEnOnlyPath(pathname)) return { href: '/de/', title: EN_ONLY_HINT };
-  return { href: pathname === '/' ? '/de/' : `/de${pathname}` };
+  if (alternates) return { href: alternates[otherLang] };
+  return lang === 'en' ? { href: '/de/', title: EN_ONLY_HINT } : { href: '/' };
 }
 
 const other = counterpart();

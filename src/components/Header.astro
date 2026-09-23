@@ -10,11 +10,13 @@ import LangSwitch from './LangSwitch.astro';
 
 interface Props {
   lang?: Lang;
-  /** Forwarded to LangSwitch: counterpart URL when it is not `/x` ↔ `/de/x`. */
+  /** Forwarded to LangSwitch: this page's path per language, if it has a counterpart. */
+  alternates?: { en: string; de: string };
+  /** Forwarded to LangSwitch: explicit counterpart URL override. */
   switchTo?: string;
 }
 
-const { lang = 'en', switchTo } = Astro.props;
+const { lang = 'en', alternates, switchTo } = Astro.props;
 const strings = t(lang);
 const links = NAV_LINKS(lang);
 const contact = CONTACT_LINK(lang);
@@ -60,7 +62,7 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
         {contact.label}
       </a>
 
-      <LangSwitch lang={lang} switchTo={switchTo} />
+      <LangSwitch lang={lang} alternates={alternates} switchTo={switchTo} />
 
       <!-- Mobile nav -->
       <MobileMenu links={links} />

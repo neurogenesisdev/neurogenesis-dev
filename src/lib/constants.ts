@@ -23,25 +23,6 @@ export function langRoot(lang: Lang): string {
   return lang === 'en' ? '/' : `/${lang}/`;
 }
 
-/**
- * Routes that exist in English only (ADR-0038: articles EN-only; /now and /uses
- * have no DE version planned). LangSwitch sends these to /de/ with a hint.
- */
-export const EN_ONLY_ROUTES: readonly string[] = [
-  '/articles',
-  '/blog',
-  '/tags',
-  '/changelog',
-  '/newsletter',
-  '/now',
-  '/uses',
-] as const;
-
-/** True when `pathname` is one of the EN-only routes or lives under it. */
-export function isEnOnlyPath(pathname: string): boolean {
-  return EN_ONLY_ROUTES.some((root) => pathname === root || pathname.startsWith(root + '/'));
-}
-
 /** Primary nav for the header. Services is included only when SERVICES_LIVE. */
 export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
   const strings = t(lang);

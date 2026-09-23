@@ -19,7 +19,7 @@ interface Props {
   lang?: Lang;
   /** Path of this page in each language; emits hreflang alternates (x-default = en). */
   alternates?: { en: string; de: string };
-  /** Counterpart URL for the language switch when it is not `/x` ↔ `/de/x`. */
+  /** Counterpart URL for the language switch when it differs from `alternates`. */
   switchTo?: string;
 }
 
@@ -138,7 +138,7 @@ const jsonLd = buildJsonLd();
     >
       Skip to content
     </a>
-    <Header lang={lang} switchTo={switchTo} />
+    <Header lang={lang} alternates={alternates} switchTo={switchTo} />
     <main id="main-content" tabindex="-1" class="flex-1">
       <slot />
     </main>
