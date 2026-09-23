@@ -45,11 +45,11 @@ const alternates = { en: '/', de: '/de/' };
 
 <BaseLayout description={copy.description} lang={lang} alternates={alternates}>
   <!-- 1. First screen: full height minus the sticky header, black→grey gradient. -->
-  <!-- Linear-style fade (references/linear-hero-1280.png): bg-0 from 0% to 45% of the hero,
-       then a linear fade to bg-3 (#4a4a4a) at 100%. Hero height H = 100svh − header (3.75rem)
-       − 5rem so the offer band peeks in. Top of the H1 sits at 0.38·H on phones and 0.30·H
-       from sm up, i.e. on the black part; paper-1 on bg-3 would still be ≥ 3:1. -->
-  <section class="w-full bg-linear-to-b from-bg-0 from-45% to-bg-3 text-paper-0">
+  <!-- Eased fade per references/linear-hero-1280.png: `hero-fade` utility in global.css
+       (flat bg-0 to 50%, fast rise in the bottom third to bg-3 #555). Hero height
+       H = 100svh − header (3.75rem) − 5rem so the offer band peeks in. Top of the H1 sits
+       at 0.38·H on phones and 0.30·H from sm up, i.e. on the black part. -->
+  <section class="w-full hero-fade text-paper-0">
     <div class="site-container flex min-h-[calc(100svh-8.75rem)] flex-col pt-[calc((100svh-8.75rem)*0.38)] sm:pt-[calc((100svh-8.75rem)*0.3)] pb-16">
       <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">{LEGAL_NAME}</h1>
       <p class="mt-4 max-w-prose text-lg text-paper-1 sm:text-2xl">{copy.hero.offer}</p>
