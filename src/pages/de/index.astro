@@ -1,5 +1,64 @@
 ---
-import HomePage from '../../components/pages/HomePage.astro';
+// DE home. Copy lives here (ADR-0038); layout in components/pages/Home.astro.
+// German copy from the Mentor is pending. Only three sources are used verbatim:
+// the offer line and button label from ui.ts, the /services offer cards from
+// web-presence.md, and the "Über mich" sentences from web-presence.md.
+// Everything else is a TODO(Mentor) placeholder — never machine-translated prose.
+// Newsletter band omitted: the form is EN-only (ADR-0038).
+import Home from '../../components/pages/Home.astro';
+import type { HomeCopy } from '../../components/pages/Home.astro';
+import { t } from '../../i18n/ui';
+import { LEGAL_NAME } from '../../lib/constants';
+
+const ui = t('de');
+// TODO(Mentor): placeholder line, same phrase as the T3 stubs.
+const TODO = 'Folgt in Kürze.';
+
+const copy: HomeCopy = {
+  description: `${LEGAL_NAME} – ${ui.offer}.`,
+  hero: { offer: ui.offer, book: ui.buttons.book },
+  offers: {
+    title: TODO, // TODO(Mentor)
+    items: [
+      {
+        title: 'Website',
+        description:
+          'Portfolio- oder Visitenkarten-Website, bis 5 Seiten, inklusive Impressum und Datenschutzerklärung. Festpreis.',
+      },
+      {
+        title: 'Automatisierung',
+        description:
+          'Ein Workflow, der Ihnen Zeit spart: zum Beispiel Anfragen, Buchungen, Newsletter oder Content-Verteilung. Festpreis.',
+      },
+      {
+        title: 'Website-Pflege',
+        description: 'Updates, Backups und kleine Änderungen. Monatlich.',
+      },
+    ],
+  },
+  automation: {
+    title: TODO, // TODO(Mentor)
+    lead: TODO, // TODO(Mentor)
+    tiles: [
+      { src: '/media/demo-inbox-poster.png', alt: TODO, caption: TODO }, // TODO(Mentor)
+      { src: '/media/n8n-canvas-poster.png', alt: TODO, caption: TODO }, // TODO(Mentor)
+    ],
+  },
+  process: {
+    title: TODO, // TODO(Mentor)
+    steps: [
+      { title: TODO, description: TODO }, // TODO(Mentor)
+      { title: TODO, description: TODO }, // TODO(Mentor)
+      { title: TODO, description: TODO }, // TODO(Mentor)
+      { title: TODO, description: TODO }, // TODO(Mentor)
+    ],
+  },
+  about: {
+    title: ui.nav.about,
+    text: 'Ich baue seit 2025 Websites und Automatisierungen – bisher für eigene Projekte, aktuell die erste Website für eine Kundin. Sie bekommen dafür volle Aufmerksamkeit, direkten Kontakt und einen fairen Einstiegspreis.',
+    link: { href: '/de/about', label: ui.nav.about },
+  },
+};
 ---
 
-<HomePage lang="de" />
+<Home lang="de" copy={copy} />

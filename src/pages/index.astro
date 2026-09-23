@@ -1,5 +1,84 @@
 ---
-import HomePage from '../components/pages/HomePage.astro';
+// EN home. Copy lives here (ADR-0038); layout in components/pages/Home.astro.
+// Wording rules (web-presence.md): no prices, no plural "clients", no "agency",
+// no claimed experience. Business first, no blog tagline.
+import Home from '../components/pages/Home.astro';
+import type { HomeCopy } from '../components/pages/Home.astro';
+import { t } from '../i18n/ui';
+import { LEGAL_NAME } from '../lib/constants';
+
+const ui = t('en');
+
+const copy: HomeCopy = {
+  description: `${LEGAL_NAME} — websites and automations for independent professionals. A website, one automation workflow or a monthly care plan, starting with a free 30-minute call.`,
+  hero: { offer: ui.offer, book: ui.buttons.book },
+  // TODO(Mentor): EN offer wording — placeholder mirrors ServicesPage until delivered.
+  offers: {
+    title: 'What I offer',
+    items: [
+      {
+        title: 'Website',
+        description:
+          'Portfolio or business-card website, up to 5 pages, including Impressum and privacy policy. Fixed price.',
+      },
+      {
+        title: 'Automation',
+        description:
+          'One workflow that saves you time: for example enquiries, bookings, newsletters or content distribution. Fixed price.',
+      },
+      {
+        title: 'Care plan',
+        description: 'Updates, backups and small changes. Monthly.',
+      },
+    ],
+  },
+  automation: {
+    title: 'Automation, shown',
+    lead: 'An n8n workflow running on my own server reads a demo inbox and files every mail under the right label.',
+    tiles: [
+      {
+        src: '/media/demo-inbox-poster.png',
+        alt: 'Demo inbox after the workflow has labelled every mail',
+        caption: 'Demo inbox, sorted by the workflow',
+      },
+      {
+        src: '/media/n8n-canvas-poster.png',
+        alt: 'The n8n workflow canvas that sorts the demo inbox',
+        caption: 'The n8n canvas behind it',
+      },
+    ],
+  },
+  process: {
+    title: 'How a project runs',
+    steps: [
+      {
+        title: 'Free 30-minute call',
+        description: 'You describe what you need; I say whether and how I can build it.',
+      },
+      {
+        title: 'Fixed quote',
+        description: 'A written offer with scope, price and timeline. No surprises later.',
+      },
+      {
+        title: 'Build with weekly check-in',
+        description: 'You see progress every week and can steer while it is cheap to change.',
+      },
+      {
+        title: 'Handover, optional care plan',
+        description: 'Everything runs in your name. Updates and backups monthly if you want them.',
+      },
+    ],
+  },
+  about: {
+    title: 'About',
+    text: 'Since 2025 I build websites and automations, so far for my own projects — this site and a SaaS in development. My first client project is in progress.',
+    link: { href: '/about', label: 'About me' },
+  },
+  newsletter: {
+    title: 'Stay in the loop',
+    lead: 'Get new articles by email. No spam, unsubscribe anytime.',
+  },
+};
 ---
 
-<HomePage lang="en" />
+<Home lang="en" copy={copy} />

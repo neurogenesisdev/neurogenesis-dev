@@ -78,7 +78,8 @@ function buildJsonLd() {
       '@type': 'WebSite',
       name: SITE.name,
       url: SITE.url,
-      description: SITE.description,
+      // The home page passes its own business-first description (site/t4).
+      description,
       author: { '@type': 'Person', name: SITE.author },
     };
   }
