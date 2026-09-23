@@ -2,3 +2,5 @@
 /blog/page/1 /articles 301
 /blog/page/* /articles/page/:splat 301
 /projects /work 301
+/projects/* /work 301
+/datenschutz /de/datenschutz 301

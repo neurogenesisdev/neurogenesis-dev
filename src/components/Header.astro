@@ -1,17 +1,20 @@
 ---
 // Header — site shell top bar (site/t2).
 // Left: name + one-line offer. Right: primary nav, Contact as the single
-// accent action, and a `switch` slot for T3's LangSwitch.
+// accent action, and the EN/DE LangSwitch.
 // Sticky, solid bg-0, no backdrop blur, no client JS on desktop.
 import { NAV_LINKS, CONTACT_LINK, LEGAL_NAME, langRoot, isActivePath } from '../lib/constants';
 import { t, type Lang } from '../i18n/ui';
 import MobileMenu from './MobileMenu.astro';
+import LangSwitch from './LangSwitch.astro';
 
 interface Props {
   lang?: Lang;
+  /** Forwarded to LangSwitch: counterpart URL when it is not `/x` ↔ `/de/x`. */
+  switchTo?: string;
 }
 
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', switchTo } = Astro.props;
 const strings = t(lang);
 const links = NAV_LINKS(lang);
 const contact = CONTACT_LINK(lang);
@@ -57,8 +60,7 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
         {contact.label}
       </a>
 
-      <!-- T3: LangSwitch mounts here -->
-      <slot name="switch" />
+      <LangSwitch lang={lang} switchTo={switchTo} />
 
       <!-- Mobile nav -->
       <MobileMenu links={links} />

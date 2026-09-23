@@ -10,12 +10,36 @@ import rehypeKatex from 'rehype-katex';
 import rehypeStripFirstH1 from './src/plugins/rehype-strip-first-h1';
 import rehypeSidenotes from './src/plugins/rehype-sidenotes';
 
+const SITE_URL = 'https://neurogenesis.dev';
+const LEGAL_ALTERNATES = [
+  { url: `${SITE_URL}/privacy/`, lang: 'en' },
+  { url: `${SITE_URL}/de/datenschutz/`, lang: 'de' },
+];
+const LEGAL_PAIR = LEGAL_ALTERNATES.map(({ url }) => ({ url, links: LEGAL_ALTERNATES }));
+
 export default defineConfig({
   site: 'https://neurogenesis.dev',
+  // ADR-0038: EN at /, DE under /de/. No `fallback` — a missing DE page 404s
+  // instead of silently serving EN under a /de/ URL.
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'de'],
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/services'),
+      // Emits xhtml:link alternates for every /x ↔ /de/x pair.
+      i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },
+      // FDR-005 gate: /services stays out of the sitemap in both languages.
+      filter: (page) => !/\/(de\/)?services\/?$/.test(page),
+      // /privacy ↔ /de/datenschutz differ by name, so the integration cannot
+      // pair them; inject the alternates so the sitemap matches the HTML hreflang.
+      serialize: (item) => {
+        const pair = LEGAL_PAIR.find((p) => item.url === p.url);
+        if (pair) item.links = pair.links;
+        return item;
+      },
     }),
   ],
   vite: {

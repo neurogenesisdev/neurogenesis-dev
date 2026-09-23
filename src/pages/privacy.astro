@@ -2,14 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Privacy" description="Privacy policy for neurogenesis.dev">
+<BaseLayout
+  title="Privacy"
+  description="Privacy policy for neurogenesis.dev"
+  lang="en"
+  alternates={{ en: '/privacy', de: '/de/datenschutz' }}
+  switchTo="/de/datenschutz"
+>
   <div class="site-container py-12">
     <h1 class="text-3xl font-semibold text-paper-0">Privacy</h1>
 
     <div class="mt-8 prose max-w-none">
-      <p>
-        The German <a href="/datenschutz">Datenschutzerklärung</a> at /datenschutz is the authoritative version;
-        this page is a courtesy translation.
+      <p class="text-sm text-paper-2">
+        Convenience translation — the German version at
+        <a href="/de/datenschutz">/de/datenschutz</a> is legally binding.
       </p>
       <p>
         This site uses <a href="https://convertkit.com" target="_blank" rel="noopener noreferrer">ConvertKit</a> to

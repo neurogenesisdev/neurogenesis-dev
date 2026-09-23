@@ -23,16 +23,35 @@ export function langRoot(lang: Lang): string {
   return lang === 'en' ? '/' : `/${lang}/`;
 }
 
+/**
+ * Routes that exist in English only (ADR-0038: articles EN-only; /now and /uses
+ * have no DE version planned). LangSwitch sends these to /de/ with a hint.
+ */
+export const EN_ONLY_ROUTES: readonly string[] = [
+  '/articles',
+  '/blog',
+  '/tags',
+  '/changelog',
+  '/newsletter',
+  '/now',
+  '/uses',
+] as const;
+
+/** True when `pathname` is one of the EN-only routes or lives under it. */
+export function isEnOnlyPath(pathname: string): boolean {
+  return EN_ONLY_ROUTES.some((root) => pathname === root || pathname.startsWith(root + '/'));
+}
+
 /** Primary nav for the header. Services is included only when SERVICES_LIVE. */
 export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
   const strings = t(lang);
-  // TODO(T3): use langRoot(lang) once the /de/ routes exist; EN routes for now.
-  const root = '/';
+  const root = langRoot(lang);
   const links: NavLink[] = [];
   if (SERVICES_LIVE) links.push({ label: strings.nav.services, href: `${root}services` });
   links.push(
     { label: strings.nav.work, href: `${root}work` },
-    { label: strings.nav.articles, href: `${root}articles` },
+    // Articles are EN-only (ADR-0038): same target from both languages.
+    { label: strings.nav.articles, href: '/articles' },
     { label: strings.nav.about, href: `${root}about` }
   );
   return links;
@@ -55,8 +74,7 @@ export function isActivePath(pathname: string, href: string): boolean {
 
 /** Contact is the single accent action in the header, kept separate from NAV_LINKS. */
 export function CONTACT_LINK(lang: Lang = 'en'): NavLink {
-  // TODO(T3): `${langRoot(lang)}contact` once the /de/ routes exist.
-  return { label: t(lang).nav.contact, href: '/contact' };
+  return { label: t(lang).nav.contact, href: `${langRoot(lang)}contact` };
 }
 
 export const SOCIAL_LINKS = {

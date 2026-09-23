@@ -1,0 +1,60 @@
+---
+// LangSwitch — EN/DE links, no JS, no cookie (ADR-0038).
+// Counterpart URL by rule from the current path: /x ↔ /de/x (/ ↔ /de/).
+// EN-only routes (articles, tags, changelog, newsletter, now, uses) send the
+// DE link to /de/ with a hint; a page can override with `switchTo`.
+import { isEnOnlyPath } from '../lib/constants';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  switchTo?: string;
+}
+
+const { lang, switchTo } = Astro.props;
+const strings = t(lang);
+// Build-time pathnames carry a trailing slash; internal links on the site do not.
+const pathname = Astro.url.pathname.replace(/(.)\/$/, '$1').replace(/^\/de$/, '/de/');
+
+const EN_ONLY_HINT = 'Artikel gibt es nur auf Englisch';
+
+function counterpart(): { href: string; title?: string } {
+  if (switchTo) return { href: switchTo };
+  if (lang === 'de') return { href: pathname.replace(/^\/de\//, '/') };
+  if (isEnOnlyPath(pathname)) return { href: '/de/', title: EN_ONLY_HINT };
+  return { href: pathname === '/' ? '/de/' : `/de${pathname}` };
+}
+
+const other = counterpart();
+const en = lang === 'en' ? { href: pathname } : other;
+const de = lang === 'de' ? { href: pathname } : other;
+
+const linkClass = 'px-1 py-2 text-sm transition-colors duration-150';
+const active = 'text-paper-0 font-medium';
+const inactive = 'text-paper-1 hover:text-paper-0';
+---
+
+<nav aria-label={strings.langSwitch.label} class="flex items-center gap-1">
+  <a
+    href={en.href}
+    hreflang="en"
+    lang="en"
+    aria-current={lang === 'en' ? 'true' : undefined}
+    aria-label={strings.langSwitch.en}
+    class:list={[linkClass, lang === 'en' ? active : inactive]}
+  >
+    EN
+  </a>
+  <span class="text-paper-2 text-sm" aria-hidden="true">/</span>
+  <a
+    href={de.href}
+    hreflang="de"
+    lang="de"
+    title={'title' in de ? de.title : undefined}
+    aria-current={lang === 'de' ? 'true' : undefined}
+    aria-label={strings.langSwitch.de}
+    class:list={[linkClass, lang === 'de' ? active : inactive]}
+  >
+    DE
+  </a>
+</nav>

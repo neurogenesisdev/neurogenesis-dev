@@ -1,0 +1,127 @@
+---
+// Impressum, both languages. Same facts from constants.ts; the German text is
+// legally binding, the English page is a convenience translation (ADR-0038).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ObfuscatedEmail from '../ObfuscatedEmail.astro';
+import { SITE, LEGAL_NAME, LEGAL_ADDRESS } from '../../lib/constants';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+interface Section {
+  heading: string;
+  text: string;
+}
+
+interface Copy {
+  title: string;
+  description: string;
+  notice?: string;
+  providerHeading: string;
+  contactHeading: string;
+  emailLabel: string;
+  webLabel: string;
+  responsibleHeading: string;
+  sections: Section[];
+}
+
+const copy: Record<Lang, Copy> = {
+  en: {
+    title: 'Impressum',
+    description: `Legal notice (Impressum) for ${SITE.name}`,
+    notice: 'Convenience translation — the German version at /de/impressum is legally binding.',
+    providerHeading: 'Information pursuant to § 5 DDG',
+    contactHeading: 'Contact',
+    emailLabel: 'Email',
+    webLabel: 'Web',
+    responsibleHeading: 'Responsible for content pursuant to § 18 (2) MStV',
+    sections: [
+      {
+        heading: 'Consumer dispute resolution',
+        text: 'I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.',
+      },
+      {
+        heading: 'Liability for content',
+        text: 'I have created the content of this website with great care. However, I cannot guarantee that it is accurate, complete or up to date. As a service provider I am responsible for my own content on these pages under general law, but I am not obliged to monitor transmitted or stored third-party information or to investigate circumstances that indicate unlawful activity.',
+      },
+      {
+        heading: 'Liability for links',
+        text: 'This website contains links to external third-party websites whose content I have no influence over. I therefore cannot accept any liability for that third-party content; the respective provider or operator is always responsible for the content of linked pages. If I become aware of legal infringements I will remove such links without delay.',
+      },
+      {
+        heading: 'Copyright',
+        text: 'The content and works I have created on this website are subject to German copyright law. Reproduction, editing, distribution and any kind of use beyond the limits of copyright law require my written consent. Where content on this site was not created by me, third-party copyrights are respected and such content is marked as such.',
+      },
+    ],
+  },
+  de: {
+    title: 'Impressum',
+    description: `Impressum von ${SITE.name}`,
+    providerHeading: 'Angaben gemäß § 5 DDG',
+    contactHeading: 'Kontakt',
+    emailLabel: 'E-Mail',
+    webLabel: 'Web',
+    responsibleHeading: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+    sections: [
+      {
+        heading: 'Verbraucherstreitbeilegung',
+        text: 'Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
+      },
+      {
+        heading: 'Haftung für Inhalte',
+        text: 'Die Inhalte dieser Website habe ich mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich, jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.',
+      },
+      {
+        heading: 'Haftung für Links',
+        text: 'Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen; für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links umgehend entfernen.',
+      },
+      {
+        heading: 'Urheberrecht',
+        text: 'Die von mir erstellten Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung. Soweit Inhalte auf dieser Seite nicht von mir erstellt wurden, werden die Urheberrechte Dritter beachtet und solche Inhalte als solche gekennzeichnet.',
+      },
+    ],
+  },
+};
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const [street, city, country] = LEGAL_ADDRESS;
+const alternates = { en: '/impressum', de: '/de/impressum' };
+---
+
+<BaseLayout title={c.title} description={c.description} lang={lang} alternates={alternates}>
+  <div class="site-container py-12">
+    <h1 class="text-3xl font-semibold text-paper-0">{c.title}</h1>
+
+    <div class="mt-8 prose max-w-none">
+      {c.notice && <p class="text-sm text-paper-2">{c.notice}</p>}
+
+      <h2>{c.providerHeading}</h2>
+      <p>
+        {LEGAL_NAME}<br />
+        {SITE.name}<br />
+        {street}<br />
+        {city}<br />
+        {country}
+      </p>
+
+      <h2>{c.contactHeading}</h2>
+      <p>
+        {c.emailLabel}: <ObfuscatedEmail /><br />
+        {c.webLabel}: <a href={SITE.url}>{SITE.url}</a>
+      </p>
+
+      <h2>{c.responsibleHeading}</h2>
+      <p>{LEGAL_NAME}, {street}, {city}</p>
+
+      {c.sections.map((section) => (
+        <>
+          <h2>{section.heading}</h2>
+          <p>{section.text}</p>
+        </>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+// Contact page, both languages. Copy per language lives here (ADR-0038);
+// the wrappers in src/pages/contact.astro and src/pages/de/contact.astro pass `lang`.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ObfuscatedEmail from '../ObfuscatedEmail.astro';
+import { SITE, BOOKING_URL } from '../../lib/constants';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+interface Copy {
+  title: string;
+  description: string;
+  intro: string;
+  emailLabel: string;
+  book: string;
+  reply: string;
+  bookingNote: string;
+  privacyHref: string;
+  privacyLabel: string;
+}
+
+const copy: Record<Lang, Copy> = {
+  // TODO(Mentor): EN copy for /contact — placeholder until delivered (web-presence.md wording rules).
+  en: {
+    title: 'Contact',
+    description: `Contact ${SITE.author} — email or a free 30-minute call.`,
+    intro: 'Send me an email or book a free 30-minute call directly.',
+    emailLabel: 'Email',
+    book: 'Book a 30-minute call',
+    reply: 'I usually reply within 1 business day.',
+    bookingNote: 'Booking opens Cal.com in a new window. Details are in the',
+    privacyHref: '/privacy',
+    privacyLabel: 'privacy policy',
+  },
+  de: {
+    title: 'Kontakt',
+    description: `Kontakt zu ${SITE.author} — E-Mail oder kostenloses 30-Minuten-Gespräch.`,
+    intro: 'Schreiben Sie mir eine E-Mail oder buchen Sie direkt ein kostenloses 30-Minuten-Gespräch.',
+    emailLabel: 'E-Mail',
+    book: '30-Minuten-Gespräch buchen',
+    reply: 'Antwort in der Regel innerhalb von 1 Werktag.',
+    bookingNote: 'Die Terminbuchung öffnet Cal.com in einem neuen Fenster. Details dazu finden Sie in der',
+    privacyHref: '/de/datenschutz',
+    privacyLabel: 'Datenschutzerklärung',
+  },
+};
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const alternates = { en: '/contact', de: '/de/contact' };
+---
+
+<BaseLayout title={c.title} description={c.description} lang={lang} alternates={alternates}>
+  <div class="site-container py-12">
+    <h1 class="text-3xl font-semibold text-paper-0">{c.title}</h1>
+
+    <div class="mt-8 prose max-w-none">
+      <p>{c.intro}</p>
+      <p>{c.emailLabel}: <ObfuscatedEmail /></p>
+      <p>
+        <a
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white no-underline hover:bg-accent-hover transition-colors duration-150"
+        >
+          {c.book}
+        </a>
+      </p>
+      <p>{c.reply}</p>
+      <p class="text-sm text-paper-2">
+        {c.bookingNote}
+        <a href={c.privacyHref}>{c.privacyLabel}</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -15,10 +15,12 @@ interface Props {
   autoOgImage?: string;
   type?: 'website' | 'article';
   publishedDate?: Date;
-  /** Page language → <html lang>, header/footer strings. T3 adds /de/ routes. */
+  /** Page language → <html lang>, header/footer strings. Defaults to Astro.currentLocale. */
   lang?: Lang;
   /** Path of this page in each language; emits hreflang alternates (x-default = en). */
   alternates?: { en: string; de: string };
+  /** Counterpart URL for the language switch when it is not `/x` ↔ `/de/x`. */
+  switchTo?: string;
 }
 
 const {
@@ -28,15 +30,18 @@ const {
   autoOgImage,
   type = 'website',
   publishedDate,
-  lang = 'en',
+  lang = (Astro.currentLocale as Lang | undefined) ?? 'en',
   alternates,
+  switchTo,
 } = Astro.props;
 
+// Trailing slash to match the canonical URL and the sitemap (build.format 'directory').
+const withSlash = (path: string): string => (path.endsWith('/') ? path : `${path}/`);
 const hreflangs = alternates
   ? [
-      { hreflang: 'en', href: new URL(alternates.en, Astro.site).href },
-      { hreflang: 'de', href: new URL(alternates.de, Astro.site).href },
-      { hreflang: 'x-default', href: new URL(alternates.en, Astro.site).href },
+      { hreflang: 'en', href: new URL(withSlash(alternates.en), Astro.site).href },
+      { hreflang: 'de', href: new URL(withSlash(alternates.de), Astro.site).href },
+      { hreflang: 'x-default', href: new URL(withSlash(alternates.en), Astro.site).href },
     ]
   : [];
 
@@ -133,9 +138,7 @@ const jsonLd = buildJsonLd();
     >
       Skip to content
     </a>
-    <Header lang={lang}>
-      <slot name="switch" slot="switch" />
-    </Header>
+    <Header lang={lang} switchTo={switchTo} />
     <main id="main-content" tabindex="-1" class="flex-1">
       <slot />
     </main>
@@ -143,13 +146,5 @@ const jsonLd = buildJsonLd();
     <CodeCopy />
     <SearchModal />
     <WebVitals />
-    <script>
-      // Compat: ObfuscatedEmail.astro still listens for `astro:page-load`, which only the
-      // removed view-transitions router used to dispatch. Module scripts run before DOMContentLoaded,
-      // so every listener is registered by the time this fires. Drop once it's migrated.
-      document.addEventListener('DOMContentLoaded', () => {
-        document.dispatchEvent(new Event('astro:page-load'));
-      });
-    </script>
   </body>
 </html>

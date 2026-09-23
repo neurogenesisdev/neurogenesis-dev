@@ -2,7 +2,7 @@
 // Footer — dark band (bg-1, paper-1 text, paper-2 muted): copyright, socials, shell links from ui.ts.
 // No accent here: blue is reserved for the Contact/booking action (design brief, round one).
 // Legal link targets differ per language (T3 adds the /de/ routes).
-import { SITE, SOCIAL_LINKS, langRoot } from '../lib/constants';
+import { SITE, SOCIAL_LINKS } from '../lib/constants';
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -11,7 +11,6 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const strings = t(lang);
-const root = langRoot(lang);
 const year = new Date().getFullYear();
 
 const legal = lang === 'de'
@@ -19,7 +18,8 @@ const legal = lang === 'de'
   : { impressum: '/impressum', privacy: '/privacy', contact: '/contact' };
 
 const links = [
-  { label: strings.footer.newsletter, href: `${root}newsletter` },
+  // Newsletter is EN-only (ADR-0038): same target from both languages.
+  { label: strings.footer.newsletter, href: '/newsletter' },
   { label: strings.footer.impressum, href: legal.impressum },
   { label: strings.footer.privacy, href: legal.privacy },
   { label: strings.footer.contact, href: legal.contact },

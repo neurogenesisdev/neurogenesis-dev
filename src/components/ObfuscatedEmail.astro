@@ -16,21 +16,21 @@ const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
 </span>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    const spans = document.querySelectorAll<HTMLElement>('[data-obfuscated-email]');
-    spans.forEach((span) => {
-      if (span.dataset.initialized) return;
-      span.dataset.initialized = 'true';
+  // Astro bundles this as a deferred module: the DOM is parsed by the time it runs,
+  // and it runs once per full page load (no client router), so no event hook is needed.
+  const spans = document.querySelectorAll<HTMLElement>('[data-obfuscated-email]');
+  spans.forEach((span) => {
+    if (span.dataset.initialized) return;
+    span.dataset.initialized = 'true';
 
-      const { user, domain } = span.dataset;
-      if (!user || !domain) return;
+    const { user, domain } = span.dataset;
+    if (!user || !domain) return;
 
-      const address = `${user}@${domain}`;
-      const link = document.createElement('a');
-      link.href = `mailto:${address}`;
-      link.textContent = address;
-      link.className = 'text-accent-text hover:underline';
-      span.replaceChildren(link);
-    });
+    const address = `${user}@${domain}`;
+    const link = document.createElement('a');
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+    link.className = 'text-accent-text hover:underline';
+    span.replaceChildren(link);
   });
 </script>
