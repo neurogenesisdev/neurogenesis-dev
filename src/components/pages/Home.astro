@@ -45,8 +45,12 @@ const alternates = { en: '/', de: '/de/' };
 
 <BaseLayout description={copy.description} lang={lang} alternates={alternates}>
   <!-- 1. First screen: full height minus the sticky header, black→grey gradient. -->
-  <section class="w-full bg-linear-to-b from-bg-0 to-bg-2 text-paper-0">
-    <div class="site-container flex min-h-[calc(100svh-3.75rem)] flex-col justify-center py-16">
+  <!-- Linear-style fade: bg-0 for the top half, then to bg-3 (#3a3a3a) at the bottom edge.
+       Content sits in the upper 60%, so the offer line never lands on the lighter grey
+       (paper-1 on bg-3 would still be ≥ 3:1). Height: viewport minus the sticky header
+       minus 5rem, so the offer band peeks in; pb-[12vh] lifts the block. -->
+  <section class="w-full bg-linear-to-b from-bg-0 from-50% to-bg-3 text-paper-0">
+    <div class="site-container flex min-h-[calc(100svh-3.75rem-5rem)] flex-col justify-center py-16 pb-[12vh]">
       <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">{LEGAL_NAME}</h1>
       <p class="mt-4 max-w-prose text-lg text-paper-1 sm:text-2xl">{copy.hero.offer}</p>
       <p class="mt-8">
