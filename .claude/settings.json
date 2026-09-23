@@ -17,5 +17,12 @@
   },
   "additionalDirectories": [
     "~/.claude/plans"
-  ]
+  ],
+  "sandbox": {
+    "excludedCommands": [
+      "scripts/shot.sh *",
+      "bash scripts/shot.sh *",
+      "./scripts/shot.sh *"
+    ]
+  }
 }
