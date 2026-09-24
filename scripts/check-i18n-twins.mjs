@@ -21,7 +21,6 @@ const EN_ONLY = [
   'uses.astro',
   'rss.xml.ts',
   'articles/',
-  'blog/',
   'tags/',
 ];
 

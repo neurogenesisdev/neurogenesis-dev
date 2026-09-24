@@ -38,18 +38,9 @@ export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
   return links;
 }
 
-/**
- * Legacy prefixes that still count as "inside" a nav section until the detail
- * routes move (T7: /blog/<slug> → /articles).
- */
-const LEGACY_ROUTE_ALIASES: Record<string, readonly string[]> = {
-  '/articles': ['/blog'],
-};
-
-/** True when `pathname` is `href` or lives under it (or under one of its legacy aliases). */
+/** True when `pathname` is `href` or lives under it. */
 export function isActivePath(pathname: string, href: string): boolean {
-  const roots = [href, ...(LEGACY_ROUTE_ALIASES[href] ?? [])];
-  return roots.some((root) => pathname === root || pathname.startsWith(root + '/'));
+  return pathname === href || pathname.startsWith(href + '/');
 }
 
 /** Contact is the single accent action in the header, kept separate from NAV_LINKS. */
@@ -69,7 +60,7 @@ export const GISCUS = {
   category: 'Blog Comments',
   categoryId: 'DIC_kwDORAT5ac4C5jpF',
   mapping: 'pathname' as const,
-  theme: 'noborder_dark' as const,
+  theme: 'light' as const, // posts sit on the white reading band (T7)
 } as const;
 
 export const CONTACT_EMAIL = 'luiswg@neurogenesis.dev';

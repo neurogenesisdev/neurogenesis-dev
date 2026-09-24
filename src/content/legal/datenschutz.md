@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-updated: 2026-09-15
+updated: 2026-09-24
 ---
 
 ## Präambel
@@ -9,7 +9,7 @@ Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, we
 
 Die verwendeten Begriffe sind nicht geschlechtsspezifisch.
 
-Stand: 15. September 2026
+Stand: 24. September 2026
 
 ## Verantwortlicher
 
@@ -225,6 +225,7 @@ Bei der Kontaktaufnahme mit uns (z. B. per Post, E-Mail, Telefon oder via sozial
 
 * **Kontakt per E-Mail:** Bei Kontaktaufnahme per E-Mail oder anderen Kommunikationswegen verarbeiten wir die uns übermittelten personenbezogenen Daten zur Beantwortung und Bearbeitung des jeweiligen Anliegens. Dies umfasst in der Regel Angaben wie Name, Kontaktinformationen und gegebenenfalls weitere Informationen, die uns mitgeteilt werden und zur angemessenen Bearbeitung erforderlich sind. Wir nutzen diese Daten ausschließlich für den angegebenen Zweck der Kontaktaufnahme und Kommunikation; Rechtsgrundlagen: Vertragserfüllung und vorvertragliche Anfragen (Art. 6 Abs. 1 S. 1 lit. b) DSGVO), Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
 * **Google Gmail:** E-Mail-Postfach zur Bearbeitung von Anfragen; Dienstanbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; Website: https://workspace.google.com; Datenschutzerklärung: https://policies.google.com/privacy; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF).
+* **Brevo:** Versand ausgehender E-Mails von luiswg@neurogenesis.dev über einen SMTP-Relay-Dienst (Gmail „Senden als“); verarbeitet werden Absender- und Empfängeradressen, Kopfzeilen, Inhalte und Zustellprotokolle ausgehender E-Mails; Dienstanbieter: Brevo GmbH, Köpenicker Str. 126, 10179 Berlin, Deutschland; Website: https://www.brevo.com; Datenschutzerklärung: https://www.brevo.com/de/legal/privacypolicy/; Auftragsverarbeitungsvertrag: Mit dem Dienstanbieter abgeschlossen (Brevo DPA); Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO) – zuverlässige, authentifizierte Zustellung; Verarbeitung in der EU, kein Drittlandtransfer.
 * **Cloudflare Email Routing:** Weiterleitung eingehender E-Mails an das Postfach; Dienstanbieter: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA; Website: https://www.cloudflare.com; Datenschutzerklärung: https://www.cloudflare.com/privacypolicy/; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF).
 
 ## Newsletter und elektronische Benachrichtigungen

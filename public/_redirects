@@ -1,6 +1,8 @@
 /blog /articles 301
 /blog/page/1 /articles 301
 /blog/page/* /articles/page/:splat 301
+/blog/series/* /articles/series/:splat 301
+/blog/* /articles/:splat 301
 /projects /work 301
 /projects/* /work 301
 /datenschutz /de/datenschutz 301

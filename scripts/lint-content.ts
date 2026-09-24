@@ -134,8 +134,8 @@ function isValidInternalLink(href: string): boolean {
   // Check static pages
   if (staticPages.has(clean)) return true;
 
-  // Check blog posts: /blog/{slug}
-  const blogMatch = clean.match(/^\/blog\/(.+)$/);
+  // Check article routes: /articles/{slug}, /articles/page/N, /articles/series/X
+  const blogMatch = clean.match(/^\/articles\/(.+)$/);
   if (blogMatch) {
     const slug = blogMatch[1];
     // Pagination pages: validate page number is in valid range
@@ -270,7 +270,7 @@ for (const file of files) {
         return;
       }
       // Warn if linking to a scheduled (future publishDate) post
-      const blogLinkMatch = href.split('?')[0].split('#')[0].replace(/\/$/, '').match(/^\/blog\/(.+)$/);
+      const blogLinkMatch = href.split('?')[0].split('#')[0].replace(/\/$/, '').match(/^\/articles\/(.+)$/);
       if (blogLinkMatch) {
         const targetSlug = blogLinkMatch[1];
         const info = blogSlugMap.get(targetSlug);

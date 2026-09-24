@@ -1,5 +1,11 @@
 ---
+// /privacy (T7, §3.1b): navy intro → white prose band → charcoal footer. Convenience
+// translation; the German text at /de/datenschutz is binding (ADR-0038). New processor →
+// same commit updates this file and src/content/legal/datenschutz.md.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Band from '../components/Band.astro';
+
+const updated = 'Last updated: 24 September 2026';
 ---
 
 <BaseLayout
@@ -8,12 +14,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   lang="en"
   alternates={{ en: '/privacy', de: '/de/datenschutz' }}
   switchTo="/de/datenschutz"
+  fillMain
 >
-  <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">Privacy</h1>
+  <Band tone="navy" id="privacy">
+    <h1 class="break-words text-2xl font-semibold tracking-tight xs:text-3xl sm:text-4xl">Privacy</h1>
+    <p class="mt-3 text-sm text-paper-1">{updated}</p>
+  </Band>
 
-    <div class="mt-8 prose max-w-none">
-      <p class="text-sm text-paper-2">
+  <Band tone="white" id="policy" class="flex-1">
+    <div class="mx-auto max-w-prose text-left prose prose-ink">
+      <p class="text-sm">
         Convenience translation — the German version at
         <a href="/de/datenschutz">/de/datenschutz</a> is legally binding.
       </p>
@@ -71,9 +81,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         as part of normal content delivery and analytics operations.
       </p>
       <p>
+        Outgoing email from luiswg@neurogenesis.dev is relayed by <a href="https://www.brevo.com" target="_blank" rel="noopener noreferrer">Brevo</a>
+        (Gmail "Send as" via SMTP relay). Brevo processes sender and recipient addresses, headers, content and delivery logs of outgoing mail.
+        Provider: Brevo GmbH, Köpenicker Str. 126, 10179 Berlin, Germany;
+        <a href="https://www.brevo.com/de/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+        Legal basis: legitimate interests, Art. 6(1)(f) GDPR (reliable, authenticated delivery).
+        A data processing agreement (Brevo DPA) is in place; processing takes place in the EU, no third-country transfer.
+      </p>
+      <p>
         Full privacy policy coming soon. Questions? Reach out on
         <a href="https://x.com/neurogenesisdev" target="_blank" rel="noopener noreferrer">X / Twitter</a>.
       </p>
     </div>
-  </div>
+  </Band>
 </BaseLayout>

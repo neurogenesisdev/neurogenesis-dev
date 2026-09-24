@@ -129,6 +129,62 @@ body {
 }
 
 
+/* ── Prose on light bands (T7: posts, legal) ──── */
+/* Ink text, ink-0 underlined links (§3.1b: accent-text is dark-band-only), grey
+   inline-code chips; code blocks keep their dark Shiki theme (pre bg stays bg-1).
+   `.prose-ink .prose` re-applies the variables to nested prose (Callout's inner
+   `prose prose-sm`), which the global `.prose` block would otherwise reset to the
+   dark palette (Codex P2, T7). */
+
+.prose-ink,
+.prose-ink .prose {
+  --tw-prose-body: var(--color-ink-1);
+  --tw-prose-headings: var(--color-ink-0);
+  --tw-prose-links: var(--color-ink-0);
+  --tw-prose-bold: var(--color-ink-0);
+  --tw-prose-code: var(--color-ink-0);
+  --tw-prose-pre-bg: var(--color-bg-1);
+  --tw-prose-pre-code: var(--color-paper-1);
+  --tw-prose-quotes: var(--color-ink-1);
+  --tw-prose-quote-borders: var(--color-grey);
+  --tw-prose-hr: var(--color-border-light);
+  --tw-prose-th-borders: var(--color-grey);
+  --tw-prose-td-borders: var(--color-border-light);
+  --tw-prose-counters: var(--color-ink-1);
+  --tw-prose-bullets: var(--color-ink-2);
+  --tw-prose-captions: var(--color-ink-1);
+}
+
+
+.prose-ink :where(a):not(:where(pre *, .anchor-link)) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere; /* bare URLs in the legal texts must not overflow 320px */
+  transition: color 150ms ease;
+}
+
+
+.prose-ink :where(a):not(:where(pre *, .anchor-link)):hover {
+  color: var(--color-ink-1);
+}
+
+
+.prose-ink :where(code):not(:where(pre *)) {
+  background-color: var(--color-grey);
+  color: var(--color-ink-0);
+}
+
+
+.prose-ink .anchor-link {
+  color: var(--color-ink-2);
+}
+
+
+.prose-ink .anchor-link:hover {
+  color: var(--color-ink-0);
+}
+
+
 /* ── Anchor links on headings ─────────────────── */
 
 .anchor-link {
@@ -296,6 +352,46 @@ body {
 }
 
 
+/* Footnotes on the light reading band */
+.prose-ink .footnotes {
+  border-top-color: var(--color-border-light);
+}
+
+
+.prose-ink .footnotes li {
+  color: var(--color-ink-1);
+}
+
+
+.prose-ink sup a[data-footnote-ref],
+.prose-ink [data-footnote-backref] {
+  color: var(--color-ink-0);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+.prose-ink [data-sidenote] {
+  color: var(--color-ink-1);
+  border-left-color: var(--color-grey);
+}
+
+
+.prose-ink [data-sidenote] .sidenote-marker {
+  color: var(--color-ink-0);
+}
+
+
+.prose-ink .katex {
+  color: var(--color-ink-0);
+}
+
+
+.prose-ink .katex .mfrac .frac-line {
+  border-color: var(--color-ink-0);
+}
+
+
 /* ── Sidenotes (wide viewport dual rendering) ─ */
 
 /* Sidenote base — hidden by default (mobile-first) */
@@ -328,7 +424,8 @@ body {
     --sidenote-gap: 2rem;
   }
 
-  .prose {
+  /* Only the post body reserves the gutter (PostLayout); legal prose stays centred. */
+  .prose-sidenotes {
     padding-right: calc(var(--sidenote-width) + var(--sidenote-gap));
   }
 

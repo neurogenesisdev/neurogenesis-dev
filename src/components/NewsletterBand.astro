@@ -1,0 +1,24 @@
+---
+// NewsletterBand — the one newsletter band (§3.1b: shared markup has one source).
+// Rendered on home (Home.astro) and under every post (PostLayout.astro): navy band,
+// one heading, one lead, one plain centred form (the form's own heading is off).
+import Band from './Band.astro';
+import NewsletterForm from './NewsletterForm.astro';
+import type { NewsletterCopy } from '../i18n/t5-copy';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  copy: NewsletterCopy;
+}
+
+const { lang, copy } = Astro.props;
+---
+
+<Band tone="navy" id="newsletter">
+  <h2 class="text-2xl font-semibold sm:text-3xl">{copy.title}</h2>
+  <p class="mx-auto mt-3 max-w-prose">{copy.lead}</p>
+  <div class="mx-auto mt-8 max-w-xl">
+    <NewsletterForm lang={lang} heading={false} plain />
+  </div>
+</Band>

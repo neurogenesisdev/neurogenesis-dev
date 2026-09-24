@@ -1,7 +1,9 @@
 ---
+// /articles/series/<series> (T7, §3.1b): navy intro → off-white list of white cards. No search here.
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Band from '../../../components/Band.astro';
 import PostCard from '../../../components/PostCard.astro';
 import { isPostVisible } from '../../../lib/content-filters';
 
@@ -36,23 +38,25 @@ interface Props {
 const { series, posts } = Astro.props;
 ---
 
-<BaseLayout title={`Series: ${series}`} description={`All posts in the "${series}" series.`}>
-  <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">
-      Series: <span class="text-accent-text">{series}</span>
-    </h1>
-    <p class="mt-2 text-paper-2">
+<BaseLayout title={`Series: ${series}`} description={`All posts in the "${series}" series.`} fillMain>
+  <Band tone="navy" id="series">
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Series: {series}</h1>
+    <p class="mx-auto mt-3 max-w-prose text-paper-1">
       {posts.length} {posts.length === 1 ? 'post' : 'posts'} in this series
     </p>
+  </Band>
 
-    <div class="mt-8 space-y-4">
-      {posts.map((post) => <PostCard post={post} />)}
-    </div>
+  <Band tone="offwhite" id="list" class="flex-1">
+    <div class="mx-auto max-w-[42rem] text-left">
+      <div class="space-y-4">
+        {posts.map((post) => <PostCard post={post} tone="light" />)}
+      </div>
 
-    <div class="mt-8">
-      <a href="/articles" class="text-sm text-paper-2 hover:text-accent-text transition-colors duration-150">
-        &larr; All posts
-      </a>
+      <div class="mt-8">
+        <a href="/articles" class="text-sm text-ink-0 underline underline-offset-4 hover:text-ink-1 transition-colors duration-150">
+          &larr; All articles
+        </a>
+      </div>
     </div>
-  </div>
+  </Band>
 </BaseLayout>

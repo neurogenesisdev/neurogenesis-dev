@@ -1,7 +1,7 @@
 ---
 // Tag pills. `dark` (default) is the article style on bg-0/bg-1; `light` is the /work
 // style on the off-white band, sized per references/chiang-work-1280.png
-// (12px/20px text, 4px 12px padding, full radius). Linkable pills are dark-only.
+// (12px/20px text, 4px 12px padding, full radius). Linkable light pills darken on hover (post footer, T7).
 interface Props {
   tags: string[];
   linkable?: boolean;
@@ -21,7 +21,11 @@ const pillClass =
     linkable ? (
       <a
         href={`/tags/${tag}`}
-        class:list={[pillClass, 'hover:text-accent-text transition-colors duration-150']}
+        class:list={[
+          pillClass,
+          'transition-colors duration-150',
+          tone === 'light' ? 'hover:bg-surface-2 hover:text-ink-0' : 'hover:text-accent-text',
+        ]}
       >
         {tag}
       </a>

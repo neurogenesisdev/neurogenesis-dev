@@ -1,7 +1,9 @@
 ---
 // Impressum, both languages. Same facts from constants.ts; the German text is
 // legally binding, the English page is a convenience translation (ADR-0038).
+// T7 shell (§3.1b): navy intro → white prose band → charcoal footer.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Band from '../Band.astro';
 import ObfuscatedEmail from '../ObfuscatedEmail.astro';
 import { SITE, LEGAL_NAME, LEGAL_ADDRESS } from '../../lib/constants';
 import type { Lang } from '../../i18n/ui';
@@ -91,12 +93,14 @@ const [street, city, country] = LEGAL_ADDRESS;
 const alternates = { en: '/impressum', de: '/de/impressum' };
 ---
 
-<BaseLayout title={c.title} description={c.description} lang={lang} alternates={alternates}>
-  <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">{c.title}</h1>
+<BaseLayout title={c.title} description={c.description} lang={lang} alternates={alternates} fillMain>
+  <Band tone="navy" id="impressum">
+    <h1 class="break-words text-2xl font-semibold tracking-tight xs:text-3xl sm:text-4xl">{c.title}</h1>
+  </Band>
 
-    <div class="mt-8 prose max-w-none">
-      {c.notice && <p class="text-sm text-paper-2">{c.notice}</p>}
+  <Band tone="white" id="angaben" class="flex-1">
+    <div class="mx-auto max-w-prose text-left prose prose-ink">
+      {c.notice && <p class="text-sm">{c.notice}</p>}
 
       <h2>{c.providerHeading}</h2>
       <p>
@@ -109,7 +113,7 @@ const alternates = { en: '/impressum', de: '/de/impressum' };
 
       <h2>{c.contactHeading}</h2>
       <p>
-        {c.emailLabel}: <ObfuscatedEmail /><br />
+        {c.emailLabel}: <ObfuscatedEmail tone="light" /><br />
         {c.webLabel}: <a href={SITE.url}>{SITE.url}</a>
       </p>
 
@@ -123,5 +127,5 @@ const alternates = { en: '/impressum', de: '/de/impressum' };
         </>
       ))}
     </div>
-  </div>
+  </Band>
 </BaseLayout>

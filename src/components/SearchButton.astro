@@ -1,18 +1,18 @@
 ---
-// SearchButton — triggers the search modal. Mounted on /articles and post pages.
-// The modal itself lives in BaseLayout (SearchModal.astro).
+// SearchButton — triggers the search modal. Mounted on the navy intro band of /articles
+// and post pages only (T7); the page that renders it also mounts SearchModal.astro.
 // Communication: the modal listens for clicks on [data-search-trigger].
 ---
 
 <button
   type="button"
   data-search-trigger
-  class="flex items-center gap-1.5 text-sm text-paper-2 hover:text-paper-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-text focus-visible:outline-offset-2"
+  class="inline-flex items-center gap-1.5 text-sm text-paper-1 hover:text-paper-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-text focus-visible:outline-offset-2"
   aria-label="Search (Cmd+K)"
 >
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
   <span class="hidden sm:inline">Search</span>
-  <kbd class="hidden sm:inline-flex items-center gap-0.5 rounded border border-border px-1.5 py-0.5 text-[0.625rem] leading-none text-paper-2 font-mono">
+  <kbd class="hidden sm:inline-flex items-center gap-0.5 rounded border border-paper-2/40 px-1.5 py-0.5 text-[0.625rem] leading-none text-paper-1 font-mono">
     <span class="text-[0.7rem]">⌘</span>K
   </kbd>
 </button>

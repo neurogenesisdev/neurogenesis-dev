@@ -32,6 +32,7 @@ const pairs = [
   ['paper-2', 'bg-0', 3.0, 'secondary'],
   // Visual reset bands (Band.astro): navy / off-white / white / grey, charcoal footer.
   ['paper-0', 'navy'],
+  ['paper-1', 'navy'], // meta text / leads on navy intros (Work, articles, posts, legal)
   ['paper-0', 'navy-1'],
   ['accent-text', 'navy'],
   ['ink-0', 'offwhite'],
@@ -40,6 +41,9 @@ const pairs = [
   ['ink-1', 'grey'],
   ['ink-0', 'surface-0'],
   ['ink-2', 'surface-0'], // figcaption on the white band only; ink-2 fails on offwhite/grey
+  // Callout tints on the white reading band (Callout.astro: accent/10, amber-400/10 over surface-0), ink body text.
+  ['ink-1', '#e9f1fd', 4.5, 'callout note'],
+  ['ink-1', '#fef9e9', 4.5, 'callout warning'],
   ['paper-0', 'charcoal'],
   ['paper-1', 'charcoal'],
   // Header logo: accent text on bg-0. Logotype text is exempt from 1.4.3 (WCAG); gate at 3:1.

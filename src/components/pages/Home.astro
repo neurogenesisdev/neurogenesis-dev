@@ -8,10 +8,11 @@
 // No client JS, no motion, one accent colour on the booking button only.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../Band.astro';
-import NewsletterForm from '../NewsletterForm.astro';
+import NewsletterBand from '../NewsletterBand.astro';
 import Process from '../Process.astro';
 import { BOOKING_URL, LEGAL_NAME } from '../../lib/constants';
 import type { Lang } from '../../i18n/ui';
+import type { NewsletterCopy } from '../../i18n/t5-copy';
 
 export interface HomeTile {
   src: string;
@@ -29,7 +30,7 @@ export interface HomeCopy {
   process: { title: string; steps: string[] };
   about: { title: string; text: string; link: { href: string; label: string } };
   /** Newsletter is EN-only (ADR-0038): omit on DE. */
-  newsletter?: { title: string; lead: string };
+  newsletter?: NewsletterCopy;
 }
 
 interface Props {
@@ -117,13 +118,5 @@ const alternates = { en: '/', de: '/de/' };
   </Band>
 
   <!-- 6. Newsletter on navy: one heading, one plain centred form (the form's own heading is off). -->
-  {copy.newsletter && (
-    <Band tone="navy" id="newsletter">
-      <h2 class="text-2xl font-semibold sm:text-3xl">{copy.newsletter.title}</h2>
-      <p class="mx-auto mt-3 max-w-prose">{copy.newsletter.lead}</p>
-      <div class="mx-auto mt-8 max-w-xl">
-        <NewsletterForm lang={lang} heading={false} plain />
-      </div>
-    </Band>
-  )}
+  {copy.newsletter && <NewsletterBand lang={lang} copy={copy.newsletter} />}
 </BaseLayout>

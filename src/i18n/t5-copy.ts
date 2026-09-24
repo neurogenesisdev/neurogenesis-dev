@@ -59,3 +59,14 @@ export function offerCards(lang: Lang): OfferCard[] {
 export function aboutText(lang: Lang): string {
   return ABOUT[lang];
 }
+
+export interface NewsletterCopy {
+  title: string;
+  lead: string;
+}
+
+/** Newsletter band heading + lead. EN-only (ADR-0038); rendered by NewsletterBand on home and posts (T7). */
+export const NEWSLETTER_COPY: NewsletterCopy = {
+  title: 'Stay in the loop',
+  lead: 'Get new articles by email. No spam, unsubscribe anytime.',
+};

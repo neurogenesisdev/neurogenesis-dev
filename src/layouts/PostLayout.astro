@@ -1,13 +1,18 @@
 ---
+// PostLayout (T7, §3.1b): navy intro band (breadcrumb, title, meta, search) → white reading
+// band (series nav, TOC, prose-ink body, tags/share, prev/next, related, comments) → the shared
+// NewsletterBand → charcoal footer. Code blocks stay dark inside the white band; footnotes
+// render as sidenotes from 1280px (rehype-sidenotes, width reserved on the reading column).
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
+import Band from '../components/Band.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import SeriesNav from '../components/SeriesNav.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import PostFooter from '../components/PostFooter.astro';
 import PrevNextNav from '../components/PrevNextNav.astro';
-import NewsletterForm from '../components/NewsletterForm.astro';
+import NewsletterBand from '../components/NewsletterBand.astro';
 import GiscusComments from '../components/GiscusComments.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
@@ -15,6 +20,8 @@ import LinkPreview from '../components/LinkPreview.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import MermaidInit from '../components/MermaidInit.astro';
 import SearchButton from '../components/SearchButton.astro';
+import SearchModal from '../components/SearchModal.astro';
+import { NEWSLETTER_COPY } from '../i18n/t5-copy';
 import { formatDate, readingTime, isSameDay } from '../lib/utils';
 
 interface SeriesPost {
@@ -38,6 +45,9 @@ const showUpdatedDate = entry.data.updatedDate && !isSameDay(entry.data.date, en
 
 // E2: Auto-generated OG fallback -- file at public/og/{slug}.png
 const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
+
+// Reading column: 65ch, plus the sidenote gutter from 1280px (global.css --sidenote-*).
+const columnClass = 'mx-auto max-w-prose text-left xl:max-w-[calc(65ch+var(--sidenote-width)+var(--sidenote-gap))]';
 ---
 
 <BaseLayout
@@ -55,19 +65,16 @@ const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
 
   <ReadingProgress />
 
-  <article class="max-w-prose xl:max-w-[calc(65ch+var(--sidenote-width)+var(--sidenote-gap))] mx-auto px-4 py-12">
-    <Breadcrumb items={[
-      { label: 'Home', href: '/' },
-      { label: 'Articles', href: '/articles' },
-      { label: entry.data.title },
-    ]} />
-
-    <header class="mb-8">
-      <div class="flex items-start justify-between gap-4">
-        <h1 class="text-3xl font-semibold text-paper-0">{entry.data.title}</h1>
-        <div class="shrink-0 pt-2"><SearchButton /></div>
-      </div>
-      <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-paper-2">
+  <!-- 1. Intro on navy: breadcrumb, title, meta and the search trigger, centred by Band. -->
+  <Band tone="navy" id="post-intro">
+    <header class="mx-auto max-w-prose">
+      <Breadcrumb tone="navy" items={[
+        { label: 'Home', href: '/' },
+        { label: 'Articles', href: '/articles' },
+        { label: entry.data.title },
+      ]} />
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{entry.data.title}</h1>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-paper-1">
         <time datetime={entry.data.date.toISOString()}>
           {formatDate(entry.data.date)}
         </time>
@@ -84,36 +91,40 @@ const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
         <span aria-hidden="true">&middot;</span>
         <span>{readingTime(entry.body)}</span>
       </div>
+      <div class="mt-6 flex justify-center"><SearchButton /></div>
     </header>
+  </Band>
 
-    {entry.data.series && seriesPosts && (
-      <SeriesNav seriesName={entry.data.series} currentSlug={entry.id} posts={seriesPosts} />
-    )}
+  <!-- 2. The article on white. Body left-aligned inside the centred band. -->
+  <Band tone="white" id="post">
+    <article class={columnClass}>
+      {entry.data.series && seriesPosts && (
+        <SeriesNav seriesName={entry.data.series} currentSlug={entry.id} posts={seriesPosts} />
+      )}
 
-    <TableOfContents headings={headings} />
+      <TableOfContents headings={headings} />
 
-    <div class="prose max-w-none">
-      <slot />
-    </div>
-
-    <PostFooter tags={entry.data.tags} title={entry.data.title} url={canonicalUrl} showShare={entry.data.published} />
-    <PrevNextNav prevPost={prevPost} nextPost={nextPost} />
-
-    {relatedPosts && relatedPosts.length >= 2 && (
-      <RelatedPosts posts={relatedPosts} />
-    )}
-
-    <div class="mt-12">
-      <NewsletterForm />
-    </div>
-
-    {entry.data.published && (
-      <div class="mt-12">
-        <GiscusComments />
+      <div class="prose prose-ink prose-sidenotes max-w-none">
+        <slot />
       </div>
-    )}
-  </article>
 
+      <PostFooter tags={entry.data.tags} title={entry.data.title} url={canonicalUrl} showShare={entry.data.published} />
+      <PrevNextNav prevPost={prevPost} nextPost={nextPost} />
+
+      {relatedPosts && relatedPosts.length >= 2 && (
+        <RelatedPosts posts={relatedPosts} />
+      )}
+
+      {entry.data.published && (
+        <GiscusComments />
+      )}
+    </article>
+  </Band>
+
+  <!-- 3. Newsletter: the same band as home (NewsletterBand, one source). -->
+  <NewsletterBand lang="en" copy={NEWSLETTER_COPY} />
+
+  <SearchModal />
   <ImageLightbox />
   <LinkPreview />
 </BaseLayout>

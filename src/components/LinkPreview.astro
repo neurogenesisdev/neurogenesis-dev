@@ -1,6 +1,6 @@
 ---
 // Link preview tooltip — desktop-only hover tooltip for internal blog links.
-// Fetches /link-previews.json manifest once, attaches to .prose a[href^="/blog/"] links.
+// Fetches /link-previews.json manifest once, attaches to .prose a[href^="/articles/"] links.
 ---
 
 <div data-link-preview-tooltip class="link-preview-tooltip" role="tooltip" aria-hidden="true">
@@ -70,7 +70,7 @@
     }
 
     // Attach to all internal blog links in prose content
-    const links = document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="/blog/"]');
+    const links = document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="/articles/"]');
     for (const link of links) {
       if (link.dataset.previewInit) continue;
       link.dataset.previewInit = 'true';
@@ -80,8 +80,8 @@
           const data = await loadManifest();
           if (!data) return;
 
-          // Extract slug from href: /blog/hello-world → hello-world
-          const slug = link.getAttribute('href')?.replace(/^\/blog\//, '').replace(/\/$/, '');
+          // Extract slug from href: /articles/hello-world → hello-world
+          const slug = link.getAttribute('href')?.replace(/^\/articles\//, '').replace(/\/$/, '');
           if (!slug || !data[slug]) return;
 
           // Hide any existing tooltip first

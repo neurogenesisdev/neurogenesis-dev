@@ -5,7 +5,7 @@
 import Home from '../components/pages/Home.astro';
 import type { HomeCopy } from '../components/pages/Home.astro';
 import { t } from '../i18n/ui';
-import { offerCards, aboutText } from '../i18n/t5-copy';
+import { offerCards, aboutText, NEWSLETTER_COPY } from '../i18n/t5-copy';
 import { LEGAL_NAME } from '../lib/constants';
 
 const ui = t('en');
@@ -49,10 +49,7 @@ const copy: HomeCopy = {
     text: aboutText('en'),
     link: { href: '/about', label: 'About me' },
   },
-  newsletter: {
-    title: 'Stay in the loop',
-    lead: 'Get new articles by email. No spam, unsubscribe anytime.',
-  },
+  newsletter: NEWSLETTER_COPY,
 };
 ---
 
