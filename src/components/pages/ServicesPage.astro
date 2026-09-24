@@ -47,16 +47,16 @@ const bookClass =
 
   <!-- 1. Mini-hero: outreach lands here without seeing the home hero. -->
   <Band tone="dark" id="offer">
-    <h1 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">{copy.hero.offer}</h1>
+    <h1 class="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl sm:leading-tight">{copy.hero.offer}</h1>
     <p class="mt-6 max-w-prose text-base sm:text-lg">{copy.hero.expansion}</p>
     <p class="mt-8">
       <a href={BOOKING_URL} target="_blank" rel="noopener" class={bookClass}>{copy.hero.book}</a>
     </p>
   </Band>
 
-  <!-- 2. Three cards, then the price line in a bordered box (no colour). -->
+  <!-- 2. Three cards (top-aligned, own height), then the price line as a side note (no colour). -->
   <Band tone="light" id="services">
-    <div class="grid gap-4 sm:grid-cols-3">
+    <div class="grid gap-4 sm:grid-cols-3 sm:items-start">
       {copy.cards.map((card) => (
         <div class="rounded-lg border border-border-light bg-surface-0 p-5">
           <h2 class="text-lg font-semibold text-ink-0">{card.title}</h2>
@@ -64,7 +64,7 @@ const bookClass =
         </div>
       ))}
     </div>
-    <p class="mt-8 rounded-lg border border-border-light bg-surface-1 p-5 font-medium text-ink-0">
+    <p class="mt-8 max-w-prose border-l-2 border-surface-2 pl-4 text-ink-1">
       {copy.price}
     </p>
   </Band>
