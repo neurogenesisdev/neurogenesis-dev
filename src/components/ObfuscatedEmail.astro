@@ -3,15 +3,22 @@ import { CONTACT_EMAIL } from '../lib/constants';
 
 interface Props {
   email?: string;
+  /** Background the link sits on. accent-text is dark-band-only (check-contrast.mjs);
+   *  on light/muted bands the link is ink-0 + underline, like the About link on Home. */
+  tone?: 'dark' | 'light';
 }
 
-const { email = CONTACT_EMAIL } = Astro.props;
+const { email = CONTACT_EMAIL, tone = 'dark' } = Astro.props;
+const linkClass =
+  tone === 'light'
+    ? 'text-ink-0 underline underline-offset-4 transition-colors duration-150 hover:text-ink-1'
+    : 'text-accent-text hover:underline';
 const [user, domain] = email.split('@');
 const domainParts = (domain ?? '').split('.');
 const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
 ---
 
-<span data-obfuscated-email data-user={user} data-domain={domain}>
+<span data-obfuscated-email data-user={user} data-domain={domain} data-link-class={linkClass}>
   <noscript>{fallback}</noscript>
 </span>
 
@@ -23,14 +30,14 @@ const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
     if (span.dataset.initialized) return;
     span.dataset.initialized = 'true';
 
-    const { user, domain } = span.dataset;
+    const { user, domain, linkClass } = span.dataset;
     if (!user || !domain) return;
 
     const address = `${user}@${domain}`;
     const link = document.createElement('a');
     link.href = `mailto:${address}`;
     link.textContent = address;
-    link.className = 'text-accent-text hover:underline';
+    link.className = linkClass ?? 'text-accent-text hover:underline';
     span.replaceChildren(link);
   });
 </script>

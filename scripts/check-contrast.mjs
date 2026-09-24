@@ -19,6 +19,9 @@ for (const [, name, hex] of css.matchAll(
 }
 
 // [foreground, background, threshold?, label?] — token names or literal hex
+// accent-text (#6CA8FF) is dark-band-only: on surface-0/surface-1 it lands near 2.2:1.
+// Links on light/muted bands use ink-0 + underline instead (ObfuscatedEmail tone="light",
+// About link on Home). Do not add an accent-text-on-surface pair expecting it to pass.
 const pairs = [
   ['accent-text', 'bg-0'],
   ['accent-text', 'bg-1'],
