@@ -24,6 +24,8 @@
 /* ── Theme tokens ──────────────────────────────── */
 
 @theme {
+  /* xs: below this the header moves the EN/DE switch into the mobile menu (Header.astro) */
+  --breakpoint-xs: 25rem;
   /* dark bands */
   --color-bg-0: #0a0a0a;
   --color-bg-1: #141414;

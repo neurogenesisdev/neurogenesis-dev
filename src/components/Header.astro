@@ -28,8 +28,9 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
 
 <header class="sticky top-0 z-50 border-b border-border bg-bg-0">
   <nav class="site-container flex items-center justify-between gap-4 py-3">
-    <a href={home} class="block min-w-0">
-      <span class="inline-block whitespace-nowrap rounded-sm border border-accent px-1.5 py-1 text-xs font-bold uppercase leading-none tracking-wider text-paper-0">
+    <!-- Wordmark link: min-h-11 keeps a 44px tap height while the boxed mark stays small. -->
+    <a href={home} class="flex min-h-11 min-w-0 flex-col justify-center">
+      <span class="self-start whitespace-nowrap rounded-sm border border-accent px-1.5 py-1 text-xs font-bold uppercase leading-none tracking-wider text-paper-0">
         Neurogenesis Dev
       </span>
       <span class="mt-1 hidden sm:block text-xs text-paper-1 leading-snug truncate">
@@ -54,18 +55,26 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
         ))}
       </div>
 
-      <!-- Contact: single accent action, visible on all breakpoints -->
+      <!-- Contact: single accent action, visible on all breakpoints. The invisible
+           ::after extends the tap area to 44px without enlarging the button. -->
       <a
         href={contact.href}
-        class="inline-flex items-center rounded-md bg-accent px-3.5 py-1.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-text focus-visible:outline-offset-2"
+        class="relative inline-flex items-center rounded-md bg-accent px-3.5 py-1.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-text focus-visible:outline-offset-2 after:absolute after:inset-x-0 after:-inset-y-1.5"
       >
         {contact.label}
       </a>
 
-      <LangSwitch lang={lang} alternates={alternates} switchTo={switchTo} />
+      <!-- EN/DE: in the bar from xs (25rem); below that inside the mobile menu. -->
+      <div class="hidden xs:block">
+        <LangSwitch lang={lang} alternates={alternates} switchTo={switchTo} />
+      </div>
 
       <!-- Mobile nav -->
-      <MobileMenu links={links} />
+      <MobileMenu links={links}>
+        <div class="xs:hidden mt-1 border-t border-border px-3 pt-2">
+          <LangSwitch lang={lang} alternates={alternates} switchTo={switchTo} />
+        </div>
+      </MobileMenu>
     </div>
   </nav>
 </header>
