@@ -40,11 +40,10 @@ export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
 
 /**
  * Legacy prefixes that still count as "inside" a nav section until the detail
- * routes move (T6: /projects/<slug> → /work, T7: /blog/<slug> → /articles).
+ * routes move (T7: /blog/<slug> → /articles).
  */
 const LEGACY_ROUTE_ALIASES: Record<string, readonly string[]> = {
   '/articles': ['/blog'],
-  '/work': ['/projects'],
 };
 
 /** True when `pathname` is `href` or lives under it (or under one of its legacy aliases). */

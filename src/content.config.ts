@@ -32,16 +32,30 @@ const blog = defineCollection({
   ),
 });
 
+/** One string per site language (ADR-0038: EN at /, DE under /de/). */
+const localized = z.object({ en: z.string(), de: z.string() });
+
+// Projects: the /work list (T6). Frontmatter only — there are no detail pages.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './content/projects' }),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    url: z.string().url().optional(),
-    github: z.string().url().optional(),
-    tech: z.array(z.string()).min(1),
-    status: z.enum(['active', 'shipped', 'archived', 'planned']),
-    order: z.number(),
+    /** Display name per language (proper nouns may repeat). */
+    title: localized,
+    /** One or two sentences per language. */
+    summary: localized,
+    /** Reverse-chronological sort key. */
+    year: z.number().int().min(2000),
+    role: localized,
+    /** Display names (Astro, n8n, …); rendered as non-linkable pills. */
+    tags: z.array(z.string()).min(1),
+    links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+    /** Optional dark media tile under the entry; omitted → nothing renders. */
+    media: z
+      .object({ src: z.string(), alt: localized, caption: localized.optional() })
+      .optional(),
+    published: z.boolean().default(false),
+    /** Tiebreak inside one year, lower first. */
+    order: z.number().int().default(0),
   }),
 });
 

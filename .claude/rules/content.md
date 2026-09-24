@@ -3,9 +3,9 @@ globs: "content/**/*.mdx,content/**/*.yaml,content.config.ts"
 ---
 - All content uses Astro content collections with Zod schemas
 - Blog frontmatter: title, date, excerpt, tags, published, cover (optional)
-- Projects frontmatter: title, description, url, github, tech array, status, order
+- Projects frontmatter: title {en, de}, year, order, published, role {en, de}, summary {en, de}, tags array, links [{label, href}], media (optional) — rendered on /work only, no detail pages
 - MDX files in `content/blog/` — use `.mdx` extension for component support
-- Project entries in `content/projects/` — YAML format
+- Project entries in `content/projects/` — frontmatter-only `.mdx`
 - `published: false` hides posts from listings but allows direct URL access in dev
 - Dates: ISO 8601 format (YYYY-MM-DD) in frontmatter
 - Tags: lowercase, hyphenated (e.g., `astro`, `web-dev`, `ai-tools`)

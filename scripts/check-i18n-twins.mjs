@@ -23,7 +23,6 @@ const EN_ONLY = [
   'articles/',
   'blog/',
   'tags/',
-  'projects/', // legacy detail routes; removed in T6
 ];
 
 function walk(base, skip, dir = base) {

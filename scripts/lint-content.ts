@@ -158,16 +158,7 @@ function isValidInternalLink(href: string): boolean {
     return publishedTags.has(tagMatch[1]);
   }
 
-  // Check project pages: /projects/{slug}
-  const projectMatch = clean.match(/^\/projects\/(.+)$/);
-  if (projectMatch) {
-    const projectDir = join(process.cwd(), 'content', 'projects');
-    const projectFiles = globSync('**/*.mdx', { cwd: projectDir });
-    const projectSlugs = new Set(
-      projectFiles.map((f) => f.replace(/\.mdx$/, ''))
-    );
-    return projectSlugs.has(projectMatch[1]);
-  }
+  // /projects/<slug> detail pages were removed in T6 (redirected to /work): such links are dead.
 
   // Known routes that are dynamic but valid
   if (clean === '/rss.xml') return true;

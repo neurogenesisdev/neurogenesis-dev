@@ -1,10 +1,19 @@
 ---
+// Tag pills. `dark` (default) is the article style on bg-0/bg-1; `light` is the /work
+// style on the off-white band, sized per references/chiang-work-1280.png
+// (12px/20px text, 4px 12px padding, full radius). Linkable pills are dark-only.
 interface Props {
   tags: string[];
   linkable?: boolean;
+  tone?: 'dark' | 'light';
 }
 
-const { tags, linkable = false } = Astro.props;
+const { tags, linkable = false, tone = 'dark' } = Astro.props;
+
+const pillClass =
+  tone === 'light'
+    ? 'rounded-full bg-grey px-3 py-1 text-xs font-medium leading-5 text-ink-1'
+    : 'text-xs text-paper-2 bg-bg-1 px-2 py-0.5 rounded';
 ---
 
 <div class="flex flex-wrap gap-2">
@@ -12,12 +21,12 @@ const { tags, linkable = false } = Astro.props;
     linkable ? (
       <a
         href={`/tags/${tag}`}
-        class="text-xs text-paper-2 bg-bg-1 px-2 py-0.5 rounded hover:text-accent-text transition-colors duration-150"
+        class:list={[pillClass, 'hover:text-accent-text transition-colors duration-150']}
       >
         {tag}
       </a>
     ) : (
-      <span class="text-xs text-paper-2 bg-bg-1 px-2 py-0.5 rounded">
+      <span class={pillClass}>
         {tag}
       </span>
     )
