@@ -7,6 +7,7 @@
 import ServicesPage from '../../components/pages/ServicesPage.astro';
 import type { ServicesCopy } from '../../components/pages/ServicesPage.astro';
 import { t } from '../../i18n/ui';
+import { offerCards, aboutText } from '../../i18n/t5-copy';
 
 const ui = t('de');
 // TODO(Mentor): placeholder line, same phrase as the T3 stubs.
@@ -21,23 +22,7 @@ const copy: ServicesCopy = {
       'Sie sagen, was Sie brauchen – ich baue es und kümmere mich um die Technik. Impressum, Datenschutzerklärung, Suchmaschinen-Grundlagen und Barrierefreiheit sind von Anfang an eingebaut. Website und Automatisierung kommen aus einer Hand – Sie sprechen direkt mit dem, der es baut. Alles läuft in Ihrem Namen und gehört Ihnen; wenn Sie sich nicht selbst darum kümmern möchten, übernehme ich das.',
     book: ui.buttons.book,
   },
-  cards: [
-    {
-      title: 'Website',
-      description:
-        'Portfolio- oder Visitenkarten-Website, Website mit Online-Buchung, Landingpage für ein Angebot oder ein Blog, den Sie selbst pflegen. Sie sagen, was Sie wollen, ich setze es um – Impressum und Datenschutz inklusive. Festpreis.',
-    },
-    {
-      title: 'Automatisierung',
-      description:
-        'Ihr Posteingang sortiert, mit Zusammenfassungen und Antwortentwürfen. Ein Video wird zu geplanten Posts für mehrere Plattformen. Ein Assistent für Termine und Erinnerungen – für Sie, kein Chatbot für Ihre Kundschaft. Ein Workflow zum Festpreis.',
-    },
-    {
-      title: 'Wartung & Support',
-      description:
-        'Updates und Sicherheit, Backups, kleine Änderungen und die Kontrolle, dass Ihre Automatisierungen weiterlaufen – mit einer kurzen monatlichen Notiz. Wenn etwas ausfällt, sehe ich es mir innerhalb eines Werktags an. Monatlich, jederzeit kündbar, keine Mindestlaufzeit. Alles bleibt Ihres.',
-    },
-  ],
+  cards: offerCards('de'),
   price:
     'Preise auf Anfrage – Festpreis nach einem kostenlosen 30-Minuten-Gespräch und einer kurzen Rücksprache.',
   process: {
@@ -52,7 +37,7 @@ const copy: ServicesCopy = {
   },
   about: {
     title: 'Über mich',
-    text: 'Ich baue seit 2025 Websites und Automatisierungen – bisher für eigene Projekte, aktuell die erste Website für einen Kunden. Sie bekommen dafür volle Aufmerksamkeit, direkten Kontakt und einen fairen Einstiegspreis.',
+    text: aboutText('de'),
   },
   contact: {
     title: ui.nav.contact,

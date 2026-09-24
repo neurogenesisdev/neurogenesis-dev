@@ -6,6 +6,7 @@
 import ServicesPage from '../components/pages/ServicesPage.astro';
 import type { ServicesCopy } from '../components/pages/ServicesPage.astro';
 import { t } from '../i18n/ui';
+import { offerCards, aboutText } from '../i18n/t5-copy';
 
 const ui = t('en');
 
@@ -18,23 +19,7 @@ const copy: ServicesCopy = {
       "You tell me what you need; I build it and take care of the technical side. Impressum, privacy policy, search-engine basics and accessibility are built in from the start. Website and automation come from one person – you talk directly to the one who builds it. Everything runs in your name and belongs to you; if you'd rather not deal with it yourself, I'll look after it.",
     book: ui.buttons.book,
   },
-  cards: [
-    {
-      title: 'Website',
-      description:
-        'Portfolio or business-card site, a site with online booking, a landing page for one offer, or a blog you publish on yourself. You tell me what you want, I build it – legal pages included. Fixed price.',
-    },
-    {
-      title: 'Automation',
-      description:
-        'Your inbox sorted, with summaries and reply drafts. One video turned into scheduled posts for several platforms. An assistant for bookings and reminders – for you, not a chatbot for your customers. One workflow at a fixed price.',
-    },
-    {
-      title: 'Maintenance & Support',
-      description:
-        'Updates and security, backups, small changes, and a check that your automations still run – with a short monthly note. If something breaks, I look at it within one working day. Monthly, cancel any time, no minimum term. Everything stays yours.',
-    },
-  ],
+  cards: offerCards('en'),
   price: 'Prices on request – fixed price after a free 30-minute call and a short follow-up.',
   process: {
     title: 'How a project runs',
@@ -48,7 +33,7 @@ const copy: ServicesCopy = {
   },
   about: {
     title: 'About me',
-    text: "I've been building websites and automations since 2025 – so far for my own projects, currently the first website for a client. In return, you get full attention, direct contact and a fair entry price.",
+    text: aboutText('en'),
   },
   contact: {
     title: ui.nav.contact,

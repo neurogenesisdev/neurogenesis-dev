@@ -5,6 +5,7 @@
 import Home from '../components/pages/Home.astro';
 import type { HomeCopy } from '../components/pages/Home.astro';
 import { t } from '../i18n/ui';
+import { offerCards, aboutText } from '../i18n/t5-copy';
 import { LEGAL_NAME } from '../lib/constants';
 
 const ui = t('en');
@@ -12,25 +13,10 @@ const ui = t('en');
 const copy: HomeCopy = {
   description: `${LEGAL_NAME} — websites and automations for independent professionals. A website, one automation workflow or a monthly care plan, starting with a free 30-minute call.`,
   hero: { offer: ui.offer, book: ui.buttons.book },
-  // TODO(Mentor): EN offer wording — placeholder mirrors ServicesPage until delivered.
+  // The three cards are the /services cards (shared source: i18n/t5-copy.ts).
   offers: {
     title: 'What I offer',
-    items: [
-      {
-        title: 'Website',
-        description:
-          'Portfolio or business-card website, up to 5 pages, including Impressum and privacy policy. Fixed price.',
-      },
-      {
-        title: 'Automation',
-        description:
-          'One workflow that saves you time: for example enquiries, bookings, newsletters or content distribution. Fixed price.',
-      },
-      {
-        title: 'Care plan',
-        description: 'Updates, backups and small changes. Monthly.',
-      },
-    ],
+    items: offerCards('en'),
   },
   automation: {
     title: 'Automation, shown',
@@ -60,7 +46,7 @@ const copy: HomeCopy = {
   },
   about: {
     title: 'About',
-    text: 'Since 2025 I build websites and automations, so far for my own projects — this site and a SaaS in development. My first client project is in progress.',
+    text: aboutText('en'),
     link: { href: '/about', label: 'About me' },
   },
   newsletter: {

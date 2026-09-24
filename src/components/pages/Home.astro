@@ -48,7 +48,7 @@ const alternates = { en: '/', de: '/de/' };
   <section class="w-full hero-fade text-paper-0">
     <div class="site-container flex min-h-[calc(100svh-8.75rem)] flex-col items-center pt-[calc((100svh-8.75rem)*0.34)] sm:pt-[calc((100svh-8.75rem)*0.28)] pb-16 text-center">
       <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">{LEGAL_NAME}</h1>
-      <p class="mt-4 max-w-prose text-lg text-paper-1 sm:text-2xl">{copy.hero.offer}</p>
+      <p class="mt-4 max-w-2xl text-balance text-lg text-paper-1 sm:text-2xl">{copy.hero.offer}</p>
       <p class="mt-8">
         <a
           href={BOOKING_URL}
@@ -62,12 +62,12 @@ const alternates = { en: '/', de: '/de/' };
     </div>
   </section>
 
-  <!-- 2. Offer: three short cards on navy (navy-1 surface, white text), no prices. -->
+  <!-- 2. Offer: the three /services cards on navy (navy-1 surface, white text), equal height, no prices. -->
   <Band tone="navy" id="offer">
     <h2 class="text-2xl font-semibold sm:text-3xl">{copy.offers.title}</h2>
     <div class="mx-auto mt-10 grid max-w-5xl gap-4 text-left sm:grid-cols-3">
       {copy.offers.items.map((item) => (
-        <div class="rounded-lg bg-navy-1 p-6">
+        <div class="h-full rounded-lg bg-navy-1 p-6">
           <h3 class="text-lg font-semibold">{item.title}</h3>
           <p class="mt-2">{item.description}</p>
         </div>
