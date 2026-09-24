@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-updated: 2026-09-24
+updated: 2026-09-25
 ---
 
 ## Präambel
@@ -9,7 +9,7 @@ Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, we
 
 Die verwendeten Begriffe sind nicht geschlechtsspezifisch.
 
-Stand: 24. September 2026
+Stand: 25. September 2026
 
 ## Verantwortlicher
 
@@ -205,11 +205,6 @@ Wir nutzen Blogs oder vergleichbare Mittel der Onlinekommunikation und Publikati
 * **Zwecke der Verarbeitung und berechtigte Interessen:** Feedback (z. B. Sammeln von Feedback via Online-Formular); Bereitstellung unseres Onlineangebotes und Nutzerfreundlichkeit; Sicherheitsmaßnahmen. Organisations- und Verwaltungsverfahren.
 * **Aufbewahrung und Löschung:** Löschung entsprechend Angaben im Abschnitt "Allgemeine Informationen zur Datenspeicherung und Löschung".
 * **Rechtsgrundlagen:** Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
-
-**Weitere Hinweise zu Verarbeitungsprozessen, Verfahren und Diensten:**
-
-* **Kommentare und Beiträge:** Wenn Nutzer Kommentare oder sonstige Beiträge hinterlassen, können ihre IP-Adressen auf Grundlage unserer berechtigten Interessen gespeichert werden. Das erfolgt zu unserer Sicherheit, falls jemand in Kommentaren und Beiträgen widerrechtliche Inhalte hinterlässt (Beleidigungen, verbotene politische Propaganda etc.). In diesem Fall können wir selbst für den Kommentar oder Beitrag belangt werden und sind daher an der Identität des Verfassers interessiert. Des Weiteren behalten wir uns vor, auf Grundlage unserer berechtigten Interessen die Angaben der Nutzer zwecks Spamerkennung zu verarbeiten. Die im Rahmen der Kommentare und Beiträge mitgeteilten Informationen zur Person, etwaige Kontakt- sowie Webseiteninformationen als auch die inhaltlichen Angaben werden von uns bis zum Widerspruch der Nutzer dauerhaft gespeichert; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
-* **Giscus:** Kommentarfunktion auf Basis von GitHub Discussions; ein Kommentar erfordert die Anmeldung bei GitHub, die Kommentare werden bei GitHub gespeichert; Dienstanbieter: GitHub, Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA; Website: https://giscus.app; Datenschutzerklärung: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF).
 
 ## Kontakt- und Anfrageverwaltung
 

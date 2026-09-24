@@ -54,15 +54,6 @@ export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/neurogenesisdev/',
 } as const;
 
-export const GISCUS = {
-  repo: 'neurogenesisdev/neurogenesis-dev' as const,
-  repoId: 'R_kgDORAT5aQ',
-  category: 'Blog Comments',
-  categoryId: 'DIC_kwDORAT5ac4C5jpF',
-  mapping: 'pathname' as const,
-  theme: 'light' as const, // posts sit on the white reading band (T7)
-} as const;
-
 export const CONTACT_EMAIL = 'luiswg@neurogenesis.dev';
 export const BOOKING_URL = 'https://cal.com/luiswg-neurogenesis';
 export const LEGAL_NAME = 'Luis Gordon';

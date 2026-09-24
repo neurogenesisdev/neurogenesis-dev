@@ -13,7 +13,6 @@ import TableOfContents from '../components/TableOfContents.astro';
 import PostFooter from '../components/PostFooter.astro';
 import PrevNextNav from '../components/PrevNextNav.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
-import GiscusComments from '../components/GiscusComments.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import LinkPreview from '../components/LinkPreview.astro';
@@ -115,9 +114,6 @@ const columnClass = 'mx-auto max-w-prose text-left xl:max-w-[calc(65ch+var(--sid
         <RelatedPosts posts={relatedPosts} />
       )}
 
-      {entry.data.published && (
-        <GiscusComments />
-      )}
     </article>
   </Band>
 
