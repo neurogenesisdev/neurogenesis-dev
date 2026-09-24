@@ -1,6 +1,7 @@
 ---
 // DE /de/services. Copy lives here (ADR-0038); layout in components/pages/ServicesPage.astro.
-// Every string verbatim from web-presence.md "/services copy — T5 (settled)".
+// Every string verbatim from web-presence.md "/services copy — T5 (settled)";
+// the Automation card uses the short version from the visual-reset brief (2026-09-24).
 // Wording rules: no claimed experience, no plural "Kunden", no "Agentur", Sie.
 // The process heading is not in the source: TODO(Mentor) placeholder as on the DE home.
 import ServicesPage from '../../components/pages/ServicesPage.astro';
@@ -29,7 +30,7 @@ const copy: ServicesCopy = {
     {
       title: 'Automatisierung',
       description:
-        'Ihr Posteingang sortiert nach Thema, Aufgabe und Dringlichkeit, mit Zusammenfassungen und Antwortentwürfen. Ein Video wird zu Posts und Untertiteln für mehrere Plattformen, zeitlich eingeplant. Ein Assistent, der Termine bestätigt, Erinnerungen verschickt und Routinefragen beantwortet – für Sie, kein Chatbot für Ihre Kundschaft. Anfragen beantwortet und Angebotsentwürfe vorbereitet. Ein Workflow zum Festpreis; mehr im Gespräch.',
+        'Ihr Posteingang sortiert, mit Zusammenfassungen und Antwortentwürfen. Ein Video wird zu geplanten Posts für mehrere Plattformen. Ein Assistent für Termine und Erinnerungen – für Sie, kein Chatbot für Ihre Kundschaft. Ein Workflow zum Festpreis.',
     },
     {
       title: 'Wartung & Support',
@@ -54,7 +55,7 @@ const copy: ServicesCopy = {
     text: 'Ich baue seit 2025 Websites und Automatisierungen – bisher für eigene Projekte, aktuell die erste Website für einen Kunden. Sie bekommen dafür volle Aufmerksamkeit, direkten Kontakt und einen fairen Einstiegspreis.',
   },
   contact: {
-    book: ui.buttons.book,
+    title: ui.nav.contact,
     reply: 'Antwort in der Regel innerhalb von 1 Werktag.',
   },
 };

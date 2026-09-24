@@ -17,10 +17,13 @@ export interface UiStrings {
     contact: string;
   };
   footer: {
+    /** Column headings (references/huberman-footer.png). */
+    pages: string;
+    updates: string;
+    legal: string;
     newsletter: string;
     impressum: string;
     privacy: string;
-    contact: string;
   };
   buttons: {
     book: string;
@@ -44,10 +47,12 @@ const en: UiStrings = {
     contact: 'Contact',
   },
   footer: {
+    pages: 'Pages',
+    updates: 'Updates',
+    legal: 'Legal',
     newsletter: 'Newsletter',
     impressum: 'Impressum',
     privacy: 'Privacy',
-    contact: 'Contact',
   },
   buttons: {
     book: 'Book a 30-minute call',
@@ -70,10 +75,12 @@ const de: UiStrings = {
     contact: 'Kontakt',
   },
   footer: {
+    pages: 'Seiten',
+    updates: 'Updates',
+    legal: 'Rechtliches',
     newsletter: 'Newsletter',
     impressum: 'Impressum',
     privacy: 'Datenschutz',
-    contact: 'Kontakt',
   },
   buttons: {
     book: '30-Minuten-Erstgespräch buchen',

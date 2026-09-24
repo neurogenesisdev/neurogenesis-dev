@@ -32,6 +32,12 @@
   --color-bg-2: #1f1f1f;
   /* home hero gradient end only (Linear-style fade); not a band colour */
   --color-bg-3: #555555;
+  /* colour bands (visual reset): navy / off-white / white / light grey, charcoal footer */
+  --color-navy: #16263B;
+  --color-navy-1: #1F3350; /* card surface on navy */
+  --color-offwhite: #EEEAE6;
+  --color-grey: #E4E4E4;
+  --color-charcoal: #2B2B2B;
   /* light bands */
   --color-surface-0: #ffffff;
   --color-surface-1: #f5f5f5;
@@ -66,8 +72,8 @@
   padding-inline: 1rem;
 }
 
-/* Home hero fade (references/linear-hero-1280.png): flat bg-0 for the top half,
-   then an eased rise through the bottom third to bg-3. Used only by Home.astro. */
+/* Hero fade (references/linear-hero-1280.png): flat bg-0 for the top half,
+   then an eased rise through the bottom third to bg-3. Home and Services heroes. */
 @utility hero-fade {
   background-image: linear-gradient(
     to bottom,

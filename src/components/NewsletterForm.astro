@@ -5,19 +5,23 @@ interface Props {
   lang?: Lang;
   /** Render the box's own heading + blurb. Home passes false: its band supplies the heading. */
   heading?: boolean;
+  /** Home's navy band: no box, centred, white input on navy (check-contrast: paper-0 on navy). */
+  plain?: boolean;
 }
 
-const { lang = 'en', heading = true } = Astro.props;
+const { lang = 'en', heading = true, plain = false } = Astro.props;
+const wrapperClass = plain ? 'text-center' : 'rounded-lg border border-border bg-bg-1 p-6';
+const inputClass = plain
+  ? 'flex-1 rounded-md border border-navy-1 bg-surface-0 px-3 py-2 text-sm text-ink-0 placeholder:text-ink-2 focus:border-accent-text focus:outline-none'
+  : 'flex-1 rounded-md border border-border bg-bg-0 px-3 py-2 text-sm text-paper-0 placeholder:text-paper-2 focus:border-accent-text focus:outline-none';
+const noteClass = plain ? 'mt-3 text-xs text-paper-0' : 'mt-3 text-xs text-paper-2';
 const formId = import.meta.env.PUBLIC_CONVERTKIT_FORM_ID;
 // Privacy link follows the page language (ADR-0038).
 const privacyHref = lang === 'de' ? '/de/datenschutz' : '/privacy';
 ---
 
 {formId ? (
-  <div
-    data-newsletter-form
-    class="rounded-lg border border-border bg-bg-1 p-6"
-  >
+  <div data-newsletter-form class={wrapperClass}>
     {heading && (
       <>
         <h3 class="text-lg font-semibold text-paper-0">Stay in the loop</h3>
@@ -36,7 +40,7 @@ const privacyHref = lang === 'de' ? '/de/datenschutz' : '/privacy';
         name="email_address"
         placeholder="you@example.com"
         required
-        class="flex-1 rounded-md border border-border bg-bg-0 px-3 py-2 text-sm text-paper-0 placeholder:text-paper-2 focus:border-accent-text focus:outline-none"
+        class={inputClass}
       />
       <button
         type="submit"
@@ -49,7 +53,7 @@ const privacyHref = lang === 'de' ? '/de/datenschutz' : '/privacy';
       You're subscribed! Check your inbox to confirm.
     </p>
     <p data-newsletter-error class="mt-3 hidden text-sm text-amber-400"></p>
-    <p class="mt-3 text-xs text-paper-2">
+    <p class={noteClass}>
       Your email is stored by ConvertKit.
       <a href={privacyHref} class="underline hover:text-accent-text transition-colors duration-150">
         Privacy policy
@@ -104,7 +108,7 @@ const privacyHref = lang === 'de' ? '/de/datenschutz' : '/privacy';
     })();
   </script>
 ) : (
-  <div class="rounded-lg border border-border bg-bg-1 p-6">
-    <p class="text-sm text-paper-2 italic">Newsletter signup coming soon.</p>
+  <div class={wrapperClass}>
+    <p class:list={['text-sm italic', plain ? 'text-paper-0' : 'text-paper-2']}>Newsletter signup coming soon.</p>
   </div>
 )}

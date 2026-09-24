@@ -1,9 +1,10 @@
 ---
-// Home page, both languages (site/t4). Copy objects live in the page files
-// (src/pages/index.astro, src/pages/de/index.astro) per ADR-0038; this component
-// only lays out the bands: dark full-height hero → light offer cards → light
-// "automation, shown" media tiles → muted process (reserved testimonial slot)
-// → light About teaser → dark newsletter band (EN only) → footer.
+// Home page, both languages (site/t4, visual reset 2026-09-24). Copy objects live in the
+// page files (src/pages/index.astro, src/pages/de/index.astro) per ADR-0038; this
+// component only lays out the bands: gradient hero (the single booking button) → navy offer
+// cards → off-white "automation, shown" tiles → white process → grey About teaser → navy
+// newsletter (EN only) → charcoal footer. Every band a distinct colour, never two light
+// bands adjacent. Headings, leads, buttons and grids centred; card bodies left-aligned.
 // No client JS, no motion, one accent colour on the booking button only.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../Band.astro';
@@ -41,13 +42,11 @@ const alternates = { en: '/', de: '/de/' };
 ---
 
 <BaseLayout description={copy.description} lang={lang} alternates={alternates}>
-  <!-- 1. First screen: full height minus the sticky header, black→grey gradient. -->
-  <!-- Eased fade per references/linear-hero-1280.png: `hero-fade` utility in global.css
-       (flat bg-0 to 50%, fast rise in the bottom third to bg-3 #555). Hero height
-       H = 100svh − header (3.75rem) − 5rem so the offer band peeks in. Top of the H1 sits
-       at 0.38·H on phones and 0.30·H from sm up, i.e. on the black part. -->
+  <!-- 1. First screen: full height minus the sticky header, black→grey gradient (hero-fade in
+       global.css, per references/linear-hero-1280.png). H = 100svh − header (3.75rem) − 5rem so
+       the navy band peeks in. Content centred; this is the page's only booking button. -->
   <section class="w-full hero-fade text-paper-0">
-    <div class="site-container flex min-h-[calc(100svh-8.75rem)] flex-col pt-[calc((100svh-8.75rem)*0.38)] sm:pt-[calc((100svh-8.75rem)*0.3)] pb-16">
+    <div class="site-container flex min-h-[calc(100svh-8.75rem)] flex-col items-center pt-[calc((100svh-8.75rem)*0.34)] sm:pt-[calc((100svh-8.75rem)*0.28)] pb-16 text-center">
       <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">{LEGAL_NAME}</h1>
       <p class="mt-4 max-w-prose text-lg text-paper-1 sm:text-2xl">{copy.hero.offer}</p>
       <p class="mt-8">
@@ -63,25 +62,25 @@ const alternates = { en: '/', de: '/de/' };
     </div>
   </section>
 
-  <!-- 2. Offer: three short cards, no prices. -->
-  <Band tone="light" id="offer">
-    <h2 class="text-2xl font-semibold text-ink-0">{copy.offers.title}</h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+  <!-- 2. Offer: three short cards on navy (navy-1 surface, white text), no prices. -->
+  <Band tone="navy" id="offer">
+    <h2 class="text-2xl font-semibold sm:text-3xl">{copy.offers.title}</h2>
+    <div class="mx-auto mt-10 grid max-w-5xl gap-4 text-left sm:grid-cols-3">
       {copy.offers.items.map((item) => (
-        <div class="rounded-lg border border-border-light bg-surface-0 p-5">
-          <h3 class="text-lg font-semibold text-ink-0">{item.title}</h3>
-          <p class="mt-2 text-ink-1">{item.description}</p>
+        <div class="rounded-lg bg-navy-1 p-6">
+          <h3 class="text-lg font-semibold">{item.title}</h3>
+          <p class="mt-2">{item.description}</p>
         </div>
       ))}
     </div>
   </Band>
 
-  <!-- 3. Automation, shown: dark media tiles on the light band (posters are
-       placeholders until T8 ships the demo loop and the n8n canvas). -->
-  <Band tone="light" id="automation">
-    <h2 class="text-2xl font-semibold text-ink-0">{copy.automation.title}</h2>
-    <p class="mt-3 max-w-prose text-ink-1">{copy.automation.lead}</p>
-    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+  <!-- 3. Automation, shown: media tiles on the off-white band (posters are placeholders
+       until T8 ships the demo loop and the n8n canvas). Captions ink-1: ink-2 fails on off-white. -->
+  <Band tone="offwhite" id="automation">
+    <h2 class="text-2xl font-semibold sm:text-3xl">{copy.automation.title}</h2>
+    <p class="mx-auto mt-3 max-w-prose text-ink-1">{copy.automation.lead}</p>
+    <div class="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2">
       {copy.automation.tiles.map((tile) => (
         <figure>
           <div class="aspect-video overflow-hidden rounded-lg bg-bg-1">
@@ -94,19 +93,19 @@ const alternates = { en: '/', de: '/de/' };
               class="size-full object-cover"
             />
           </div>
-          <figcaption class="mt-2 text-sm text-ink-2">{tile.caption}</figcaption>
+          <figcaption class="mt-2 text-sm text-ink-1">{tile.caption}</figcaption>
         </figure>
       ))}
     </div>
   </Band>
 
-  <!-- 4. How a project runs (muted band, occupies the reserved testimonial slot). -->
-  <Process id="process" title={copy.process.title} steps={copy.process.steps} />
+  <!-- 4. How a project runs (white band). -->
+  <Process id="process" tone="white" title={copy.process.title} steps={copy.process.steps} />
 
-  <!-- 5. About teaser. Plain link: the accent is reserved for the booking action. -->
-  <Band tone="light" id="about">
-    <h2 class="text-2xl font-semibold text-ink-0">{copy.about.title}</h2>
-    <p class="mt-3 max-w-prose text-ink-1">{copy.about.text}</p>
+  <!-- 5. About teaser on grey. Plain ink link: the accent is reserved for the booking action. -->
+  <Band tone="grey" id="about">
+    <h2 class="text-2xl font-semibold sm:text-3xl">{copy.about.title}</h2>
+    <p class="mx-auto mt-3 max-w-prose text-ink-1">{copy.about.text}</p>
     <p class="mt-4">
       <a
         href={copy.about.link.href}
@@ -117,13 +116,13 @@ const alternates = { en: '/', de: '/de/' };
     </p>
   </Band>
 
-  <!-- 6. Newsletter: one heading, one form (the form's own heading is off). -->
+  <!-- 6. Newsletter on navy: one heading, one plain centred form (the form's own heading is off). -->
   {copy.newsletter && (
-    <Band tone="dark" id="newsletter">
-      <h2 class="text-2xl font-semibold text-paper-0">{copy.newsletter.title}</h2>
-      <p class="mt-2 max-w-prose">{copy.newsletter.lead}</p>
-      <div class="mt-6 max-w-xl">
-        <NewsletterForm lang={lang} heading={false} />
+    <Band tone="navy" id="newsletter">
+      <h2 class="text-2xl font-semibold sm:text-3xl">{copy.newsletter.title}</h2>
+      <p class="mx-auto mt-3 max-w-prose">{copy.newsletter.lead}</p>
+      <div class="mx-auto mt-8 max-w-xl">
+        <NewsletterForm lang={lang} heading={false} plain />
       </div>
     </Band>
   )}

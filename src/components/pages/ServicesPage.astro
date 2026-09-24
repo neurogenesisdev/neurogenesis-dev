@@ -1,8 +1,9 @@
 ---
-// Services page, both languages (site/t5). Copy objects live in the page files
-// (src/pages/services.astro, src/pages/de/services.astro) per ADR-0038; this
-// component only lays out the bands: dark mini-hero (offer line as H1, no name)
-// → light cards + price line → muted process → light About → muted contact strip.
+// Services page, both languages (site/t5, visual reset 2026-09-24). Copy objects live in the
+// page files (src/pages/services.astro, src/pages/de/services.astro) per ADR-0038; this
+// component only lays out the bands: gradient mini-hero (offer line as H1, no name, the single
+// booking button) → navy cards + plain price line → off-white process → white About → grey
+// contact block (heading, email link, reply line — no button) → charcoal footer.
 // Unlinked + noindex until the FDR-005 gate opens (SERVICES_LIVE in constants.ts
 // controls the nav; the sitemap filter is in astro.config.mjs).
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -24,11 +25,11 @@ export interface ServicesCopy {
   description: string;
   hero: { offer: string; expansion: string; book: string };
   cards: ServicesCard[];
-  /** Highlighted price line under the cards. */
+  /** Plain centred price sentence under the cards. */
   price: string;
   process: { title: string; steps: string[] };
   about: { title: string; text: string };
-  contact: { book: string; reply: string };
+  contact: { title: string; reply: string };
 }
 
 interface Props {
@@ -45,45 +46,43 @@ const bookClass =
 <BaseLayout title={copy.title} description={copy.description} lang={lang} alternates={alternates}>
   <meta slot="head" name="robots" content="noindex, nofollow" />
 
-  <!-- 1. Mini-hero: outreach lands here without seeing the home hero. -->
-  <Band tone="dark" id="offer">
-    <h1 class="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl sm:leading-tight">{copy.hero.offer}</h1>
-    <p class="mt-6 max-w-prose text-base sm:text-lg">{copy.hero.expansion}</p>
-    <p class="mt-8">
-      <a href={BOOKING_URL} target="_blank" rel="noopener" class={bookClass}>{copy.hero.book}</a>
-    </p>
-  </Band>
+  <!-- 1. Mini-hero: outreach lands here without seeing the home hero. Same black→grey fade. -->
+  <section class="w-full hero-fade text-paper-0" id="offer">
+    <div class="site-container flex flex-col items-center py-16 text-center sm:py-24">
+      <h1 class="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl sm:leading-tight">{copy.hero.offer}</h1>
+      <p class="mt-6 max-w-prose text-base text-paper-1 sm:text-lg">{copy.hero.expansion}</p>
+      <p class="mt-8">
+        <a href={BOOKING_URL} target="_blank" rel="noopener" class={bookClass}>{copy.hero.book}</a>
+      </p>
+    </div>
+  </section>
 
-  <!-- 2. Three cards (top-aligned, own height), then the price line as a side note (no colour). -->
-  <Band tone="light" id="services">
-    <div class="grid gap-4 sm:grid-cols-3 sm:items-start">
+  <!-- 2. Three equal-height cards on navy, then the price line as a plain centred sentence. -->
+  <Band tone="navy" id="services">
+    <div class="mx-auto grid max-w-5xl gap-4 text-left sm:grid-cols-3">
       {copy.cards.map((card) => (
-        <div class="rounded-lg border border-border-light bg-surface-0 p-5">
-          <h2 class="text-lg font-semibold text-ink-0">{card.title}</h2>
-          <p class="mt-2 text-ink-1">{card.description}</p>
+        <div class="h-full rounded-lg bg-navy-1 p-6">
+          <h2 class="text-lg font-semibold">{card.title}</h2>
+          <p class="mt-2">{card.description}</p>
         </div>
       ))}
     </div>
-    <p class="mt-8 max-w-prose border-l-2 border-surface-2 pl-4 text-ink-1">
-      {copy.price}
-    </p>
+    <p class="mx-auto mt-10 max-w-prose">{copy.price}</p>
   </Band>
 
-  <!-- 3. How a project runs (shared with Home). -->
-  <Process id="process" title={copy.process.title} steps={copy.process.steps} />
+  <!-- 3. How a project runs (shared with Home; off-white here). -->
+  <Process id="process" tone="offwhite" title={copy.process.title} steps={copy.process.steps} />
 
-  <!-- 4. About block: the short bio stands in for a German /about. -->
-  <Band tone="light" id="about">
-    <h2 class="text-2xl font-semibold text-ink-0">{copy.about.title}</h2>
-    <p class="mt-3 max-w-prose text-ink-1">{copy.about.text}</p>
+  <!-- 4. About block on white: the short bio stands in for a German /about. -->
+  <Band tone="white" id="about">
+    <h2 class="text-2xl font-semibold sm:text-3xl">{copy.about.title}</h2>
+    <p class="mx-auto mt-3 max-w-prose text-ink-1">{copy.about.text}</p>
   </Band>
 
-  <!-- 5. Contact strip: booking button, obfuscated email, reply line. -->
-  <Band tone="muted" id="contact">
-    <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-      <a href={BOOKING_URL} target="_blank" rel="noopener" class={bookClass}>{copy.contact.book}</a>
-      <ObfuscatedEmail tone="light" />
-    </div>
-    <p class="mt-4 text-ink-1">{copy.contact.reply}</p>
+  <!-- 5. Contact block on grey: heading, email link, reply line. The booking button is in the hero only. -->
+  <Band tone="grey" id="contact">
+    <h2 class="text-2xl font-semibold sm:text-3xl">{copy.contact.title}</h2>
+    <p class="mt-4 text-lg"><ObfuscatedEmail tone="light" /></p>
+    <p class="mt-3 text-ink-1">{copy.contact.reply}</p>
   </Band>
 </BaseLayout>

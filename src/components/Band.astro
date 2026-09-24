@@ -1,26 +1,28 @@
 ---
-// Band — full-width horizontal section with a tone (dark / light / muted),
-// a centred site-container and consistent vertical padding.
-// Tones map to the token pairs: bg-0/paper-0 (paragraphs paper-1), surface-0/ink-0, surface-1/ink-0.
-export type BandTone = 'dark' | 'light' | 'muted';
+// Band — full-width horizontal section with a colour tone and a centred site-container.
+// Tones (visual reset): navy (white text, cards navy-1), offwhite / white / grey (ink text).
+// Adjacent bands must differ; never two light tones next to each other (Home.astro, ServicesPage.astro).
+// Headings, leads, buttons and card grids are centred inside; card bodies stay left-aligned.
+export type BandTone = 'navy' | 'offwhite' | 'white' | 'grey';
 
 interface Props {
-  tone?: BandTone;
+  tone: BandTone;
   id?: string;
   class?: string;
 }
 
-const { tone = 'dark', id, class: className } = Astro.props;
+const { tone, id, class: className } = Astro.props;
 
 const toneClass: Record<BandTone, string> = {
-  dark: 'bg-bg-0 text-paper-0 [&_p]:text-paper-1',
-  light: 'bg-surface-0 text-ink-0',
-  muted: 'bg-surface-1 text-ink-0',
+  navy: 'bg-navy text-paper-0',
+  offwhite: 'bg-offwhite text-ink-0',
+  white: 'bg-surface-0 text-ink-0',
+  grey: 'bg-grey text-ink-0',
 };
 ---
 
 <section id={id} class:list={['w-full', toneClass[tone], className]}>
-  <div class="site-container py-16 sm:py-20">
+  <div class="site-container py-16 text-center sm:py-20">
     <slot />
   </div>
 </section>

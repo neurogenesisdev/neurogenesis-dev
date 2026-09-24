@@ -30,6 +30,20 @@ const pairs = [
   ['ink-1', 'surface-0'],
   ['paper-1', 'bg-0'],
   ['paper-2', 'bg-0', 3.0, 'secondary'],
+  // Visual reset bands (Band.astro): navy / off-white / white / grey, charcoal footer.
+  ['paper-0', 'navy'],
+  ['paper-0', 'navy-1'],
+  ['accent-text', 'navy'],
+  ['ink-0', 'offwhite'],
+  ['ink-1', 'offwhite'],
+  ['ink-0', 'grey'],
+  ['ink-1', 'grey'],
+  ['ink-0', 'surface-0'],
+  ['ink-2', 'surface-0'], // figcaption on the white band only; ink-2 fails on offwhite/grey
+  ['paper-0', 'charcoal'],
+  ['paper-1', 'charcoal'],
+  // Header logo: accent text on bg-0. Logotype text is exempt from 1.4.3 (WCAG); gate at 3:1.
+  ['accent', 'bg-0', 3.0, 'logotype'],
 ];
 
 function resolve(ref) {

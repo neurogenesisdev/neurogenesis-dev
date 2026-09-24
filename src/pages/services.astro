@@ -1,6 +1,7 @@
 ---
 // EN /services. Copy lives here (ADR-0038); layout in components/pages/ServicesPage.astro.
-// Every string verbatim from web-presence.md "/services copy — T5 (settled)".
+// Every string verbatim from web-presence.md "/services copy — T5 (settled)";
+// the Automation card uses the short version from the visual-reset brief (2026-09-24).
 // Wording rules: no claimed experience, no plural "clients", no "agency".
 import ServicesPage from '../components/pages/ServicesPage.astro';
 import type { ServicesCopy } from '../components/pages/ServicesPage.astro';
@@ -26,7 +27,7 @@ const copy: ServicesCopy = {
     {
       title: 'Automation',
       description:
-        'Your inbox sorted by topic, action and urgency, with summaries and reply drafts. One video turned into posts and captions for several platforms, scheduled. An assistant that confirms bookings, sends reminders and answers routine questions – for you, not a chatbot for your customers. Enquiries answered and quote drafts prepared. One workflow at a fixed price; more in the call.',
+        'Your inbox sorted, with summaries and reply drafts. One video turned into scheduled posts for several platforms. An assistant for bookings and reminders – for you, not a chatbot for your customers. One workflow at a fixed price.',
     },
     {
       title: 'Maintenance & Support',
@@ -50,7 +51,7 @@ const copy: ServicesCopy = {
     text: "I've been building websites and automations since 2025 – so far for my own projects, currently the first website for a client. In return, you get full attention, direct contact and a fair entry price.",
   },
   contact: {
-    book: ui.buttons.book,
+    title: ui.nav.contact,
     reply: 'I usually reply within one working day.',
   },
 };
