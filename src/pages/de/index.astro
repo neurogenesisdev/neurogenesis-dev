@@ -1,8 +1,9 @@
 ---
 // DE home. Copy lives here (ADR-0038); layout in components/pages/Home.astro.
-// German copy from the Mentor is pending. Only three sources are used verbatim:
+// German copy from the Mentor is pending. Only four sources are used verbatim:
 // the offer line and button label from ui.ts, the /services offer cards from
-// web-presence.md, and the "Über mich" sentences from web-presence.md.
+// web-presence.md, the five T5 process steps and the T5 "Über mich" sentences
+// from web-presence.md.
 // Everything else is a TODO(Mentor) placeholder — never machine-translated prose.
 // Newsletter band omitted: the form is EN-only (ADR-0038).
 import Home from '../../components/pages/Home.astro';
@@ -47,15 +48,16 @@ const copy: HomeCopy = {
   process: {
     title: TODO, // TODO(Mentor)
     steps: [
-      { title: TODO, description: TODO }, // TODO(Mentor)
-      { title: TODO, description: TODO }, // TODO(Mentor)
-      { title: TODO, description: TODO }, // TODO(Mentor)
-      { title: TODO, description: TODO }, // TODO(Mentor)
+      'Kostenloses 30-Minuten-Gespräch: was Sie brauchen, was realistisch ist.',
+      'Sie klären für sich, was Sie wollen – mit meinen Fragen und einer kurzen To-do-Liste.',
+      'Festpreis, schriftlich, mit dem, was drin ist und was nicht.',
+      'Umsetzung mit Vorschau-Link und jede Woche einem schriftlichen Update.',
+      'Übergabe: alles in Ihrem Namen. Wartung & Support optional.',
     ],
   },
   about: {
     title: ui.nav.about,
-    text: 'Ich baue seit 2025 Websites und Automatisierungen – bisher für eigene Projekte, aktuell die erste Website für eine Kundin. Sie bekommen dafür volle Aufmerksamkeit, direkten Kontakt und einen fairen Einstiegspreis.',
+    text: 'Ich baue seit 2025 Websites und Automatisierungen – bisher für eigene Projekte, aktuell die erste Website für einen Kunden. Sie bekommen dafür volle Aufmerksamkeit, direkten Kontakt und einen fairen Einstiegspreis.',
     link: { href: '/de/about', label: ui.nav.about },
   },
 };

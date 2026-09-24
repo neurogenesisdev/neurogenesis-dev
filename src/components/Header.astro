@@ -1,9 +1,9 @@
 ---
 // Header — site shell top bar (site/t2).
-// Left: name + one-line offer. Right: primary nav, Contact as the single
+// Left: NEUROGENESIS DEV wordmark (outlined, interim logo) + one-line offer. Right: primary nav, Contact as the single
 // accent action, and the EN/DE LangSwitch.
 // Sticky, solid bg-0, no backdrop blur, no client JS on desktop.
-import { NAV_LINKS, CONTACT_LINK, LEGAL_NAME, langRoot, isActivePath } from '../lib/constants';
+import { NAV_LINKS, CONTACT_LINK, langRoot, isActivePath } from '../lib/constants';
 import { t, type Lang } from '../i18n/ui';
 import MobileMenu from './MobileMenu.astro';
 import LangSwitch from './LangSwitch.astro';
@@ -29,10 +29,10 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
 <header class="sticky top-0 z-50 border-b border-border bg-bg-0">
   <nav class="site-container flex items-center justify-between gap-4 py-3">
     <a href={home} class="block min-w-0">
-      <span class="block text-paper-0 font-semibold leading-tight">
-        {LEGAL_NAME}
+      <span class="inline-block rounded border border-accent px-2 py-1 text-sm font-semibold uppercase leading-none tracking-wide text-paper-0">
+        Neurogenesis Dev
       </span>
-      <span class="hidden sm:block text-xs text-paper-1 leading-snug truncate">
+      <span class="mt-1 hidden sm:block text-xs text-paper-1 leading-snug truncate">
         {strings.offer}
       </span>
     </a>

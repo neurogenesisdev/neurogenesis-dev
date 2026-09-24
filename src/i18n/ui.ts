@@ -31,7 +31,7 @@ export interface UiStrings {
     en: string;
     de: string;
   };
-  /** One-line offer under the name in the header. Placeholder — Mentor will replace. */
+  /** One-line offer under the wordmark in the header and in the home hero (web-presence.md T5). */
   offer: string;
 }
 
@@ -50,7 +50,7 @@ const en: UiStrings = {
     contact: 'Contact',
   },
   buttons: {
-    book: 'Book a call',
+    book: 'Book a 30-minute call',
     subscribe: 'Subscribe',
   },
   langSwitch: {
@@ -58,7 +58,7 @@ const en: UiStrings = {
     en: 'English',
     de: 'Deutsch',
   },
-  offer: 'Websites and automations for independent professionals',
+  offer: 'Websites and automations for independent professionals, small businesses and creators.',
 };
 
 const de: UiStrings = {
@@ -76,7 +76,7 @@ const de: UiStrings = {
     contact: 'Kontakt',
   },
   buttons: {
-    book: 'Gespräch buchen',
+    book: '30-Minuten-Erstgespräch buchen',
     subscribe: 'Abonnieren',
   },
   langSwitch: {
@@ -84,7 +84,7 @@ const de: UiStrings = {
     en: 'English',
     de: 'Deutsch',
   },
-  offer: 'Websites und Automatisierungen für Selbstständige',
+  offer: 'Websites und Automatisierungen für Selbstständige, kleine Unternehmen und Creator.',
 };
 
 export const ui: Record<Lang, UiStrings> = { en, de };

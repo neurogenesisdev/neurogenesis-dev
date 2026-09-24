@@ -1,133 +1,89 @@
 ---
-// Services page, both languages. Unlinked + noindex until the FDR-005 gate opens
-// (SERVICES_LIVE in constants.ts controls the nav; the sitemap filter is in astro.config.mjs).
+// Services page, both languages (site/t5). Copy objects live in the page files
+// (src/pages/services.astro, src/pages/de/services.astro) per ADR-0038; this
+// component only lays out the bands: dark mini-hero (offer line as H1, no name)
+// → light cards + price line → muted process → light About → muted contact strip.
+// Unlinked + noindex until the FDR-005 gate opens (SERVICES_LIVE in constants.ts
+// controls the nav; the sitemap filter is in astro.config.mjs).
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Band from '../Band.astro';
+import Process from '../Process.astro';
 import ObfuscatedEmail from '../ObfuscatedEmail.astro';
-import { SITE, BOOKING_URL } from '../../lib/constants';
+import { BOOKING_URL } from '../../lib/constants';
 import type { Lang } from '../../i18n/ui';
+
+export interface ServicesCard {
+  title: string;
+  description: string;
+}
+
+export interface ServicesCopy {
+  /** <title> — the nav label for this language. */
+  title: string;
+  /** Meta description. */
+  description: string;
+  hero: { offer: string; expansion: string; book: string };
+  cards: ServicesCard[];
+  /** Highlighted price line under the cards. */
+  price: string;
+  process: { title: string; steps: string[] };
+  about: { title: string; text: string };
+  contact: { book: string; reply: string };
+}
 
 interface Props {
   lang: Lang;
+  copy: ServicesCopy;
 }
 
-interface Offer {
-  title: string;
-  description: string;
-}
-
-interface Copy {
-  title: string;
-  description: string;
-  positioning: string;
-  offers: Offer[];
-  pricing: string;
-  book: string;
-  emailLabel: string;
-  aboutTitle: string;
-  about: string;
-}
-
-const copy: Record<Lang, Copy> = {
-  // TODO(Mentor): EN copy for /services — placeholder until delivered
-  // (web-presence.md wording rules: no claimed experience, no plural "clients", no "agency").
-  en: {
-    title: 'Services',
-    description: `Services by ${SITE.author} — websites and automations.`,
-    positioning:
-      'Websites and automations for independent professionals, creators and small businesses – built clearly, in your name, without agency overhead.',
-    offers: [
-      {
-        title: 'Website',
-        description:
-          'Portfolio or business-card website, up to 5 pages, including Impressum and privacy policy. Fixed price.',
-      },
-      {
-        title: 'Automation',
-        description:
-          'One workflow that saves you time: for example enquiries, bookings, newsletters or content distribution. Fixed price.',
-      },
-      {
-        title: 'Website care',
-        description: 'Updates, backups and small changes. Monthly.',
-      },
-    ],
-    pricing: 'Prices on request. Fixed price after a free 30-minute call.',
-    book: 'Book a 30-minute call',
-    emailLabel: 'Email',
-    aboutTitle: 'About me',
-    about:
-      'Since 2025 I build websites and automations – so far for my own projects, currently the first website for a client. You get full attention, direct contact and a fair entry price.',
-  },
-  de: {
-    title: 'Leistungen',
-    description: `Leistungen von ${SITE.author} — Websites und Automatisierungen.`,
-    positioning:
-      'Websites und Automatisierungen für Selbstständige, Creator und kleine Unternehmen – klar gebaut, in Ihrem Namen, ohne Agentur-Overhead.',
-    offers: [
-      {
-        title: 'Website',
-        description:
-          'Portfolio- oder Visitenkarten-Website, bis 5 Seiten, inklusive Impressum und Datenschutzerklärung. Festpreis.',
-      },
-      {
-        title: 'Automatisierung',
-        description:
-          'Ein Workflow, der Ihnen Zeit spart: zum Beispiel Anfragen, Buchungen, Newsletter oder Content-Verteilung. Festpreis.',
-      },
-      {
-        title: 'Website-Pflege',
-        description: 'Updates, Backups und kleine Änderungen. Monatlich.',
-      },
-    ],
-    pricing: 'Preise auf Anfrage. Festpreis nach einem kostenlosen 30-Minuten-Gespräch.',
-    book: '30-Minuten-Gespräch buchen',
-    emailLabel: 'E-Mail',
-    aboutTitle: 'Über mich',
-    about:
-      'Ich baue seit 2025 Websites und Automatisierungen – bisher für eigene Projekte, aktuell die erste Website für eine Kundin. Sie bekommen dafür volle Aufmerksamkeit, direkten Kontakt und einen fairen Einstiegspreis.',
-  },
-};
-
-const { lang } = Astro.props;
-const c = copy[lang];
+const { lang, copy } = Astro.props;
 const alternates = { en: '/services', de: '/de/services' };
+const bookClass =
+  'inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent-text focus-visible:outline-offset-2';
 ---
 
-<BaseLayout title={c.title} description={c.description} lang={lang} alternates={alternates}>
+<BaseLayout title={copy.title} description={copy.description} lang={lang} alternates={alternates}>
   <meta slot="head" name="robots" content="noindex, nofollow" />
 
-  <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">{c.title}</h1>
+  <!-- 1. Mini-hero: outreach lands here without seeing the home hero. -->
+  <Band tone="dark" id="offer">
+    <h1 class="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">{copy.hero.offer}</h1>
+    <p class="mt-6 max-w-prose text-base sm:text-lg">{copy.hero.expansion}</p>
+    <p class="mt-8">
+      <a href={BOOKING_URL} target="_blank" rel="noopener" class={bookClass}>{copy.hero.book}</a>
+    </p>
+  </Band>
 
-    <div class="mt-8 prose max-w-none">
-      <p>{c.positioning}</p>
-    </div>
-
-    <div class="mt-8 grid gap-4 sm:grid-cols-3">
-      {c.offers.map((offer) => (
-        <div class="border border-border rounded-lg p-5 card-shadow transition-all duration-150 hover:border-bg-2 hover:-translate-y-0.5" data-card>
-          <h2 class="text-lg font-semibold text-paper-0">{offer.title}</h2>
-          <p class="mt-2 text-paper-1">{offer.description}</p>
+  <!-- 2. Three cards, then the price line in a bordered box (no colour). -->
+  <Band tone="light" id="services">
+    <div class="grid gap-4 sm:grid-cols-3">
+      {copy.cards.map((card) => (
+        <div class="rounded-lg border border-border-light bg-surface-0 p-5">
+          <h2 class="text-lg font-semibold text-ink-0">{card.title}</h2>
+          <p class="mt-2 text-ink-1">{card.description}</p>
         </div>
       ))}
     </div>
+    <p class="mt-8 rounded-lg border border-border-light bg-surface-1 p-5 font-medium text-ink-0">
+      {copy.price}
+    </p>
+  </Band>
 
-    <div class="mt-8 prose max-w-none">
-      <p>{c.pricing}</p>
-      <p>
-        <a
-          href={BOOKING_URL}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white no-underline hover:bg-accent-hover transition-colors duration-150"
-        >
-          {c.book}
-        </a>
-      </p>
-      <p>{c.emailLabel}: <ObfuscatedEmail /></p>
+  <!-- 3. How a project runs (shared with Home). -->
+  <Process id="process" title={copy.process.title} steps={copy.process.steps} />
 
-      <h2>{c.aboutTitle}</h2>
-      <p>{c.about}</p>
+  <!-- 4. About block: the short bio stands in for a German /about. -->
+  <Band tone="light" id="about">
+    <h2 class="text-2xl font-semibold text-ink-0">{copy.about.title}</h2>
+    <p class="mt-3 max-w-prose text-ink-1">{copy.about.text}</p>
+  </Band>
+
+  <!-- 5. Contact strip: booking button, obfuscated email, reply line. -->
+  <Band tone="muted" id="contact">
+    <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+      <a href={BOOKING_URL} target="_blank" rel="noopener" class={bookClass}>{copy.contact.book}</a>
+      <ObfuscatedEmail />
     </div>
-  </div>
+    <p class="mt-4 text-ink-1">{copy.contact.reply}</p>
+  </Band>
 </BaseLayout>

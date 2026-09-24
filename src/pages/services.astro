@@ -1,5 +1,59 @@
 ---
+// EN /services. Copy lives here (ADR-0038); layout in components/pages/ServicesPage.astro.
+// Every string verbatim from web-presence.md "/services copy — T5 (settled)".
+// Wording rules: no claimed experience, no plural "clients", no "agency".
 import ServicesPage from '../components/pages/ServicesPage.astro';
+import type { ServicesCopy } from '../components/pages/ServicesPage.astro';
+import { t } from '../i18n/ui';
+
+const ui = t('en');
+
+const copy: ServicesCopy = {
+  title: ui.nav.services,
+  description: ui.offer,
+  hero: {
+    offer: ui.offer,
+    expansion:
+      "You tell me what you need; I build it and take care of the technical side. Impressum, privacy policy, search-engine basics and accessibility are built in from the start. Website and automation come from one person – you talk directly to the one who builds it. Everything runs in your name and belongs to you; if you'd rather not deal with it yourself, I'll look after it.",
+    book: ui.buttons.book,
+  },
+  cards: [
+    {
+      title: 'Website',
+      description:
+        'Portfolio or business-card site, a site with online booking, a landing page for one offer, or a blog you publish on yourself. You tell me what you want, I build it – legal pages included. Fixed price.',
+    },
+    {
+      title: 'Automation',
+      description:
+        'Your inbox sorted by topic, action and urgency, with summaries and reply drafts. One video turned into posts and captions for several platforms, scheduled. An assistant that confirms bookings, sends reminders and answers routine questions – for you, not a chatbot for your customers. Enquiries answered and quote drafts prepared. One workflow at a fixed price; more in the call.',
+    },
+    {
+      title: 'Maintenance & Support',
+      description:
+        'Updates and security, backups, small changes, and a check that your automations still run – with a short monthly note. If something breaks, I look at it within one working day. Monthly, cancel any time, no minimum term. Everything stays yours.',
+    },
+  ],
+  price: 'Prices on request – fixed price after a free 30-minute call and a short follow-up.',
+  process: {
+    title: 'How a project runs',
+    steps: [
+      "Free 30-minute call: what you need, what's realistic.",
+      'You work out what you want – with my questions and a short to-do list.',
+      "Fixed price, in writing, with what's included and what isn't.",
+      'Build, with a preview link and a written update every week.',
+      'Handover: everything in your name. Maintenance & Support optional.',
+    ],
+  },
+  about: {
+    title: 'About me',
+    text: "I've been building websites and automations since 2025 – so far for my own projects, currently the first website for a client. In return, you get full attention, direct contact and a fair entry price.",
+  },
+  contact: {
+    book: ui.buttons.book,
+    reply: 'I usually reply within one working day.',
+  },
+};
 ---
 
-<ServicesPage lang="en" />
+<ServicesPage lang="en" copy={copy} />
