@@ -10,6 +10,8 @@ const blog = defineCollection({
     excerpt: z.string(),
     tags: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)).min(1),
     published: z.boolean().default(false),
+    /** Kept in the repo, left out of every production build (content-filters.ts). */
+    draft: z.boolean().default(false),
     cover: z.string().optional(),
     math: z.boolean().default(false),
     mermaid: z.boolean().default(false),

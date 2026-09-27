@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { globSync } from 'glob';
@@ -11,6 +11,7 @@ interface PostMeta {
   excerpt: string;
   cover?: string;
   published?: boolean;
+  draft?: boolean;
 }
 
 const blogDir = join(process.cwd(), 'content', 'blog');
@@ -58,8 +59,8 @@ for (const file of files) {
   const content = readFileSync(fullPath, 'utf-8');
   const { data } = matter(content) as unknown as { data: PostMeta };
 
-  // Only generate for published posts without a manual cover (AC-2)
-  if (!data.published) continue;
+  // Only generate for published, non-draft posts without a manual cover (AC-2)
+  if (!data.published || data.draft) continue;
   if (data.cover) {
     skipped++;
     continue;
@@ -211,6 +212,12 @@ for (const file of files) {
   writeFileSync(outputFile, pngBuffer);
   newManifest[slug] = hash;
   generated++;
+}
+
+// Remove images of posts that are no longer published (drafted or deleted), so a stale
+// public/og/<slug>.png never reaches dist/.
+for (const slug of Object.keys(manifest)) {
+  if (!(slug in newManifest)) rmSync(join(outputDir, `${slug}.png`), { force: true });
 }
 
 // Write updated manifest

@@ -32,7 +32,9 @@ export default defineConfig({
       // Emits xhtml:link alternates for every /x ↔ /de/x pair.
       i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },
       // FDR-005 gate: /services stays out of the sitemap in both languages.
-      filter: (page) => !/\/(de\/)?services\/?$/.test(page),
+      // /tags/ 302s to /articles while no article is published (public/_redirects):
+      // drop this half of the filter together with those two redirect lines.
+      filter: (page) => !/\/(de\/)?services\/?$/.test(page) && !/\/tags\/?$/.test(page),
       // /privacy ↔ /de/datenschutz differ by name, so the integration cannot
       // pair them; inject the alternates so the sitemap matches the HTML hreflang.
       serialize: (item) => {

@@ -1,0 +1,211 @@
+---
+// /about and /de/about (R1, §3.1b). Copy is verbatim from web-presence.md
+// "/about page — settled 2026-09-27" — do not reword. Bands: gradient hero (headshot, name,
+// city) → white (what I do) → navy (the name) → off-white (interests) → navy (contact +
+// profiles) → charcoal footer. Headings centred; paragraphs and lists left-aligned in a
+// centred 608px column (the /work measure). The contact button is the page's one booking
+// button; the email sits on its own line above it, never beside it. No link to /services
+// until the FDR-005 gate opens.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Band from '../Band.astro';
+import HeroBand from '../HeroBand.astro';
+import ObfuscatedEmail from '../ObfuscatedEmail.astro';
+import headshot from '../../assets/about/headshot.webp';
+import { BOOKING_URL, LEGAL_NAME, SOCIAL_LINKS } from '../../lib/constants';
+import { t, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+type ProfileKey = 'linkedin' | 'github' | 'instagram' | 'x' | 'facebook' | 'threads';
+
+interface AboutCopy {
+  city: string;
+  whatIDo: { title: string; text: string; currently: string };
+  name: { title: string; text: string };
+  interests: { title: string; items: string[] };
+  contact: { title: string; reply: string };
+  /** Name + one line, in the settled order. */
+  profiles: { title: string; items: { key: ProfileKey; name: string; line: string }[] };
+}
+
+// URLs come from SOCIAL_LINKS only; a profile without one renders as plain text.
+const PROFILE_URLS: Record<ProfileKey, string | undefined> = {
+  linkedin: SOCIAL_LINKS.linkedin,
+  github: SOCIAL_LINKS.github,
+  instagram: undefined, // TODO(Luis): Instagram profile URL → SOCIAL_LINKS
+  x: SOCIAL_LINKS.twitter,
+  facebook: undefined, // TODO(Luis): Facebook profile URL → SOCIAL_LINKS
+  threads: undefined, // TODO(Luis): Threads profile URL → SOCIAL_LINKS
+};
+
+const copy: Record<Lang, AboutCopy> = {
+  en: {
+    city: 'Frankfurt am Main',
+    whatIDo: {
+      title: 'What I do',
+      text: "I build websites and automations for independent professionals, small businesses and creators – as one person, with AI tooling from day one. Self-taught: freeCodeCamp and The Odin Project got me started in 2025; since January 2026 I've been building for real – this site, the automation stack behind it, and currently my first client website. No degree, no team behind me: you talk to the person who builds it.",
+      currently: 'Currently: the first client website, and round two of this site.',
+    },
+    name: {
+      title: 'The name',
+      text: 'Neurogenesis is the birth of new neurons – the brain rebuilding itself as it learns. Neuro also stands for neural networks, the technology behind the AI tools I build with; artificial and biological learning have more in common than it seems. Genesis is creation. Together: learning and building, with AI.',
+    },
+    interests: {
+      title: 'Interests',
+      items: [
+        'Neuroscience, psychology, philosophy',
+        'Languages – German and English natively, French, Italian, learning Japanese',
+        'Music – I sing, accompanying myself on piano and guitar',
+        'Running (5 km a day) and calisthenics',
+        'AI tooling and automation – how one person does what used to take a team',
+      ],
+    },
+    contact: {
+      title: 'Contact',
+      reply: 'I usually reply within one working day.',
+    },
+    profiles: {
+      title: 'Profiles',
+      items: [
+        { key: 'linkedin', name: 'LinkedIn', line: 'professional profile' },
+        { key: 'github', name: 'GitHub', line: 'code and configs' },
+        { key: 'instagram', name: 'Instagram', line: 'the occasional photo' },
+        { key: 'x', name: 'X', line: 'what I read and who I follow' },
+        { key: 'facebook', name: 'Facebook', line: "if that's where you are" },
+        { key: 'threads', name: 'Threads', line: 'the text side of Instagram' },
+      ],
+    },
+  },
+  de: {
+    city: 'Frankfurt am Main',
+    whatIDo: {
+      title: 'Was ich mache',
+      text: 'Ich baue Websites und Automatisierungen für Selbstständige, kleine Unternehmen und Creator – allein, mit KI-Werkzeugen vom ersten Tag an. Autodidakt: freeCodeCamp und The Odin Project waren 2025 der Einstieg; seit Januar 2026 baue ich richtig – diese Website, die Automatisierungen dahinter und aktuell die erste Website für einen Kunden. Kein Abschluss, kein Team im Hintergrund: Sie sprechen mit dem, der es baut.',
+      currently: 'Aktuell: die erste Kunden-Website und Runde zwei dieser Seite.',
+    },
+    name: {
+      title: 'Der Name',
+      text: 'Neurogenese ist die Entstehung neuer Nervenzellen – das Gehirn baut sich beim Lernen um. Neuro steht auch für neuronale Netze, die Technik hinter den KI-Werkzeugen, mit denen ich baue; künstliches und biologisches Lernen haben mehr gemeinsam, als es scheint. Genesis ist Schöpfung. Zusammen: lernen und bauen, mit KI.',
+    },
+    interests: {
+      title: 'Interessen',
+      items: [
+        'Neurowissenschaft, Psychologie, Philosophie',
+        'Sprachen – Deutsch und Englisch als Muttersprachen, Französisch, Italienisch, dabei Japanisch zu lernen',
+        'Musik – ich singe und begleite mich selbst am Klavier und an der Gitarre',
+        'Laufen (täglich 5 km) und Calisthenics',
+        'KI-Werkzeuge und Automatisierung – wie eine Person schafft, was früher ein Team brauchte',
+      ],
+    },
+    contact: {
+      title: 'Kontakt',
+      reply: 'Antwort in der Regel innerhalb von 1 Werktag.',
+    },
+    profiles: {
+      title: 'Profile',
+      items: [
+        { key: 'linkedin', name: 'LinkedIn', line: 'berufliches Profil' },
+        { key: 'github', name: 'GitHub', line: 'Code und Konfigurationen' },
+        { key: 'instagram', name: 'Instagram', line: 'gelegentlich ein Foto' },
+        { key: 'x', name: 'X', line: 'was ich lese und wem ich folge' },
+        { key: 'facebook', name: 'Facebook', line: 'falls Sie dort unterwegs sind' },
+        { key: 'threads', name: 'Threads', line: 'die Textseite von Instagram' },
+      ],
+    },
+  },
+};
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const ui = t(lang);
+const alternates = { en: '/about', de: '/de/about' };
+
+// Meta description = first sentence of "What I do", so it cannot drift from the page.
+const description = c.whatIDo.text.slice(0, c.whatIDo.text.indexOf('. ') + 1);
+
+const headingClass = 'text-2xl font-semibold sm:text-3xl';
+const columnClass = 'mx-auto mt-8 max-w-[38rem] text-left leading-relaxed';
+---
+
+<BaseLayout title={ui.nav.about} description={description} lang={lang} alternates={alternates}>
+  <!-- 1. Hero: the home gradient band. Headshot 160px square, no rounding. -->
+  <HeroBand>
+    <Image
+      src={headshot}
+      alt="Luis Gordon"
+      width={160}
+      height={160}
+      densities={[1, 2]}
+      loading="eager"
+      class="size-40"
+    />
+    <h1 class="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">{LEGAL_NAME}</h1>
+    <!-- paper-0, not paper-1: on short viewports this line reaches the grey end of the fade. -->
+    <p class="mt-2 text-lg">{c.city}</p>
+  </HeroBand>
+
+  <!-- 2. What I do (white). The "Currently:" line is its own paragraph. -->
+  <Band tone="white" id="what-i-do">
+    <h2 class={headingClass}>{c.whatIDo.title}</h2>
+    <div class:list={[columnClass, 'text-ink-1']}>
+      <p>{c.whatIDo.text}</p>
+      <p class="mt-4">{c.whatIDo.currently}</p>
+    </div>
+  </Band>
+
+  <!-- 3. The name (navy). -->
+  <Band tone="navy" id="name">
+    <h2 class={headingClass}>{c.name.title}</h2>
+    <div class={columnClass}>
+      <p>{c.name.text}</p>
+    </div>
+  </Band>
+
+  <!-- 4. Interests (off-white). -->
+  <Band tone="offwhite" id="interests">
+    <h2 class={headingClass}>{c.interests.title}</h2>
+    <ul class:list={[columnClass, 'list-disc space-y-2 pl-5 text-ink-1']}>
+      {c.interests.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </Band>
+
+  <!-- 5. Contact + profiles (navy). Contact stacked and centred: email link, booking button,
+       reply line. Profile names link out (accent-text on navy); the lines stay plain. -->
+  <Band tone="navy" id="contact">
+    <h2 class={headingClass}>{c.contact.title}</h2>
+    <p class="mt-6"><ObfuscatedEmail /></p>
+    <p class="mt-6">
+      <a
+        href={BOOKING_URL}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent-text focus-visible:outline-offset-2"
+      >
+        {ui.buttons.book}
+      </a>
+    </p>
+    <p class="mt-4">{c.contact.reply}</p>
+
+    <h2 id="profiles" class:list={[headingClass, 'mt-16 sm:mt-20']}>{c.profiles.title}</h2>
+    <ul class:list={[columnClass, 'list-disc space-y-2 pl-5']}>
+      {c.profiles.items.map((profile) => {
+        const href = PROFILE_URLS[profile.key];
+        return (
+          <li>
+            {href ? (
+              <a href={href} target="_blank" rel="noopener noreferrer" class="text-accent-text hover:underline">
+                {profile.name}
+              </a>
+            ) : (
+              profile.name
+            )}
+            {' – '}{profile.line}
+          </li>
+        );
+      })}
+    </ul>
+  </Band>
+</BaseLayout>

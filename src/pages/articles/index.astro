@@ -1,45 +1,59 @@
 ---
 // /articles (T7, §3.1b): navy intro (heading, lead, search) → off-white list of white cards →
 // charcoal footer. Articles are EN-only (ADR-0038). Search is mounted here and on posts only.
+// While nothing is published (R1: every post is a draft) the page is the navy heading → an
+// off-white note → the shared NewsletterBand; lead, search and list return with the first post.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../../components/Band.astro';
+import NewsletterBand from '../../components/NewsletterBand.astro';
 import PostCard from '../../components/PostCard.astro';
 import Pagination from '../../components/Pagination.astro';
 import SearchButton from '../../components/SearchButton.astro';
 import SearchModal from '../../components/SearchModal.astro';
 import { getVisiblePosts } from '../../lib/content-filters';
+import { NEWSLETTER_COPY } from '../../i18n/t5-copy';
 
 const POSTS_PER_PAGE = 10;
 
 const allPosts = await getVisiblePosts();
 const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
 const posts = allPosts.slice(0, POSTS_PER_PAGE);
+const empty = posts.length === 0;
 ---
 
 <BaseLayout title="Articles" description="All articles on neurogenesis.dev" fillMain>
   <Band tone="navy" id="articles">
     <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Articles</h1>
-    <p class="mx-auto mt-3 max-w-prose text-paper-1">
-      Thoughts on software engineering, science, and building in public.
-    </p>
-    <div class="mt-6 flex justify-center"><SearchButton /></div>
+    {!empty && (
+      <>
+        <p class="mx-auto mt-3 max-w-prose text-paper-1">
+          Thoughts on software engineering, science, and building in public.
+        </p>
+        <div class="mt-6 flex justify-center"><SearchButton /></div>
+      </>
+    )}
   </Band>
 
-  <Band tone="offwhite" id="list" class="flex-1">
-    <div class="mx-auto max-w-[42rem] text-left">
-      {posts.length > 0 ? (
+  {empty ? (
+    <>
+      <Band tone="offwhite" id="list" class="flex-1">
+        <p class="text-lg text-ink-1">First articles coming soon.</p>
+      </Band>
+      <NewsletterBand lang="en" copy={NEWSLETTER_COPY} />
+    </>
+  ) : (
+    <Band tone="offwhite" id="list" class="flex-1">
+      <div class="mx-auto max-w-[42rem] text-left">
         <div class="space-y-4">
           {posts.map((post) => (
             <PostCard post={post} tone="light" />
           ))}
         </div>
-      ) : (
-        <p class="text-ink-1 italic">No posts yet. Check back soon.</p>
-      )}
 
-      <Pagination currentPage={1} totalPages={totalPages} basePath="/articles" />
-    </div>
-  </Band>
+        <Pagination currentPage={1} totalPages={totalPages} basePath="/articles" />
+      </div>
+    </Band>
+  )}
 
-  <SearchModal />
+  {!empty && <SearchModal />}
 </BaseLayout>

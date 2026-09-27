@@ -6,7 +6,8 @@ import { getCollection } from 'astro:content';
  *
  * Rules:
  * - In DEV mode, all posts are visible (matches existing draft preview behavior).
- * - In production: `published` must be true AND (`publishDate` must be absent or <= now).
+ * - In production: `draft` must be false AND `published` must be true AND
+ *   (`publishDate` must be absent or <= now).
  *
  * @param post - A blog collection entry
  * @returns true if the post should appear in listings
@@ -14,6 +15,7 @@ import { getCollection } from 'astro:content';
 export function isPostVisible(post: CollectionEntry<'blog'>): boolean {
   if (import.meta.env.DEV) return true;
 
+  if (post.data.draft) return false;
   if (!post.data.published) return false;
   if (!post.data.publishDate) return true;
 

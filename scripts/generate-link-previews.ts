@@ -21,7 +21,7 @@ for (const file of files) {
   const content = readFileSync(fullPath, 'utf-8');
   const { data } = matter(content);
 
-  if (!data.published || !data.title) continue;
+  if (!data.published || data.draft || !data.title) continue;
 
   // Derive slug from path to match Astro content collection IDs
   const slug = file.replace(/\.mdx$/, '');

@@ -1,0 +1,16 @@
+---
+// HeroBand — the first-screen band shared by Home and About (§3.1b: shared bands have one
+// source). Black→grey gradient (hero-fade in global.css, per references/linear-hero-1280.png).
+// H = 100svh − header (3.75rem) − 5rem so the next band peeks in. Content centred.
+interface Props {
+  id?: string;
+}
+
+const { id } = Astro.props;
+---
+
+<section id={id} class="w-full hero-fade text-paper-0">
+  <div class="site-container flex min-h-[calc(100svh-8.75rem)] flex-col items-center pt-[calc((100svh-8.75rem)*0.34)] sm:pt-[calc((100svh-8.75rem)*0.28)] pb-16 text-center">
+    <slot />
+  </div>
+</section>

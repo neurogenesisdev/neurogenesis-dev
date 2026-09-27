@@ -15,10 +15,7 @@ const PAIRS = {
 // EN files/dirs without a DE version (trailing slash = whole directory).
 const EN_ONLY = [
   '404.astro',
-  'changelog.astro',
   'newsletter.astro',
-  'now.astro',
-  'uses.astro',
   'rss.xml.ts',
   'articles/',
   'tags/',

@@ -6,3 +6,12 @@
 /projects /work 301
 /projects/* /work 301
 /datenschutz /de/datenschutz 301
+/now /about 301
+/uses /about 301
+/changelog /about 301
+/articles/building-in-public /articles 301
+/articles/hello-world /articles 301
+/articles/structured-ai-workflow-01-foundation /articles 301
+/articles/telegram-notifications-claude-code /articles 301
+/tags /articles 302
+/tags/* /articles 302
