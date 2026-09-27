@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-updated: 2026-09-25
+updated: 2026-09-27
 ---
 
 ## Präambel
@@ -9,7 +9,7 @@ Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, we
 
 Die verwendeten Begriffe sind nicht geschlechtsspezifisch.
 
-Stand: 25. September 2026
+Stand: 27. September 2026
 
 ## Verantwortlicher
 
@@ -174,6 +174,7 @@ Wir verarbeiten die Daten der Nutzer, um ihnen unsere Online-Dienste zur Verfüg
 * **Erhebung von Zugriffsdaten und Logfiles:** Der Zugriff auf unser Onlineangebot wird in Form von sogenannten "Server-Logfiles" protokolliert. Zu den Serverlogfiles können die Adresse und der Name der abgerufenen Webseiten und Dateien, Datum und Uhrzeit des Abrufs, übertragene Datenmengen, Meldung über erfolgreichen Abruf, Browsertyp nebst Version, das Betriebssystem des Nutzers, Referrer URL (die zuvor besuchte Seite) und im Regelfall IP-Adressen und der anfragende Provider gehören. Die Serverlogfiles können zum einen zu Sicherheitszwecken eingesetzt werden, z. B. um eine Überlastung der Server zu vermeiden (insbesondere im Fall von missbräuchlichen Angriffen, sogenannten DDoS-Attacken), und zum anderen, um die Auslastung der Server und ihre Stabilität sicherzustellen; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO). Löschung von Daten: Logfile-Informationen werden für die Dauer von maximal 30 Tagen gespeichert und danach gelöscht oder anonymisiert. Daten, deren weitere Aufbewahrung zu Beweiszwecken erforderlich ist, sind bis zur endgültigen Klärung des jeweiligen Vorfalls von der Löschung ausgenommen.
 * **Content-Delivery-Network:** Wir setzen ein "Content-Delivery-Network" (CDN) ein. Ein CDN ist ein Dienst, mit dessen Hilfe Inhalte eines Onlineangebotes, insbesondere große Mediendateien, wie Grafiken oder Programm-Skripte, mit Hilfe regional verteilter und über das Internet verbundener Server schneller und sicherer ausgeliefert werden können; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
 * **Cloudflare:** Hosting (Cloudflare Pages), Content-Delivery-Network und Sicherheitsdienste; Dienstanbieter: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA; Website: https://www.cloudflare.com; Datenschutzerklärung: https://www.cloudflare.com/privacypolicy/; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF).
+* **Cloudflare Turnstile:** Schutz des Kontaktformulars vor Spam und Missbrauch; Cloudflare verarbeitet dazu technische Daten und Nutzungsdaten des Browsers (z. B. IP-Adresse, Geräte- und Browserinformationen), um Menschen von Bots zu unterscheiden; Dienstanbieter: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA; Website: https://www.cloudflare.com; Datenschutzerklärung: https://www.cloudflare.com/privacypolicy/; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF). <!-- hand-written, no generator module (2026-09-27); provider fields copied from the Cloudflare entry above -->
 
 ## Einsatz von Cookies
 
@@ -208,7 +209,7 @@ Wir nutzen Blogs oder vergleichbare Mittel der Onlinekommunikation und Publikati
 
 ## Kontakt- und Anfrageverwaltung
 
-Bei der Kontaktaufnahme mit uns (z. B. per Post, E-Mail, Telefon oder via soziale Medien) sowie im Rahmen bestehender Nutzer- und Geschäftsbeziehungen werden die Angaben der anfragenden Personen verarbeitet, soweit dies zur Beantwortung der Kontaktanfragen und etwaiger angefragter Maßnahmen erforderlich ist.
+Bei der Kontaktaufnahme mit uns (z. B. per Post, Kontaktformular, E-Mail, Telefon oder via soziale Medien) sowie im Rahmen bestehender Nutzer- und Geschäftsbeziehungen werden die Angaben der anfragenden Personen verarbeitet, soweit dies zur Beantwortung der Kontaktanfragen und etwaiger angefragter Maßnahmen erforderlich ist.
 
 * **Verarbeitete Datenarten:** Kontaktdaten (z. B. Post- und E-Mail-Adressen oder Telefonnummern); Inhaltsdaten (z. B. textliche oder bildliche Nachrichten und Beiträge sowie die sie betreffenden Informationen, wie z. B. Angaben zur Autorenschaft oder Zeitpunkt der Erstellung). Meta-, Kommunikations- und Verfahrensdaten (z. B. IP-Adressen, Zeitangaben, Identifikationsnummern, beteiligte Personen).
 * **Betroffene Personen:** Kommunikationspartner.
@@ -218,9 +219,10 @@ Bei der Kontaktaufnahme mit uns (z. B. per Post, E-Mail, Telefon oder via sozial
 
 **Weitere Hinweise zu Verarbeitungsprozessen, Verfahren und Diensten:**
 
+* **Kontaktformular:** Bei Kontaktaufnahme über unser Kontaktformular, per E-Mail oder anderen Kommunikationswegen, verarbeiten wir die uns übermittelten personenbezogenen Daten zur Beantwortung und Bearbeitung des jeweiligen Anliegens. Dies umfasst in der Regel Angaben wie Name, Kontaktinformationen und gegebenenfalls weitere Informationen, die uns mitgeteilt werden und zur angemessenen Bearbeitung erforderlich sind. Wir nutzen diese Daten ausschließlich für den angegebenen Zweck der Kontaktaufnahme und Kommunikation.
 * **Kontakt per E-Mail:** Bei Kontaktaufnahme per E-Mail oder anderen Kommunikationswegen verarbeiten wir die uns übermittelten personenbezogenen Daten zur Beantwortung und Bearbeitung des jeweiligen Anliegens. Dies umfasst in der Regel Angaben wie Name, Kontaktinformationen und gegebenenfalls weitere Informationen, die uns mitgeteilt werden und zur angemessenen Bearbeitung erforderlich sind. Wir nutzen diese Daten ausschließlich für den angegebenen Zweck der Kontaktaufnahme und Kommunikation; Rechtsgrundlagen: Vertragserfüllung und vorvertragliche Anfragen (Art. 6 Abs. 1 S. 1 lit. b) DSGVO), Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
 * **Google Gmail:** E-Mail-Postfach zur Bearbeitung von Anfragen; Dienstanbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; Website: https://workspace.google.com; Datenschutzerklärung: https://policies.google.com/privacy; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF).
-* **Brevo:** Versand ausgehender E-Mails von luiswg@neurogenesis.dev über einen SMTP-Relay-Dienst (Gmail „Senden als“); verarbeitet werden Absender- und Empfängeradressen, Kopfzeilen, Inhalte und Zustellprotokolle ausgehender E-Mails; Dienstanbieter: Brevo GmbH, Köpenicker Str. 126, 10179 Berlin, Deutschland; Website: https://www.brevo.com; Datenschutzerklärung: https://www.brevo.com/de/legal/privacypolicy/; Auftragsverarbeitungsvertrag: Mit dem Dienstanbieter abgeschlossen (Brevo DPA); Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO) – zuverlässige, authentifizierte Zustellung; Verarbeitung in der EU, kein Drittlandtransfer.
+* **Brevo:** Versand ausgehender E-Mails von luiswg@neurogenesis.dev über einen SMTP-Relay-Dienst (Gmail „Senden als“) sowie Zustellung der über das Kontaktformular gesendeten Nachrichten (Name, E-Mail-Adresse, Nachricht) an luiswg@neurogenesis.dev; die Website selbst speichert diese Angaben nicht; verarbeitet werden Absender- und Empfängeradressen, Kopfzeilen, Inhalte und Zustellprotokolle ausgehender E-Mails; Dienstanbieter: Brevo GmbH, Köpenicker Str. 126, 10179 Berlin, Deutschland; Website: https://www.brevo.com; Datenschutzerklärung: https://www.brevo.com/de/legal/privacypolicy/; Auftragsverarbeitungsvertrag: Mit dem Dienstanbieter abgeschlossen (Brevo DPA); Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO) – zuverlässige, authentifizierte Zustellung; Verarbeitung in der EU, kein Drittlandtransfer.
 * **Cloudflare Email Routing:** Weiterleitung eingehender E-Mails an das Postfach; Dienstanbieter: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA; Website: https://www.cloudflare.com; Datenschutzerklärung: https://www.cloudflare.com/privacypolicy/; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF).
 
 ## Newsletter und elektronische Benachrichtigungen
