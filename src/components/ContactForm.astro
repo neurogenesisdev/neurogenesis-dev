@@ -49,8 +49,8 @@ const fieldClass =
        Inline and classic, so it is defined before that deferred script runs. -->
   <script is:inline>
     window.renderContactTurnstile = function () {
-      var box = document.querySelector('[data-turnstile]');
-      var form = box && box.closest('form');
+      const box = document.querySelector('[data-turnstile]');
+      const form = box && box.closest('form');
       if (!box || !form || !window.turnstile) return;
       window.turnstile.render(box, {
         sitekey: box.dataset.sitekey,
