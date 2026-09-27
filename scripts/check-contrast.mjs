@@ -44,7 +44,8 @@ const pairs = [
   // Callout tints on the white reading band (Callout.astro: accent/10, amber-400/10 over surface-0), ink body text.
   ['ink-1', '#e9f1fd', 4.5, 'callout note'],
   ['ink-1', '#fef9e9', 4.5, 'callout warning'],
-  // About hero (HeroBand): name and city can sit anywhere on the fade, so gate its grey end.
+  // About hero (HeroBand height="content"): headings and body text run down the whole fade,
+  // so gate its grey end. paper-1 (the city line) stays at the top, on bg-0 (pair above).
   ['paper-0', 'bg-3'],
   ['paper-0', 'charcoal'],
   ['paper-1', 'charcoal'],

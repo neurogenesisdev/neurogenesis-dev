@@ -52,6 +52,9 @@ export const SOCIAL_LINKS = {
   github: 'https://github.com/neurogenesisdev',
   twitter: 'https://x.com/neurogenesisdev',
   linkedin: 'https://www.linkedin.com/in/neurogenesisdev/',
+  instagram: 'https://www.instagram.com/neurogenesisdev/',
+  facebook: 'https://www.facebook.com/neurogenesisdev/',
+  threads: 'https://www.threads.com/@neurogenesisdev',
 } as const;
 
 export const CONTACT_EMAIL = 'luiswg@neurogenesis.dev';
