@@ -18,39 +18,45 @@ for (const [, name, hex] of css.matchAll(
   tokens[name] ??= hex;
 }
 
-// [foreground, background, threshold?, label?] — token names or literal hex
-// accent-text (#6CA8FF) is dark-band-only: on surface-0/surface-1 it lands near 2.2:1.
-// Links on light/muted bands use ink-0 + underline instead (ObfuscatedEmail tone="light",
-// About link on Home). Do not add an accent-text-on-surface pair expecting it to pass.
+// [foreground, background, threshold?, label?] — token names or literal hex.
+// One entry for every text/band pair the design system uses (site-design-system.md §2–§5).
+// There is no accent text on any band: links take the band's text colour + underline.
 const pairs = [
-  ['accent-text', 'bg-0'],
-  ['accent-text', 'bg-1'],
+  // Intro band: text runs down the whole fade, so both ends are gated. Only paper-0 is
+  // used on it; paper-1 would fail on the grey end.
+  ['paper-0', 'band-intro-from'],
+  ['paper-0', 'band-intro-to'],
+  // Content band (off-white): headings and links ink-0, body and meta ink-1.
+  ['ink-0', 'band-content'],
+  ['ink-1', 'band-content'],
+  // Reading band (white). ink-2 only as input placeholder and disabled pagination.
+  ['ink-0', 'band-reading'],
+  ['ink-1', 'band-reading'],
+  ['ink-2', 'band-reading', 4.5, 'placeholder'],
+  // Cards and inputs on the content band are surface-0.
+  ['ink-0', 'surface-0'],
+  ['ink-1', 'surface-0'],
+  // Footer band: paper-0 headings and left column, paper-1 links and fine print.
+  ['paper-0', 'band-footer'],
+  ['paper-1', 'band-footer'],
+  // Accent button on every band: white label on the fill, at rest and on hover.
   ['#ffffff', 'accent'],
   ['#ffffff', 'accent-hover'],
-  ['ink-1', 'surface-0'],
+  // The button and the wordmark against what they sit on (non-text / logotype, 3:1).
+  ['accent', 'bg-0', 3.0, 'wordmark on header'],
+  ['accent', 'band-content', 3.0, 'button on content'],
+  ['accent', 'band-reading', 3.0, 'button on reading'],
+  ['accent', 'band-intro-from', 3.0, 'button on intro'],
+  // Header and mobile menu (bg-0): nav paper-1, active paper-0, separator paper-2.
+  ['paper-0', 'bg-0'],
   ['paper-1', 'bg-0'],
   ['paper-2', 'bg-0', 3.0, 'secondary'],
-  // Visual reset bands (Band.astro): navy / off-white / white / grey, charcoal footer.
-  ['paper-0', 'navy'],
-  ['paper-1', 'navy'], // meta text / leads on navy intros (Work, articles, posts, legal)
-  ['paper-0', 'navy-1'],
-  ['accent-text', 'navy'],
-  ['ink-0', 'offwhite'],
-  ['ink-1', 'offwhite'],
-  ['ink-0', 'grey'],
-  ['ink-1', 'grey'],
-  ['ink-0', 'surface-0'],
-  ['ink-2', 'surface-0'], // figcaption on the white band only; ink-2 fails on offwhite/grey
-  // Callout tints on the white reading band (Callout.astro: accent/10, amber-400/10 over surface-0), ink body text.
-  ['ink-1', '#e9f1fd', 4.5, 'callout note'],
-  ['ink-1', '#fef9e9', 4.5, 'callout warning'],
-  // About hero (HeroBand height="content"): headings and body text run down the whole fade,
-  // so gate its grey end. paper-1 (the city line) stays at the top, on bg-0 (pair above).
-  ['paper-0', 'bg-3'],
-  ['paper-0', 'charcoal'],
-  ['paper-1', 'charcoal'],
-  // Header logo: accent text on bg-0. Logotype text is exempt from 1.4.3 (WCAG); gate at 3:1.
-  ['accent', 'bg-0', 3.0, 'logotype'],
+  // Code blocks and the search modal (bg-1) inside the light bands.
+  ['paper-0', 'bg-1'],
+  ['paper-1', 'bg-1'],
+  // Callout and inline code in articles: ink on the content off-white (same pairs as the
+  // content band above; listed so a token change cannot miss them).
+  ['ink-1', 'band-content', 4.5, 'callout'],
 ];
 
 function resolve(ref) {

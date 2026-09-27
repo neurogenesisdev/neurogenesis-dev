@@ -180,3 +180,11 @@ At `/session-end`, vault-manager reviews this file and prompts you to create ADR
 - The build rewrites `public/katex/katex.min.css` after a katex update; commit that change with the dependency bump, not with feature work.
 - `/services` gate (FDR-005) is open since R2 (2026-09-27): `SERVICES_LIVE = true` in `src/lib/constants.ts` puts Services in the header/footer nav and drops the noindex on `/services` and `/de/services`; the sitemap no longer filters them. Setting it back to `false` hides the link and restores noindex, but the sitemap filter in `astro.config.mjs` must then be re-added by hand.
 - `/work` was renamed to `/projects` in R2 (`/work*` 301s in `public/_redirects`); the page component is still `src/components/pages/Work.astro`.
+
+## Agent notes (2026-09-27, R3 sweep)
+- Design system: `~/dev/freelance-practice/business/site-design-system.md`. Every page is intro band → content band(s) → footer, built from the modules in `src/components/` (`Band`, `Intro`, `AboutIntro`, `Cards`, `Contact`, `Newsletter`, `List`, `Footer`). Pages compose modules and never restyle them.
+- Band tones are `intro | content | reading | footer` (`.band-*` in `global.css`). Navy, the light-grey band and `accent-text` are gone; the accent is for buttons, the header Contact link and the wordmark only. Links take the band's text colour + underline.
+- All page copy lives in `src/i18n/copy.ts` (typed, EN + DE); shell strings in `src/i18n/ui.ts`. Page files under `src/pages/` only pass `lang`. Legal body text stays where it was (`ImpressumPage.astro`, `privacy.astro`, `datenschutz.md`).
+- `npm run lint` now ends with `scripts/check-design.mjs`, which reads `dist/` — build first. It forbids "30-minute call" inside links and buttons only: the settled copy uses the phrase in running text.
+- `src/pages/de/404.astro` is moved to `dist/de/404.html` by the `de-404` hook in `astro.config.mjs` (Cloudflare Pages serves the nearest `404.html`).
+- The newsletter form needs `PUBLIC_CONVERTKIT_FORM_ID`; without it a local build renders the "coming soon" fallback. For screenshots: `PUBLIC_CONVERTKIT_FORM_ID=0000000 npx astro build`.

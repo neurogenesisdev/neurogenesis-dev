@@ -13,11 +13,12 @@ const PAIRS = {
 };
 
 // EN files/dirs without a DE version (trailing slash = whole directory).
+// /articles itself has a DE twin since R3; the articles and their list pages stay EN-only.
 const EN_ONLY = [
-  '404.astro',
-  'newsletter.astro',
   'rss.xml.ts',
-  'articles/',
+  'articles/[...slug].astro',
+  'articles/page/',
+  'articles/series/',
   'tags/',
 ];
 
