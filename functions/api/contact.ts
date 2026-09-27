@@ -42,7 +42,7 @@ export const FIELDS = {
 
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const BREVO_URL = 'https://api.brevo.com/v3/smtp/email';
-const SENDER = { name: 'neurogenesis.dev form', email: 'form@neurogenesis.dev' };
+const SENDER = { name: 'neurogenesis.dev contact-form', email: 'contact@neurogenesis.dev' };
 const RECIPIENT = 'luiswg@neurogenesis.dev';
 
 // One @, no whitespace, a dot in the domain. Deliverability is Brevo's job.
