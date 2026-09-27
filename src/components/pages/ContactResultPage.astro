@@ -1,0 +1,32 @@
+---
+// /contact/sent and /contact/error, both languages (site-design-system.md §7): where the
+// contact function redirects to. Intro band only, noindex, not in the sitemap
+// (astro.config.mjs). The H1 is the page title of /contact; the line is the outcome.
+// On the error page the address in the line is the obfuscated email link.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Intro from '../Intro.astro';
+import ObfuscatedEmail from '../ObfuscatedEmail.astro';
+import { c } from '../../i18n/copy';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  outcome: 'sent' | 'error';
+}
+
+const { lang, outcome } = Astro.props;
+const copy = c(lang).contact;
+const other = lang === 'en' ? `/de/contact/${outcome}` : `/contact/${outcome}`;
+const [beforeEmail, afterEmail] = copy.form.error.split('{email}');
+---
+
+<BaseLayout title={copy.title} description={copy.line} lang={lang} switchTo={other}>
+  <meta slot="head" name="robots" content="noindex" />
+  {outcome === 'sent' ? (
+    <Intro title={copy.title} line={copy.form.success} />
+  ) : (
+    <Intro title={copy.title}>
+      <Fragment slot="line">{beforeEmail}<ObfuscatedEmail />{afterEmail}</Fragment>
+    </Intro>
+  )}
+</BaseLayout>

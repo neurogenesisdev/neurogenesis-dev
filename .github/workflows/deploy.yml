@@ -46,6 +46,7 @@ jobs:
         run: npm run build
         env:
           PUBLIC_CONVERTKIT_FORM_ID: ${{ vars.PUBLIC_CONVERTKIT_FORM_ID }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
 
       - name: Deploy to production
         if: github.event_name == 'push'

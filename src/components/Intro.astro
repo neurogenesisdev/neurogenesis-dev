@@ -2,7 +2,8 @@
 // Intro — the first band of every page (design system §5): H1 plus exactly one line,
 // centred. `height="screen"` is the home page: the band fills the viewport under the
 // header (3.75rem). The default slot holds the optional button (home, /services); the
-// `meta` slot the date row of an article.
+// `meta` slot the date row of an article; the `line` slot replaces the `line` prop where
+// the line holds a link (/contact/error).
 import Band from './Band.astro';
 
 interface Props {
@@ -33,8 +34,10 @@ const titleClass =
       <slot name="meta" />
     </div>
   )}
-  {line && (
-    <p class:list={['max-w-[38rem] text-pretty', size === 'display' ? 'mt-5 text-lg sm:text-2xl' : 'mt-5 text-base sm:text-lg']}>{line}</p>
+  {(line || Astro.slots.has('line')) && (
+    <p class:list={['max-w-[38rem] text-pretty', size === 'display' ? 'mt-5 text-lg sm:text-2xl' : 'mt-5 text-base sm:text-lg']}>
+      {Astro.slots.has('line') ? <slot name="line" /> : line}
+    </p>
   )}
   {Astro.slots.has('default') && (
     <p class="mt-8"><slot /></p>

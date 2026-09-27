@@ -4,3 +4,14 @@
 # Revisit when/if scripts are migrated to external files or hashes.
 /*
   Content-Security-Policy: frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://platform.twitter.com https://cdn.jsdelivr.net
+
+# /contact and /de/contact carry the Cloudflare Turnstile widget (contact form):
+# the same policy plus challenges.cloudflare.com in frame-src and script-src.
+# Two CSP headers would both be enforced, so the site-wide one is detached first.
+/contact*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://platform.twitter.com https://cdn.jsdelivr.net
+
+/de/contact*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://platform.twitter.com https://cdn.jsdelivr.net

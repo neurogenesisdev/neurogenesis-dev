@@ -47,8 +47,9 @@ export default defineConfig({
       i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },
       // /services is in the sitemap since R2 (FDR-005 gate open, SERVICES_LIVE in constants.ts).
       // /tags/ 302s to /articles while no article is published (public/_redirects):
-      // drop the filter together with those two redirect lines.
-      filter: (page) => !/\/tags\/?$/.test(page),
+      // drop that half of the filter together with those two redirect lines.
+      // /contact/sent and /contact/error (EN + DE) are the form's redirect targets: noindex.
+      filter: (page) => !/\/tags\/?$/.test(page) && !/\/contact\/(sent|error)\/?$/.test(page),
       // /privacy ↔ /de/datenschutz differ by name, so the integration cannot
       // pair them; inject the alternates so the sitemap matches the HTML hreflang.
       serialize: (item) => {

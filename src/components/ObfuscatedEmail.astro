@@ -20,11 +20,11 @@ const domainParts = (domain ?? '').split('.');
 const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
 ---
 
+{/* No whitespace between the span and the script, none after it: the link can be followed
+    by punctuation (/contact/error). */}
 <span data-obfuscated-email data-user={user} data-domain={domain} data-label={label} data-link-class={linkClass}>
   <noscript>{fallback}</noscript>
-</span>
-
-<script>
+</span><script>
   // Astro bundles this as a deferred module: the DOM is parsed by the time it runs,
   // and it runs once per full page load (no client router), so no event hook is needed.
   const spans = document.querySelectorAll<HTMLElement>('[data-obfuscated-email]');

@@ -5,7 +5,8 @@
 // Exceptions, each marked where it occurs:
 //   - the Automation card is the short version from the visual reset (2026-09-24), which
 //     supersedes web-presence card 2;
-//   - the 404 strings are the design system's proposal (§6), pending Luis's approval;
+//   - the 404 strings and the contact-form error line are the design system's proposals
+//     (§6, §7), pending Luis's approval;
 //   - strings marked "carried over" predate the sweep and have no entry in web-presence.md.
 // `SiteCopy` is the contract: a key missing in one language fails `npm run check`.
 // Wording rules: no claimed experience, no plural "clients"/"Kunden", no "agency"/"Agentur", Sie.
@@ -45,12 +46,12 @@ export interface SiteCopy {
   newsletter: IntroCopy & {
     form: {
       heading: string;
-      /** Sentence before the privacy link; absent where web-presence.md has no string. */
-      privacyNote?: string;
+      /** Sentence before the privacy link. */
+      privacyNote: string;
       privacyLabel: string;
-      /** Shown after a submit. Absent in DE: the newsletter is English-only, the form falls back to EN. */
-      success?: string;
-      error?: string;
+      /** Shown after a submit. */
+      success: string;
+      error: string;
     };
   };
   about: {
@@ -72,8 +73,8 @@ export interface SiteCopy {
     line: string;
     /** /contact: text beside the booking button. */
     bookNote: string;
-    /** /contact form (task S2, design system §7). Not rendered yet. */
-    form: { name: string; email: string; message: string; send: string; success: string };
+    /** /contact form (design system §7). `error` holds `{email}` where the address goes. */
+    form: { name: string; email: string; message: string; send: string; success: string; error: string };
   };
   faq: IntroCopy & { items: QaCopy[] };
   legal: {
@@ -201,6 +202,8 @@ const en: SiteCopy = {
       message: 'Message',
       send: 'Send message',
       success: "Thanks, your message is in my inbox. I'll reply within one working day.",
+      // Proposed in design system §7, Luis to approve.
+      error: 'Something went wrong. Please email me directly at {email}.',
     },
   },
   faq: {
@@ -317,8 +320,11 @@ const de: SiteCopy = {
     line: 'Kein Rhythmus, kein Füllstoff: eine E-Mail, wenn ein Artikel erscheint oder sich hier etwas ändert. Nur auf Englisch.',
     form: {
       heading: 'Den nächsten Artikel per E-Mail',
-      // No DE strings for the privacy sentence and the submit messages in web-presence.md.
-      privacyLabel: 'Datenschutzerklärung', // carried over (/de/contact)
+      // Luis, 2026-09-27 (S2 prompt).
+      privacyNote: 'Ihre E-Mail wird bei Kit gespeichert.',
+      privacyLabel: 'Datenschutzerklärung',
+      success: 'Fast geschafft: Bitte bestätigen Sie Ihre Anmeldung über den Link in der E-Mail.',
+      error: 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.',
     },
   },
   about: {
@@ -365,6 +371,8 @@ const de: SiteCopy = {
       message: 'Nachricht',
       send: 'Nachricht senden',
       success: 'Danke, Ihre Nachricht ist angekommen. Ich antworte innerhalb von 1 Werktag.',
+      // Proposed in design system §7, Luis to approve.
+      error: 'Da ist etwas schiefgegangen. Bitte schreiben Sie mir direkt an {email}.',
     },
   },
   faq: {

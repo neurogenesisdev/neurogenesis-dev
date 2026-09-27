@@ -188,3 +188,10 @@ At `/session-end`, vault-manager reviews this file and prompts you to create ADR
 - `npm run lint` now ends with `scripts/check-design.mjs`, which reads `dist/` — build first. It forbids "30-minute call" inside links and buttons only: the settled copy uses the phrase in running text.
 - `src/pages/de/404.astro` is moved to `dist/de/404.html` by the `de-404` hook in `astro.config.mjs` (Cloudflare Pages serves the nearest `404.html`).
 - The newsletter form needs `PUBLIC_CONVERTKIT_FORM_ID`; without it a local build renders the "coming soon" fallback. For screenshots: `PUBLIC_CONVERTKIT_FORM_ID=0000000 npx astro build`.
+
+## Agent notes (2026-09-27, S2 contact form)
+- `/contact` posts to the Pages Function `functions/api/contact.ts` (honeypot → validation → Turnstile siteverify → Brevo) and is answered with a 303 to `/contact/sent` or `/contact/error` (`/de/contact/…`). Those four pages are noindex and filtered out of the sitemap in `astro.config.mjs`.
+- Secrets `BREVO_API_KEY` and `TURNSTILE_SECRET_KEY` are Cloudflare Pages secrets (production + preview), never in the repo. `PUBLIC_TURNSTILE_SITE_KEY` is a GitHub repository variable; unset, the build uses Cloudflare's always-pass test site key.
+- `wrangler pages deploy dist` compiles `./functions` from the working directory, so deploys must run from the repo root. Check: `npx wrangler pages functions build --outdir <tmp>`.
+- Local test: build, then `npx wrangler pages dev dist -b TURNSTILE_SECRET_KEY=<Cloudflare's always-pass test secret> -b BREVO_API_KEY=dummy` and `curl -X POST` to `/api/contact`; a dummy Brevo key ends in the error redirect. The function logs the failed stage and a status code only.
+- `public/_headers` allows `challenges.cloudflare.com` on `/contact*` and `/de/contact*` only: the rule detaches the site-wide CSP (`! Content-Security-Policy`) and sets its own, because two CSP headers would both be enforced.

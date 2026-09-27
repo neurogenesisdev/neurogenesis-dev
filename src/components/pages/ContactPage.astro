@@ -1,10 +1,11 @@
 ---
-// /contact, both languages (design system §6): intro → contact (reading): form, then
-// email + "Book a call" – free, 30 minutes.
-// The form is task S2 (design system §7) and goes into the marked slot below; its labels
-// and success line are already in i18n/copy.ts (contact.form).
+// /contact, both languages (design system §6, §7): intro → contact (reading): form, then
+// email + "Book a call" – free, 30 minutes. The form posts to functions/api/contact.ts.
+// The Turnstile script is loaded here and nowhere else; public/_headers allows
+// challenges.cloudflare.com on /contact only.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../Contact.astro';
+import ContactForm from '../ContactForm.astro';
 import Intro from '../Intro.astro';
 import { c } from '../../i18n/copy';
 import type { Lang } from '../../i18n/ui';
@@ -19,14 +20,11 @@ const alternates = { en: '/contact', de: '/de/contact' };
 ---
 
 <BaseLayout title={copy.title} description={copy.line} lang={lang} alternates={alternates}>
+  <script is:inline slot="head" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
   <Intro title={copy.title} line={copy.line} />
 
   <Contact lang={lang} note={copy.bookNote}>
-    <!-- ┌─ S2 FORM SLOT ────────────────────────────────────────────────────────────────┐
-         │ The contact form (design system §7) renders here, above the email and the     │
-         │ button, in this same white band. Replace the empty fragment with the form     │
-         │ component and give it `mb-10` so the email keeps its distance.                │
-         └───────────────────────────────────────────────────────────────────────────────┘ -->
-    <Fragment slot="form" />
+    <ContactForm slot="form" lang={lang} />
   </Contact>
 </BaseLayout>

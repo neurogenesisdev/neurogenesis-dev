@@ -72,6 +72,14 @@ export const SOCIAL_LINKS = {
 } as const;
 
 export const CONTACT_EMAIL = 'luiswg@neurogenesis.dev';
+/**
+ * Cloudflare Turnstile site key for the /contact widget, from the build variable
+ * PUBLIC_TURNSTILE_SITE_KEY (GitHub repository variable). Unset or empty → Cloudflare's
+ * always-pass test key, which only a test secret accepts: a build without the variable
+ * cannot send mail through the production function.
+ */
+export const TURNSTILE_SITE_KEY: string =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 export const BOOKING_URL = 'https://cal.com/luiswg-neurogenesis';
 export const LEGAL_NAME = 'Luis Gordon';
 export const LEGAL_ADDRESS = ['Am Poloplatz 8', '60528 Frankfurt am Main', 'Deutschland'] as const;
