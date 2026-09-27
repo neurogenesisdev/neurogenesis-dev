@@ -6,6 +6,10 @@
 /work /projects 301
 /work/* /projects 301
 /de/work /de/projects 301
+/de/work/ /de/projects/ 301
+/de/work/* /de/projects/ 301
+/projects/memogenesis /projects/ 301
+/projects/memogenesis/ /projects/ 301
 /datenschutz /de/datenschutz 301
 /now /about 301
 /uses /about 301

@@ -1,14 +1,18 @@
 ---
-// /about and /de/about (R1 copy, R2 layout experiment; §3.1b). Copy is verbatim from
-// web-presence.md "/about page — settled 2026-09-27" — do not reword. Bands: gradient hero
-// holding everything personal → navy (contact) → off-white (socials) → charcoal footer.
-// Hero, R2: one text column (max 720px, centred on the page). The headshot floats left
-// (96px below md, 200px from md; 24px right / 16px bottom margin, square corners) with name
-// and city beside it at its top. Section headings are centred across the full column, so each
-// one clears the float: name + city are shorter than the photo at every width, which means the
-// first heading always starts under the photo and the body text runs at full column width.
-// The contact button is the page's one booking button; the email sits on its own line above
-// it, never beside it.
+// /about and /de/about (R1, §3.1b; hero arrangement from wide screens added in R2). Copy is
+// verbatim from web-presence.md "/about page — settled 2026-09-27" — do not reword. Bands:
+// gradient hero holding everything personal (headshot beside name, city, what I do, the name,
+// interests) → navy (contact) → off-white (socials) → charcoal footer. The photo never stands
+// alone above the name. Three arrangements of the hero:
+//   below md    88px photo beside name + city, sections at full width underneath
+//   md to 74rem [240px photo | text column ≤ 608px], the pair centred as a whole
+//   from 74rem  the text column (608px) is centred on the page, on the same axis as the
+//               centred bands below; the photo sits in the margin to its left, 32px gap
+// 74rem, not lg: the photo needs 304 + 32 + 240 = 576px left of the page axis plus the 16px
+// gutter, i.e. a 1184px viewport; at 1024 it would leave the screen.
+// Section headings are centred in the text column at every width; body text and lists are
+// left-aligned. The contact button is the page's one booking button; the email sits on its
+// own line above it, never beside it.
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../Band.astro';
@@ -141,38 +145,44 @@ const sections = [
 ---
 
 <BaseLayout title={ui.nav.about} description={description} lang={lang} alternates={alternates}>
-  <!-- 1. Hero: the home gradient, as tall as its content. flow-root contains the float. -->
+  <!-- 1. Hero: the home gradient, as tall as its content. One grid, three arrangements (see
+       the header comment). From 74rem the grid is the text column alone and the photo is
+       taken out of it, anchored to the column's top-left corner. -->
   <HeroBand height="content">
-    <div class="mx-auto flow-root max-w-[45rem] leading-relaxed">
+    <div class="relative mx-auto grid max-w-[38rem] grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 md:max-w-[56rem] md:grid-cols-[15rem_minmax(0,1fr)] md:gap-x-12 min-[74rem]:max-w-[38rem] min-[74rem]:grid-cols-1">
       <Image
         src={headshot}
         alt="Luis Gordon"
-        width={200}
-        height={200}
-        widths={[96, 192, 200, 400]}
-        sizes="(min-width: 48rem) 200px, 96px"
+        width={240}
+        height={240}
+        widths={[88, 176, 240, 480]}
+        sizes="(min-width: 48rem) 240px, 88px"
         loading="eager"
-        class="float-left mb-4 mr-6 size-24 md:size-50"
+        class="size-22 self-start md:row-span-2 md:size-60 min-[74rem]:absolute min-[74rem]:right-full min-[74rem]:top-0 min-[74rem]:mr-8"
       />
-      <h1 class="text-2xl font-semibold leading-tight tracking-tight xs:text-3xl md:text-4xl">{LEGAL_NAME}</h1>
-      <p class="mt-1 text-base text-paper-1 xs:text-lg md:mt-2">{c.city}</p>
+      <div class="self-center md:self-start">
+        <h1 class="text-2xl font-semibold tracking-tight xs:text-3xl md:text-4xl">{LEGAL_NAME}</h1>
+        <p class="mt-1 text-base text-paper-1 xs:text-lg md:mt-2">{c.city}</p>
+      </div>
 
-      <section aria-labelledby={sections[0].id} class="clear-both pt-6">
-        <h2 id={sections[0].id} class={sectionHeadingClass}>{sections[0].title}</h2>
-        <p class="mt-3">{c.whatIDo.text}</p>
-        <!-- The "Currently:" line is its own paragraph. -->
-        <p class="mt-4">{c.whatIDo.currently}</p>
-      </section>
-      <section aria-labelledby={sections[1].id} class="clear-both pt-10">
-        <h2 id={sections[1].id} class={sectionHeadingClass}>{sections[1].title}</h2>
-        <p class="mt-3">{c.name.text}</p>
-      </section>
-      <section aria-labelledby={sections[2].id} class="clear-both pt-10">
-        <h2 id={sections[2].id} class={sectionHeadingClass}>{sections[2].title}</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5">
-          {c.interests.items.map((item) => <li>{item}</li>)}
-        </ul>
-      </section>
+      <div class="col-span-2 mt-10 space-y-10 leading-relaxed md:col-span-1 md:col-start-2 min-[74rem]:col-start-1">
+        <section aria-labelledby={sections[0].id}>
+          <h2 id={sections[0].id} class={sectionHeadingClass}>{sections[0].title}</h2>
+          <p class="mt-3">{c.whatIDo.text}</p>
+          <!-- The "Currently:" line is its own paragraph. -->
+          <p class="mt-4">{c.whatIDo.currently}</p>
+        </section>
+        <section aria-labelledby={sections[1].id}>
+          <h2 id={sections[1].id} class={sectionHeadingClass}>{sections[1].title}</h2>
+          <p class="mt-3">{c.name.text}</p>
+        </section>
+        <section aria-labelledby={sections[2].id}>
+          <h2 id={sections[2].id} class={sectionHeadingClass}>{sections[2].title}</h2>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            {c.interests.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
     </div>
   </HeroBand>
 
