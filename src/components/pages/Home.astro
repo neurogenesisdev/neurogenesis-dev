@@ -1,19 +1,18 @@
 ---
-// Home, both languages (design system §6): the summary page — every section is the short
-// form of another page plus a link there.
-//   intro (full height: name, offer line, button) → cards "What I offer" (content) →
-//   "Automation in action" (reading) → "Projects": two tiles (content) → contact (reading)
+// Home, both languages (design system v2 §6): the summary page — every section is the
+// short form of another page plus a link there.
+//   intro (name, offer line) → booking → cards "What I offer" (content) →
+//   "Automation in action" (reading) → "Projects": two tiles (content)
 // No newsletter, process or about here. Copy: i18n/copy.ts.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../Band.astro';
 import BandHeading from '../BandHeading.astro';
-import Button from '../Button.astro';
+import Booking from '../Booking.astro';
 import Cards from '../Cards.astro';
-import Contact from '../Contact.astro';
 import Intro from '../Intro.astro';
 import TextLink from '../TextLink.astro';
-import { BOOKING_URL, LEGAL_NAME, langRoot } from '../../lib/constants';
+import { LEGAL_NAME, langRoot } from '../../lib/constants';
 import { c } from '../../i18n/copy';
 import { t, type Lang } from '../../i18n/ui';
 
@@ -35,9 +34,9 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
 ---
 
 <BaseLayout description={`${LEGAL_NAME} – ${ui.offer}`} lang={lang} alternates={alternates}>
-  <Intro title={LEGAL_NAME} line={ui.offer} height="screen" size="display">
-    <Button href={BOOKING_URL} external>{ui.buttons.book}</Button>
-  </Intro>
+  <Intro title={LEGAL_NAME} line={ui.offer} />
+
+  <Booking lang={lang} />
 
   <Cards
     id="offer"
@@ -67,6 +66,4 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
     items={projects}
     link={{ label: copy.home.projects.link, href: `${root}projects` }}
   />
-
-  <Contact lang={lang} heading={copy.contact.title} reply={copy.contact.replyFree} />
 </BaseLayout>

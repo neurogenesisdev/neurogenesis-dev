@@ -1,12 +1,11 @@
 ---
-// /articles, both languages (design system §6): intro → newsletter (content).
-// Once an article is published, the list shares the content band with the form, above it
-// and separated by a hairline (one band: two content bands must not be adjacent). The
-// articles themselves are EN-only (ADR-0038); the DE page lists the same posts.
+// /articles, both languages (design system v2 §6): intro → article list (content), once
+// an article is published → newsletter (reading). The articles themselves are EN-only
+// (ADR-0038); the DE page lists the same posts.
 // The intro line ("first articles are in the works") needs new copy at that point.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleList from '../ArticleList.astro';
-import Divider from '../Divider.astro';
+import Band from '../Band.astro';
 import Intro from '../Intro.astro';
 import Newsletter from '../Newsletter.astro';
 import SearchModal from '../SearchModal.astro';
@@ -32,16 +31,13 @@ const posts = allPosts.slice(0, POSTS_PER_PAGE);
 <BaseLayout title={copy.title} description={copy.line} lang={lang} alternates={alternates}>
   <Intro title={copy.title} line={copy.line} />
 
-  <Newsletter lang={lang}>
-    {posts.length > 0 && (
-      <Fragment slot="before">
-        <div id="list">
-          <ArticleList posts={posts} search pagination={{ currentPage: 1, totalPages }} />
-        </div>
-        <Divider />
-      </Fragment>
-    )}
-  </Newsletter>
+  {posts.length > 0 && (
+    <Band tone="content" id="list">
+      <ArticleList posts={posts} search pagination={{ currentPage: 1, totalPages }} />
+    </Band>
+  )}
+
+  <Newsletter lang={lang} />
 
   {posts.length > 0 && <SearchModal />}
 </BaseLayout>

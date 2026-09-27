@@ -36,17 +36,20 @@ const pairs = [
   // Cards and inputs on the content band are surface-0.
   ['ink-0', 'surface-0'],
   ['ink-1', 'surface-0'],
-  // Footer band: paper-0 headings and left column, paper-1 links and fine print.
+  // Booking band (navy): heading paper-0, line paper-1 (muted), white button label.
+  ['paper-0', 'band-booking'],
+  ['paper-1', 'band-booking', 4.5, 'muted on navy'],
+  ['#ffffff', 'band-booking', 4.5, 'white on navy'],
+  // Footer band: paper-0 headings and left column, paper-1 links.
   ['paper-0', 'band-footer'],
   ['paper-1', 'band-footer'],
-  // Accent button on every band: white label on the fill, at rest and on hover.
+  // Accent button on every band: white label on the fill (one accent, no hover shade).
   ['#ffffff', 'accent'],
-  ['#ffffff', 'accent-hover'],
   // The button and the wordmark against what they sit on (non-text / logotype, 3:1).
   ['accent', 'bg-0', 3.0, 'wordmark on header'],
   ['accent', 'band-content', 3.0, 'button on content'],
   ['accent', 'band-reading', 3.0, 'button on reading'],
-  ['accent', 'band-intro-from', 3.0, 'button on intro'],
+  ['accent', 'band-booking', 3.0, 'button on booking'],
   // Header and mobile menu (bg-0): nav paper-1, active paper-0, separator paper-2.
   ['paper-0', 'bg-0'],
   ['paper-1', 'bg-0'],

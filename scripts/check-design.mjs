@@ -1,33 +1,54 @@
-// Design-system gate over the built site (site-design-system.md §8, point 2).
-// Reads every HTML page in dist/ and fails (exit 1) when a page breaks a band rule:
+// Design-system gate over the built site (site-design-system.md v2 §8, point 2).
+// Part 1 reads every HTML page in dist/ and fails (exit 1) when a page breaks a rule:
 //   1. the first band is the intro band, the last one the footer;
 //   2. no two adjacent bands share a band class;
-//   3. every contact section sits on band-reading;
-//   4. at most two accent buttons per page (inside <main>; the header's Contact
-//      button-link is site chrome and not counted);
-//   5. no retired token or string anywhere in dist/ (HTML, CSS, JS).
+//   3. the booking band sits on /, /services and /contact (EN + DE), once, and nowhere
+//      else; it holds the Booking module and nothing else does;
+//   4. at most two buttons per page (inside <main>; the header's Contact button-link is
+//      site chrome and not counted);
+//   5. no retired token or string anywhere in dist/ (HTML, CSS, JS), no "30-minute"
+//      inside a link or button.
+// Part 2 opens every page in headless Chromium and compares computed colours: wordmark
+// border, wordmark text, header Contact and every button must all render the accent.
 // Bands are the elements Band.astro renders: <section|footer class="band band-<tone>">.
 // Run after a build; `npm run lint` expects dist/ to be current.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+// The browser is the system Chromium, driven over the DevTools protocol with Node's own
+// WebSocket: no dependency. CHROME_BIN overrides the binary.
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { delimiter, extname, join, normalize, relative, sep } from 'node:path';
 
 const DIST = join(process.cwd(), 'dist');
-const TONES = ['intro', 'content', 'reading', 'footer'];
-const MAX_ACCENT_BUTTONS = 2;
+const TONES = ['intro', 'content', 'reading', 'booking', 'footer'];
+const MAX_BUTTONS = 2;
+// Paths in dist/ that carry the booking band.
+const BOOKING_PAGES = new Set([
+  'index.html',
+  'de/index.html',
+  'services/index.html',
+  'de/services/index.html',
+  'contact/index.html',
+  'de/contact/index.html',
+]);
+// What the header Contact button rendered on 2026-09-27: the reference for the accent
+// (design system v2 §2). Changing --color-accent means changing this line too.
+const ACCENT = 'rgb(31, 111, 235)';
 
-// Retired by the R3 sweep. Matched case-insensitively in every text file of dist/.
+// Retired by the R3 sweep and by v2. Matched case-insensitively in every text file of dist/.
 const FORBIDDEN = [
-  '#16263B',
   'accent-text',
+  'accent-hover',
   'Folgt in Kürze',
   'Stay in the loop',
   'Book a 30-minute call',
   '30-Minuten-Erstgespräch',
 ];
-// The design system lists "30-minute call", meaning the old button label. The settled copy
-// keeps the phrase in running text (price line, process step 1, FAQ 1), so it is forbidden
-// where a label lives: inside links and buttons.
-const FORBIDDEN_IN_ACTIONS = ['30-minute call'];
+// The old button label. The settled copy keeps "30-minute call" in running text (price
+// line, process step 1, FAQ 1), so the phrase is forbidden where a label lives: inside
+// links and buttons. Lower-cased, it also matches the German "30-Minuten-…".
+const FORBIDDEN_IN_ACTIONS = ['30-minute'];
 
 // Pagefind's own UI and index are third-party output, not pages of the site.
 const SKIP_DIRS = new Set(['pagefind']);
@@ -65,7 +86,7 @@ function bands(html) {
   return found;
 }
 
-function checkPage(html) {
+function checkPage(html, path) {
   const errors = [];
   const list = bands(html);
 
@@ -90,16 +111,25 @@ function checkPage(html) {
     }
   });
 
-  for (const [tag] of html.matchAll(/<[a-z][^>]*\bdata-module="contact"[^>]*>/g)) {
-    if (!classTokens(tag).includes('band-reading')) errors.push('contact section is not on band-reading');
+  const booking = list.filter((b) => b.tone === 'booking');
+  const expected = BOOKING_PAGES.has(path) ? 1 : 0;
+  if (booking.length !== expected) {
+    errors.push(`${booking.length} booking band(s), expected ${expected} on this route`);
+  }
+  if (booking.some((b) => !b.tag.includes('data-module="booking"'))) {
+    errors.push('a booking band without the Booking module');
+  }
+  for (const [tag] of html.matchAll(/<[a-z][^>]*\bdata-module="booking"[^>]*>/g)) {
+    if (!classTokens(tag).includes('band-booking')) errors.push('Booking module is not on band-booking');
   }
 
   const main = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1] ?? '';
-  const buttons = [...main.matchAll(/<(?:a|button)\b[^>]*>/g)].filter(([tag]) =>
-    classTokens(tag).includes('bg-accent')
-  ).length;
-  if (buttons > MAX_ACCENT_BUTTONS) {
-    errors.push(`${buttons} accent buttons, at most ${MAX_ACCENT_BUTTONS} allowed`);
+  const buttons = [...main.matchAll(/<(?:a|button)\b[^>]*>/g)].filter(([tag]) => {
+    const tokens = classTokens(tag);
+    return tokens.includes('btn') || tokens.includes('bg-accent');
+  }).length;
+  if (buttons > MAX_BUTTONS) {
+    errors.push(`${buttons} buttons, at most ${MAX_BUTTONS} allowed`);
   }
 
   for (const [, inner] of html.matchAll(/<(?:a|button)\b[^>]*>([\s\S]*?)<\/(?:a|button)>/g)) {
@@ -118,9 +148,14 @@ const files = walk(DIST);
 const pages = files.filter((f) => f.endsWith('.html'));
 let failed = 0;
 
+if (pages.length === 0) {
+  console.error('check-design: no HTML pages in dist/');
+  process.exit(1);
+}
+
 for (const file of pages) {
   const html = readFileSync(file, 'utf-8');
-  const errors = checkPage(html);
+  const errors = checkPage(html, rel(file));
   const order = bands(html).map((b) => b.tone).join(' → ');
   if (errors.length > 0) {
     failed += errors.length;
@@ -141,12 +176,183 @@ for (const file of files.filter((f) => TEXT_FILE.test(f))) {
   }
 }
 
-if (pages.length === 0) {
-  console.error('check-design: no HTML pages in dist/');
-  process.exit(1);
+// ── Part 2: computed colours in the browser ─────────────────────────────────
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+};
+
+function findBrowser() {
+  const names = ['chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable'];
+  const candidates = [
+    process.env.CHROME_BIN,
+    ...names.flatMap((name) => (process.env.PATH ?? '').split(delimiter).map((dir) => join(dir, name))),
+  ];
+  return candidates.find((path) => path && existsSync(path));
 }
+
+/** Serves dist/ on a free local port. */
+function serve() {
+  const server = createServer((req, res) => {
+    const path = normalize(decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
+    let file = join(DIST, path);
+    if (!file.startsWith(DIST)) file = DIST;
+    if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+    if (!existsSync(file)) {
+      res.writeHead(404).end();
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': MIME[extname(file)] ?? 'application/octet-stream' });
+    res.end(readFileSync(file));
+  });
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Starts headless Chromium and resolves with its DevTools port. */
+async function launch(binary, profile) {
+  const child = spawn(
+    binary,
+    [
+      '--headless=new',
+      '--no-sandbox',
+      '--disable-gpu',
+      '--disable-dev-shm-usage',
+      '--remote-debugging-port=0',
+      `--user-data-dir=${profile}`,
+      'about:blank',
+    ],
+    { stdio: 'ignore' }
+  );
+  const portFile = join(profile, 'DevToolsActivePort');
+  for (let i = 0; i < 100; i++) {
+    if (existsSync(portFile)) {
+      const port = Number(readFileSync(portFile, 'utf-8').split('\n')[0]);
+      if (port > 0) return { child, port };
+    }
+    if (child.exitCode !== null) break;
+    await sleep(100);
+  }
+  child.kill();
+  throw new Error(`${binary} did not open a DevTools port`);
+}
+
+/** One tab, driven over the DevTools protocol. */
+async function openTab(port) {
+  const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+  const socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    socket.onopen = resolve;
+    socket.onerror = () => reject(new Error('DevTools socket failed'));
+  });
+  let id = 0;
+  const pending = new Map();
+  const listeners = new Map();
+  socket.onmessage = ({ data }) => {
+    const message = JSON.parse(data);
+    if (message.id) pending.get(message.id)?.(message);
+    else listeners.get(message.method)?.(message.params);
+  };
+  const send = (method, params = {}) =>
+    new Promise((resolve) => {
+      pending.set(++id, resolve);
+      socket.send(JSON.stringify({ id, method, params }));
+    });
+  const once = (method, ms) =>
+    Promise.race([new Promise((resolve) => listeners.set(method, resolve)), sleep(ms)]);
+  return { send, once, close: () => socket.close() };
+}
+
+// Runs in the page. Hidden elements count too: their colour is what shows once they do.
+const READ_COLOURS = `(() => {
+  const found = [];
+  const add = (what, element, property) =>
+    found.push({ what, value: element ? getComputedStyle(element)[property] : 'missing' });
+  const mark = document.querySelector('header [data-wordmark]');
+  add('wordmark text', mark, 'color');
+  for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+    add('wordmark border ' + side.toLowerCase(), mark, 'border' + side + 'Color');
+  }
+  add('header Contact', document.querySelector('header a.btn'), 'backgroundColor');
+  document.querySelectorAll('main .btn, main .bg-accent').forEach((button) => {
+    add('button "' + button.textContent.trim() + '"', button, 'backgroundColor');
+  });
+  return JSON.stringify(found);
+})()`;
+
+async function checkColours() {
+  const binary = findBrowser();
+  if (!binary) {
+    console.error('FAIL  colour check: no Chromium found (chromium, google-chrome or CHROME_BIN)');
+    return 1;
+  }
+  const profile = mkdtempSync(join(tmpdir(), 'check-design-'));
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let browser;
+  let problems = 0;
+  try {
+    browser = await launch(binary, profile);
+    const tab = await openTab(browser.port);
+    await tab.send('Page.enable');
+    await tab.send('Network.enable');
+    // Only dist/ is under test: third-party scripts (Turnstile on /contact) stay out.
+    await tab.send('Network.setBlockedURLs', { urls: ['https://*'] });
+    await tab.send('Emulation.setDeviceMetricsOverride', {
+      width: 1280,
+      height: 800,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+
+    for (const file of pages) {
+      const loaded = tab.once('Page.loadEventFired', 10_000);
+      await tab.send('Page.navigate', { url: `${origin}/${rel(file)}` });
+      await loaded;
+      const reply = await tab.send('Runtime.evaluate', { expression: READ_COLOURS, returnByValue: true });
+      const found = JSON.parse(reply.result?.result?.value ?? '[]');
+      const wrong = found.filter((entry) => entry.value !== ACCENT);
+      if (found.length === 0 || wrong.length > 0) {
+        problems += Math.max(wrong.length, 1);
+        console.error(`FAIL  ${rel(file)}  colours`);
+        if (found.length === 0) console.error('        nothing to read: the page did not load');
+        for (const entry of wrong) console.error(`        ${entry.what}: ${entry.value}, expected ${ACCENT}`);
+      } else {
+        const buttons = found.length - 6;
+        console.log(
+          `PASS  ${rel(file)}  ${ACCENT}: wordmark text, wordmark border, header Contact, ${buttons} button(s)`
+        );
+      }
+    }
+    tab.close();
+  } catch (error) {
+    problems++;
+    console.error(`FAIL  colour check: ${error.message}`);
+  } finally {
+    browser?.child.kill();
+    server.close();
+    await sleep(200);
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+  return problems;
+}
+
+failed += await checkColours();
+
 if (failed > 0) {
   console.error(`Design check: ${failed} problem(s) in ${pages.length} page(s)`);
   process.exit(1);
 }
-console.log(`Design check: ${pages.length} pages pass`);
+console.log(`Design check: ${pages.length} pages pass, one accent (${ACCENT})`);

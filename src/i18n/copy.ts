@@ -1,8 +1,10 @@
 // Page and module copy, EN + DE (design system §1.4: copy has one source).
 // Every string is verbatim from freelance-practice/business/web-presence.md:
 //   "Design rules + copy for the site-wide sweep (2026-09-27)", "/services copy — T5" and
-//   "/about page — settled 2026-09-27". Never reword to fit a layout or a check.
+//   "/about page — settled 2026-09-27", or from site-design-system.md v2 §5 (booking band,
+//   "What I do" heading). Never reword to fit a layout or a check.
 // Exceptions, each marked where it occurs:
+//   - the booking heading is the design system's proposal (v2 §5), pending Luis's approval;
 //   - the Automation card is the short version from the visual reset (2026-09-24), which
 //     supersedes web-presence card 2;
 //   - the 404 strings and the contact-form error line are the design system's proposals
@@ -41,6 +43,8 @@ export interface SiteCopy {
     price: string;
     process: { title: string; steps: string[] };
   };
+  /** The navy band on home, /services and /contact: identical everywhere. */
+  booking: { title: string; line: string };
   projects: IntroCopy & { empty: string };
   articles: IntroCopy;
   newsletter: IntroCopy & {
@@ -56,6 +60,7 @@ export interface SiteCopy {
   };
   about: {
     city: string;
+    whatIDoTitle: string;
     whatIDo: string;
     currently: string;
     name: { title: string; text: string };
@@ -63,16 +68,10 @@ export interface SiteCopy {
     socials: { title: string; items: { key: SocialKey; name: string; line: string }[] };
   };
   contact: {
-    /** Module heading (home, /services, /about). */
+    /** /contact H1. */
     title: string;
-    /** Reply line on home and /services. */
-    replyFree: string;
-    /** Reply line on /about. */
-    reply: string;
     /** /contact intro line. */
     line: string;
-    /** /contact: text beside the booking button. */
-    bookNote: string;
     /** /contact form (design system §7). `error` holds `{email}` where the address goes. */
     form: { name: string; email: string; message: string; send: string; success: string; error: string };
   };
@@ -137,6 +136,11 @@ const en: SiteCopy = {
       ],
     },
   },
+  booking: {
+    // Proposed in design system v2 §5, Luis to approve.
+    title: 'Have a project in mind?',
+    line: 'Free, 30 minutes. I usually reply within one working day.',
+  },
   projects: {
     title: 'Projects',
     line: 'Own projects so far. Client work follows after launch, with permission.',
@@ -160,6 +164,7 @@ const en: SiteCopy = {
   },
   about: {
     city: 'Frankfurt am Main',
+    whatIDoTitle: 'What I do',
     whatIDo:
       "I build websites and automations for independent professionals, small businesses and creators – as one person, with AI tooling from day one. Self-taught: freeCodeCamp and The Odin Project got me started in 2025; since January 2026 I've been building for real – this site, the automation stack behind it, and currently my first client website. No degree, no team behind me: you talk to the person who builds it.",
     currently: 'Currently: the first client website, and round two of this site.',
@@ -192,10 +197,7 @@ const en: SiteCopy = {
   },
   contact: {
     title: 'Contact',
-    replyFree: 'Free, 30 minutes. I usually reply within one working day.',
-    reply: 'I usually reply within one working day.',
     line: 'A question, a project, or just a hello – write to me or book a call. I usually reply within one working day.',
-    bookNote: '– free, 30 minutes',
     form: {
       name: 'Name',
       email: 'Email',
@@ -306,6 +308,11 @@ const de: SiteCopy = {
       ],
     },
   },
+  booking: {
+    // Proposed in design system v2 §5, Luis to approve.
+    title: 'Sie haben ein Projekt im Kopf?',
+    line: 'Kostenlos, 30 Minuten. Antwort in der Regel innerhalb von 1 Werktag.',
+  },
   projects: {
     title: 'Projekte',
     line: 'Bisher eigene Projekte. Kundenarbeiten folgen nach dem Launch, mit Erlaubnis.',
@@ -329,6 +336,7 @@ const de: SiteCopy = {
   },
   about: {
     city: 'Frankfurt am Main',
+    whatIDoTitle: 'Was ich mache',
     whatIDo:
       'Ich baue Websites und Automatisierungen für Selbstständige, kleine Unternehmen und Creator – allein, mit KI-Werkzeugen vom ersten Tag an. Autodidakt: freeCodeCamp und The Odin Project waren 2025 der Einstieg; seit Januar 2026 baue ich richtig – diese Website, die Automatisierungen dahinter und aktuell die erste Website für einen Kunden. Kein Abschluss, kein Team im Hintergrund: Sie sprechen mit dem, der es baut.',
     currently: 'Aktuell: die erste Kunden-Website und Runde zwei dieser Seite.',
@@ -361,10 +369,7 @@ const de: SiteCopy = {
   },
   contact: {
     title: 'Kontakt',
-    replyFree: 'Kostenlos, 30 Minuten. Antwort in der Regel innerhalb von 1 Werktag.',
-    reply: 'Antwort in der Regel innerhalb von 1 Werktag.',
     line: 'Eine Frage, ein Projekt oder einfach ein Hallo – schreiben Sie mir oder buchen Sie ein Gespräch. Antwort in der Regel innerhalb von 1 Werktag.',
-    bookNote: '– kostenlos, 30 Minuten',
     form: {
       name: 'Name',
       email: 'E-Mail',

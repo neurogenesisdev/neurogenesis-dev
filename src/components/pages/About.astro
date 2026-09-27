@@ -1,16 +1,14 @@
 ---
 // /about, both languages (design system §6):
-//   intro, about variant (headshot, name, city, "What I do" + "Currently") →
-//   "The name" + "Interests" (content) → contact + "Socials" (reading)
-// Section headings sit on the left edge of the centred 608px column (§3); "Socials" opens a
-// block of the reading band and is centred like the contact heading above it.
+//   intro, about variant (headshot, name, city, H2 "What I do" + "Currently") →
+//   "The name" + "Interests" (content) → "Socials" (reading). No booking, no contact.
+// Section headings sit on the left edge of the centred 608px column (§3); "Socials" opens
+// its band and is centred.
 // Copy: i18n/copy.ts, verbatim from web-presence.md — do not reword.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutIntro from '../AboutIntro.astro';
 import Band from '../Band.astro';
 import BandHeading from '../BandHeading.astro';
-import Contact from '../Contact.astro';
-import Divider from '../Divider.astro';
 import TextLink from '../TextLink.astro';
 import { LEGAL_NAME, SOCIAL_LINKS } from '../../lib/constants';
 import { c, type SocialKey } from '../../i18n/copy';
@@ -31,8 +29,7 @@ const SOCIAL_URLS: Record<SocialKey, string> = {
 };
 
 const { lang } = Astro.props;
-const copy = c(lang);
-const about = copy.about;
+const about = c(lang).about;
 const alternates = { en: '/about', de: '/de/about' };
 
 // Meta description = first sentence of "What I do", so it cannot drift from the page.
@@ -42,7 +39,12 @@ const columnHeadingClass = 'text-xl font-semibold tracking-tight sm:text-2xl';
 ---
 
 <BaseLayout title={t(lang).nav.about} description={description} lang={lang} alternates={alternates}>
-  <AboutIntro name={LEGAL_NAME} city={about.city} paragraphs={[about.whatIDo, about.currently]} />
+  <AboutIntro
+    name={LEGAL_NAME}
+    city={about.city}
+    heading={about.whatIDoTitle}
+    paragraphs={[about.whatIDo, about.currently]}
+  />
 
   <Band tone="content" id="name">
     <div class="mx-auto max-w-[38rem] space-y-12 leading-relaxed">
@@ -59,20 +61,17 @@ const columnHeadingClass = 'text-xl font-semibold tracking-tight sm:text-2xl';
     </div>
   </Band>
 
-  <Contact lang={lang} heading={copy.contact.title} reply={copy.contact.reply}>
-    <Divider />
-    <!-- Socials: "Name – line", names link out. The list is as wide as its longest line
-         and centred under the heading; items left-aligned. -->
-    <div id="socials">
-      <BandHeading>{about.socials.title}</BandHeading>
-      <ul class="mx-auto mt-8 w-fit max-w-[38rem] list-disc space-y-2 pl-5 leading-relaxed text-ink-1">
-        {about.socials.items.map((social) => (
-          <li>
-            <span class="text-ink-0"><TextLink href={SOCIAL_URLS[social.key]} external>{social.name}</TextLink></span>
-            {' – '}{social.line}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </Contact>
+  <!-- Socials: "Name – line", names link out. The list is as wide as its longest line
+       and centred under the heading; items left-aligned. -->
+  <Band tone="reading" id="socials">
+    <BandHeading>{about.socials.title}</BandHeading>
+    <ul class="mx-auto mt-8 w-fit max-w-[38rem] list-disc space-y-2 pl-5 leading-relaxed text-ink-1">
+      {about.socials.items.map((social) => (
+        <li>
+          <span class="text-ink-0"><TextLink href={SOCIAL_URLS[social.key]} external>{social.name}</TextLink></span>
+          {' – '}{social.line}
+        </li>
+      ))}
+    </ul>
+  </Band>
 </BaseLayout>

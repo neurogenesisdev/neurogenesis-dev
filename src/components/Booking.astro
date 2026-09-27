@@ -1,0 +1,26 @@
+---
+// Booking — the navy band (design system v2 §5): centred H2 → one line → "Book a call".
+// The same heading and line on home, /services and /contact; no email in it. The only
+// module on band-booking, and check-design.mjs allows that band on those routes only.
+import Band from './Band.astro';
+import BandHeading from './BandHeading.astro';
+import Button from './Button.astro';
+import { BOOKING_URL } from '../lib/constants';
+import { c } from '../i18n/copy';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = c(lang).booking;
+---
+
+<Band tone="booking" id="booking" module="booking">
+  <div class="text-center">
+    <BandHeading>{copy.title}</BandHeading>
+    <p class="mx-auto mt-3 max-w-[38rem] text-pretty text-paper-1">{copy.line}</p>
+    <p class="mt-8"><Button href={BOOKING_URL} external>{t(lang).buttons.book}</Button></p>
+  </div>
+</Band>

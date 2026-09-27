@@ -1,7 +1,8 @@
 ---
 // Header — site shell top bar (site/t2, visual reset).
 // Left: the boxed NEUROGENESIS DEV logo only (references/huberman-logo.png: square-cornered
-// rectangle, 2px accent border, accent uppercase text, wide tracking, generous padding).
+// rectangle, 3px accent border, accent uppercase text, wide tracking, the same padding on all
+// four sides — design system v2 §5).
 // Right: primary nav (Services · Projects · Articles · Newsletter · About), Contact as the
 // accent button-link, and the EN/DE LangSwitch (design system §4). Five links plus the logo need the bar from
 // lg; below lg the links live in the MobileMenu, Contact stays in the bar at every width.
@@ -31,10 +32,11 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
 <header class="sticky top-0 z-50 border-b border-border bg-bg-0">
   <nav class="site-container flex items-center justify-between gap-2 py-3 sm:gap-4">
     <!-- Logo link: min-h-11 keeps a 44px tap height. The box is the logo (no rounding).
-         Tracking adds a trailing space after the last letter, so the right padding is
-         reduced by one tracking unit to keep the text optically centred in the box. -->
+         Padding is the same on all four sides. Tracking adds a trailing space after the
+         last letter, so the right padding is reduced by one tracking unit: the gap between
+         text and border then measures the same left and right. -->
     <a href={home} class="flex min-h-11 min-w-0 items-center" aria-label="Neurogenesis Dev — home">
-      <span class="whitespace-nowrap border-2 border-accent py-1.5 pl-2.5 pr-[calc(0.625rem-0.2em)] text-[0.625rem] font-semibold uppercase leading-none tracking-[0.2em] text-accent xs:py-2 xs:pl-4 xs:pr-[calc(1rem-0.3em)] xs:text-xs xs:tracking-[0.3em] md:py-2.5 md:pl-5 md:pr-[calc(1.25rem-0.3em)] md:text-sm">
+      <span data-wordmark class="whitespace-nowrap border-[2.5px] border-accent py-1.5 pl-1.5 pr-[calc(0.375rem-0.2em)] text-[0.625rem] font-semibold uppercase leading-none tracking-[0.2em] text-accent xs:border-[3px] xs:py-2 xs:pl-2 xs:pr-[calc(0.5rem-0.3em)] xs:text-xs xs:tracking-[0.3em] md:py-2.5 md:pl-2.5 md:pr-[calc(0.625rem-0.3em)] md:text-sm">
         Neurogenesis Dev
       </span>
     </a>
@@ -60,7 +62,7 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
            ::after extends the tap area to 44px without enlarging the button. -->
       <a
         href={contact.href}
-        class="relative inline-flex items-center rounded-md bg-accent px-2.5 py-1.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150 after:absolute after:inset-x-0 after:-inset-y-1.5 sm:px-3.5"
+        class="btn relative px-2.5 py-1.5 text-sm after:absolute after:inset-x-0 after:-inset-y-1.5 sm:px-3.5"
       >
         {contact.label}
       </a>

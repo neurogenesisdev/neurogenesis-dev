@@ -1,15 +1,13 @@
 ---
-// /projects, both languages (design system §6): intro → project list (content).
+// /projects, both languages (design system v2 §6): intro → project list (content).
 // Entries come from content/projects/ (published only), newest first. Copy: i18n/copy.ts.
+// The date column shows the year: the entries carry no date range.
 // (The file keeps its R1 name; the route was /work until R2.)
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../Band.astro';
 import Intro from '../Intro.astro';
-import List from '../List.astro';
-import ListEntry from '../ListEntry.astro';
-import TagList from '../TagList.astro';
-import TextLink from '../TextLink.astro';
+import ProjectList, { type ProjectRow } from '../ProjectList.astro';
 import { c } from '../../i18n/copy';
 import type { Lang } from '../../i18n/ui';
 
@@ -21,9 +19,20 @@ const { lang } = Astro.props;
 const copy = c(lang).projects;
 const alternates = { en: '/projects', de: '/de/projects' };
 
-const projects = (await getCollection('projects', ({ data }) => data.published)).sort(
-  (a, b) => b.data.year - a.data.year || a.data.order - b.data.order
-);
+const projects: ProjectRow[] = (await getCollection('projects', ({ data }) => data.published))
+  .sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order)
+  .map(({ data }) => ({
+    date: String(data.year),
+    title: data.title[lang],
+    summary: data.summary[lang],
+    tags: data.tags,
+    href: data.links[0]?.href,
+    media: data.media && {
+      src: data.media.src,
+      alt: data.media.alt[lang],
+      caption: data.media.caption?.[lang],
+    },
+  }));
 ---
 
 <BaseLayout title={copy.title} description={copy.line} lang={lang} alternates={alternates}>
@@ -34,36 +43,6 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
       <p class="text-center text-ink-1">{copy.empty}</p>
     </Band>
   ) : (
-    <List id="projects" ordered>
-      {projects.map(({ data }) => {
-        const [primary, ...rest] = data.links;
-        return (
-          <ListEntry title={data.title[lang]} href={primary?.href} meta={String(data.year)}>
-            <p class="text-sm">{data.role[lang]}</p>
-            <p class="mt-2">{data.summary[lang]}</p>
-            {rest.length > 0 && (
-              <ul class="mt-2 flex flex-wrap gap-x-4 text-sm text-ink-0">
-                {rest.map((link) => (
-                  <li><TextLink href={link.href} external>{link.label}</TextLink></li>
-                ))}
-              </ul>
-            )}
-            <div class="mt-4">
-              <TagList tags={data.tags} />
-            </div>
-            {data.media && (
-              <figure class="mt-4">
-                <div class="aspect-video overflow-hidden rounded-lg bg-bg-1">
-                  <img src={data.media.src} alt={data.media.alt[lang]} width="1280" height="720" loading="lazy" class="size-full object-cover" />
-                </div>
-                {data.media.caption && (
-                  <figcaption class="mt-2 text-sm">{data.media.caption[lang]}</figcaption>
-                )}
-              </figure>
-            )}
-          </ListEntry>
-        );
-      })}
-    </List>
+    <ProjectList id="projects" items={projects} />
   )}
 </BaseLayout>

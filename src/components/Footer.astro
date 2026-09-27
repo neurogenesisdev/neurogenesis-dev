@@ -1,27 +1,19 @@
 ---
-// Footer — band-footer, Huberman layout (references/huberman-footer.png, design system §5):
-// left column, bold and larger: Services · Projects · Articles · About → vertical divider →
-// right: two columns with small bold headings, Contact (Contact · FAQ · Book a call · Email)
-// and Updates (Newsletter · Articles), and under them, still in the right area, the fine
-// print Impressum · Privacy. Then a full-width divider, copyright left, six social icons
-// right. Below md everything stacks and the left column's divider turns horizontal.
+// Footer — band-footer, Huberman layout (references/huberman-footer.png, design system v2 §5):
+// left column, bold and larger: Services · Projects · Articles · About, in a column wide
+// enough to leave generous space before the vertical divider → right: three columns with
+// small bold headings, Updates (Newsletter · Articles) · Contact (Contact · FAQ) · Legal
+// (Impressum · Privacy). No booking link, no email, no fine print. Then a full-width
+// divider, copyright left, six social icons right. Below md everything stacks and the left
+// column's divider turns horizontal.
 // paper-0 headings and left column, paper-1 links (paper-2 fails 3:1 on the footer band —
-// check-contrast.mjs). No accent here: "Book a call" is a text link.
+// check-contrast.mjs). No accent here.
 import Band from './Band.astro';
-import ObfuscatedEmail from './ObfuscatedEmail.astro';
-import { SITE, SOCIAL_LINKS, FOOTER_PAGES, CONTACT_LINK, BOOKING_URL, langRoot } from '../lib/constants';
+import { SITE, SOCIAL_LINKS, FOOTER_PAGES, CONTACT_LINK, langRoot, type NavLink } from '../lib/constants';
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
-}
-
-interface FooterLink {
-  label: string;
-  href?: string;
-  external?: boolean;
-  /** Rendered through ObfuscatedEmail. */
-  email?: boolean;
 }
 
 const { lang = 'en' } = Astro.props;
@@ -35,16 +27,7 @@ const legal = lang === 'de'
 
 const pages = FOOTER_PAGES(lang);
 
-const columns: { heading: string; links: FooterLink[] }[] = [
-  {
-    heading: strings.nav.contact,
-    links: [
-      CONTACT_LINK(lang),
-      { label: strings.footer.faq, href: `${root}faq` },
-      { label: strings.buttons.book, href: BOOKING_URL, external: true },
-      { label: strings.footer.email, email: true },
-    ],
-  },
+const columns: { heading: string; links: NavLink[] }[] = [
   {
     heading: strings.footer.updates,
     links: [
@@ -52,11 +35,17 @@ const columns: { heading: string; links: FooterLink[] }[] = [
       { label: strings.nav.articles, href: `${root}articles` },
     ],
   },
-];
-
-const finePrint = [
-  { label: strings.footer.impressum, href: legal.impressum },
-  { label: strings.footer.privacy, href: legal.privacy },
+  {
+    heading: strings.nav.contact,
+    links: [CONTACT_LINK(lang), { label: strings.footer.faq, href: `${root}faq` }],
+  },
+  {
+    heading: strings.footer.legal,
+    links: [
+      { label: strings.footer.impressum, href: legal.impressum },
+      { label: strings.footer.privacy, href: legal.privacy },
+    ],
+  },
 ];
 
 const linkClass = 'hover:text-paper-0 transition-colors duration-150';
@@ -98,8 +87,8 @@ const socials: { key: keyof typeof SOCIAL_LINKS; label: string; path: string }[]
 ---
 
 <Band tone="footer" as="footer" containerClass="py-12 sm:py-14">
-  <div class="grid gap-y-10 md:grid-cols-[auto_1fr] md:gap-x-16">
-    <ul class="flex flex-col gap-3 border-b border-hairline-dark pb-10 text-lg font-bold text-paper-0 md:border-b-0 md:border-r md:pb-0 md:pr-16">
+  <div class="grid gap-y-10 md:grid-cols-[16rem_1fr] md:gap-x-12 lg:gap-x-16">
+    <ul class="flex flex-col gap-3 border-b border-hairline-dark pb-10 text-lg font-bold text-paper-0 md:border-b-0 md:border-r md:pb-2">
       {pages.map((link) => (
         <li>
           <a href={link.href} class="transition-colors duration-150 hover:text-paper-1">{link.label}</a>
@@ -107,43 +96,21 @@ const socials: { key: keyof typeof SOCIAL_LINKS; label: string; path: string }[]
       ))}
     </ul>
 
-    <div>
-      <div class="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3">
-        {columns.map((column) => (
-          <div>
-            <h2 class="text-sm font-bold text-paper-0">{column.heading}</h2>
-            <ul class="mt-4 flex flex-col gap-2.5 text-sm">
-              {column.links.map((link) => (
-                <li>
-                  {link.email ? (
-                    <ObfuscatedEmail label={link.label} variant="nav" />
-                  ) : (
-                    <a
-                      href={link.href}
-                      target={link.external ? '_blank' : undefined}
-                      rel={link.external ? 'noopener' : undefined}
-                      class={linkClass}
-                    >{link.label}</a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <p class="mt-10 flex items-center gap-2 text-xs">
-        {finePrint.map((link, i) => (
-          <>
-            {i > 0 && <span aria-hidden="true">&middot;</span>}
-            <a href={link.href} class:list={['py-1', linkClass]}>{link.label}</a>
-          </>
-        ))}
-      </p>
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+      {columns.map((column) => (
+        <div>
+          <h2 class="text-sm font-bold text-paper-0">{column.heading}</h2>
+          <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+            {column.links.map((link) => (
+              <li><a href={link.href} class={linkClass}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </div>
 
-  <hr class="mt-8 border-0 border-t border-hairline-dark" />
+  <hr class="mt-12 border-0 border-t border-hairline-dark" />
 
   <div class="flex flex-col items-center justify-between gap-5 pt-6 sm:flex-row">
     <p class="text-sm">&copy; {year} {SITE.author}</p>

@@ -1,19 +1,20 @@
 ---
-// Band — a full-width horizontal section in one of the four band colours (design system §2).
+// Band — a full-width horizontal section in one of the five band colours (design system v2 §2).
 //   intro    dark gradient   top of every page (rendered through Intro / AboutIntro)
 //   content  off-white       browse: cards, lists, forms
-//   reading  white           read: article and legal bodies, contact, the home demo
+//   reading  white           read: article and legal bodies, steps, newsletter, the home demo
+//   booking  navy            book a call (Booking.astro only)
 //   footer   dark grey       end of every page (Footer.astro)
 // Two adjacent bands never share a tone; scripts/check-design.mjs checks the built pages.
 // The band sets colour and vertical rhythm only; what is inside decides its own alignment.
-export type BandTone = 'intro' | 'content' | 'reading' | 'footer';
+export type BandTone = 'intro' | 'content' | 'reading' | 'booking' | 'footer';
 
 interface Props {
   tone: BandTone;
   id?: string;
   /** `footer` for the site footer; everything else is a section. */
   as?: 'section' | 'footer';
-  /** Names the module for check-design.mjs (e.g. "contact"). */
+  /** Names the module for check-design.mjs (e.g. "booking"). */
   module?: string;
   /** Replaces the container's default padding (Intro sets its own height). */
   containerClass?: string;

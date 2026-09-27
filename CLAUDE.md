@@ -182,10 +182,10 @@ At `/session-end`, vault-manager reviews this file and prompts you to create ADR
 - `/work` was renamed to `/projects` in R2 (`/work*` 301s in `public/_redirects`); the page component is still `src/components/pages/Work.astro`.
 
 ## Agent notes (2026-09-27, R3 sweep)
-- Design system: `~/dev/freelance-practice/business/site-design-system.md`. Every page is intro band → content band(s) → footer, built from the modules in `src/components/` (`Band`, `Intro`, `AboutIntro`, `Cards`, `Contact`, `Newsletter`, `List`, `Footer`). Pages compose modules and never restyle them.
-- Band tones are `intro | content | reading | footer` (`.band-*` in `global.css`). Navy, the light-grey band and `accent-text` are gone; the accent is for buttons, the header Contact link and the wordmark only. Links take the band's text colour + underline.
+- Design system: `~/dev/freelance-practice/business/site-design-system.md`. Every page is intro band → content band(s) → footer, built from the modules in `src/components/` (`Band`, `Intro`, `AboutIntro`, `Cards`, `Steps`, `Booking`, `Newsletter`, `ProjectList`, `List`, `Footer`). Pages compose modules and never restyle them.
+- Band tones are `intro | content | reading | booking | footer` (`.band-*` in `global.css`); see the v2 notes below. The light-grey band and `accent-text` are gone; the accent is for buttons, the header Contact link and the wordmark only. Links take the band's text colour + underline.
 - All page copy lives in `src/i18n/copy.ts` (typed, EN + DE); shell strings in `src/i18n/ui.ts`. Page files under `src/pages/` only pass `lang`. Legal body text stays where it was (`ImpressumPage.astro`, `privacy.astro`, `datenschutz.md`).
-- `npm run lint` now ends with `scripts/check-design.mjs`, which reads `dist/` — build first. It forbids "30-minute call" inside links and buttons only: the settled copy uses the phrase in running text.
+- `npm run lint` now ends with `scripts/check-design.mjs`, which reads `dist/` — build first. It forbids "30-minute" inside links and buttons only: the settled copy uses the phrase in running text.
 - `src/pages/de/404.astro` is moved to `dist/de/404.html` by the `de-404` hook in `astro.config.mjs` (Cloudflare Pages serves the nearest `404.html`).
 - The newsletter form needs `PUBLIC_CONVERTKIT_FORM_ID`; without it a local build renders the "coming soon" fallback. For screenshots: `PUBLIC_CONVERTKIT_FORM_ID=0000000 npx astro build`.
 
@@ -195,3 +195,11 @@ At `/session-end`, vault-manager reviews this file and prompts you to create ADR
 - `wrangler pages deploy dist` compiles `./functions` from the working directory, so deploys must run from the repo root. Check: `npx wrangler pages functions build --outdir <tmp>`.
 - Local test: build, then `npx wrangler pages dev dist -b TURNSTILE_SECRET_KEY=<Cloudflare's always-pass test secret> -b BREVO_API_KEY=dummy` and `curl -X POST` to `/api/contact`; a dummy Brevo key ends in the error redirect. The function logs the failed stage and a status code only.
 - `public/_headers` allows `challenges.cloudflare.com` on `/contact*` and `/de/contact*` only: the rule detaches the site-wide CSP (`! Content-Security-Policy`) and sets its own, because two CSP headers would both be enforced.
+
+## Agent notes (2026-09-27, design system v2)
+- v2 of `site-design-system.md` overrides v1 and S1/S2. Navy (`band-booking`, `#16263B`) is back and means one thing: `Booking.astro` (H2, one line, button) on `/`, `/services`, `/contact` and their DE twins. The Contact module is gone; `/about` has neither booking nor contact.
+- One accent, `--color-accent: #1F6FEB` = `rgb(31, 111, 235)`, the colour the header Contact button rendered on 2026-09-27. No hover shade, no opacity steps. Every button carries `.btn` (`global.css`); hover underlines the label. Changing the accent means changing `ACCENT` in `scripts/check-design.mjs` too.
+- `check-design.mjs` has a browser pass: it serves `dist/`, starts the system Chromium (`CHROME_BIN` overrides) over the DevTools protocol and compares the computed colours of wordmark text, wordmark border, header Contact and every `.btn`. No Playwright, no dependency. No Chromium → the gate fails.
+- `Newsletter.astro` takes `tone`: `reading` on `/articles` and `/newsletter` (default), `content` under an article. Article pages are not in a production build while every post is a draft; check them with `astro dev`.
+- Project tags: three to five per entry (Zod), one level of abstraction — language, framework, platform/host, core tool. The date column of `/projects` shows `year`; the entries carry no date range.
+- `pkill -f <pattern>` inside a compound Bash command also matches the shell running it: write the pattern as `'http.serve[r] 4175'` or kill by PID.

@@ -1,19 +1,16 @@
 ---
-// /services, both languages (design system §6): the full offer, readable alone — outreach
-// lands here without seeing home.
-//   intro (offer line as H1, expansion as line, button) → one content band holding the
-//   cards, the price line and "How a project runs", separated by spacing + hairline →
-//   contact (reading)
+// /services, both languages (design system v2 §6): the full offer, readable alone —
+// outreach lands here without seeing home.
+//   intro (offer line as H1, expansion as line) → cards + price line (content) →
+//   "How a project runs" (reading) → booking
 // SERVICES_LIVE (constants.ts) is the FDR-005 gate: false drops the nav link and sets noindex.
 // Copy: i18n/copy.ts.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Button from '../Button.astro';
+import Booking from '../Booking.astro';
 import Cards from '../Cards.astro';
-import Contact from '../Contact.astro';
-import Divider from '../Divider.astro';
 import Intro from '../Intro.astro';
-import Process from '../Process.astro';
-import { BOOKING_URL, SERVICES_LIVE } from '../../lib/constants';
+import Steps from '../Steps.astro';
+import { SERVICES_LIVE } from '../../lib/constants';
 import { c } from '../../i18n/copy';
 import { t, type Lang } from '../../i18n/ui';
 
@@ -30,15 +27,13 @@ const alternates = { en: '/services', de: '/de/services' };
 <BaseLayout title={ui.nav.services} description={ui.offer} lang={lang} alternates={alternates}>
   {!SERVICES_LIVE && <meta slot="head" name="robots" content="noindex, nofollow" />}
 
-  <Intro title={ui.offer} line={copy.services.expansion}>
-    <Button href={BOOKING_URL} external>{ui.buttons.book}</Button>
-  </Intro>
+  <Intro title={ui.offer} line={copy.services.expansion} />
 
   <Cards id="services" title={copy.offers.title} items={copy.offers.cards}>
     <p class="mx-auto mt-10 max-w-[38rem] text-center font-medium">{copy.services.price}</p>
-    <Divider />
-    <Process id="process" title={copy.services.process.title} steps={copy.services.process.steps} />
   </Cards>
 
-  <Contact lang={lang} heading={copy.contact.title} reply={copy.contact.replyFree} />
+  <Steps id="process" title={copy.services.process.title} steps={copy.services.process.steps} />
+
+  <Booking lang={lang} />
 </BaseLayout>

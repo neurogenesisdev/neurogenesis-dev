@@ -1,0 +1,30 @@
+---
+// Steps — "How a project runs" (design system v2 §5): reading band, centred H2, one
+// off-white box per step in the style of the cards with the colours inverted. Number and
+// text left-aligned in the box; every box has the same height (equal rows), also where
+// the grid wraps. The numbers stay because the steps are a sequence.
+import Band from './Band.astro';
+import BandHeading from './BandHeading.astro';
+
+interface Props {
+  title: string;
+  steps: string[];
+  id?: string;
+}
+
+const { title, steps, id } = Astro.props;
+---
+
+<Band tone="reading" id={id}>
+  <BandHeading>{title}</BandHeading>
+  <!-- Five in a row leave 189px per box: gap and padding step down there so the text
+       keeps about 150px. -->
+  <ol class="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
+    {steps.map((step, i) => (
+      <li class="rounded-lg bg-band-content p-6 lg:p-5">
+        <span class="text-2xl font-semibold tabular-nums">{i + 1}</span>
+        <p class="mt-2 hyphens-auto text-ink-1">{step}</p>
+      </li>
+    ))}
+  </ol>
+</Band>

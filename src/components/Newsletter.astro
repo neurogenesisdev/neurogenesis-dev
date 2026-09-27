@@ -1,8 +1,9 @@
 ---
-// Newsletter — one component, only on /newsletter, /articles and article pages; content
-// band (design system §5): centred H2 → Kit form (input + accent button) → privacy line.
+// Newsletter — one component, only on /newsletter, /articles and article pages (design
+// system v2 §5): centred H2 → Kit form (input + accent button) → privacy line.
 // No other heading or blurb inside it: the page intro carries the explanation.
-// The `before` slot holds what shares the band above the form (the article list).
+// The band follows the sequence rule: white (`reading`) on /articles and /newsletter,
+// off-white (`content`) under an article, whose body is white.
 import Band from './Band.astro';
 import BandHeading from './BandHeading.astro';
 import NewsletterForm from './NewsletterForm.astro';
@@ -11,13 +12,13 @@ import type { Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  tone?: 'reading' | 'content';
 }
 
-const { lang } = Astro.props;
+const { lang, tone = 'reading' } = Astro.props;
 ---
 
-<Band tone="content" id="newsletter" module="newsletter">
-  <slot name="before" />
+<Band tone={tone} id="newsletter" module="newsletter">
   <BandHeading>{c(lang).newsletter.form.heading}</BandHeading>
   <div class="mx-auto mt-8 max-w-md">
     <NewsletterForm lang={lang} />

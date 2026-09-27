@@ -1,7 +1,7 @@
 ---
 // AboutIntro — the /about variant of the intro band (design system §5): headshot beside a
-// 608px text column; in the column the H1, the city line, then the "What I do" paragraph
-// and the "Currently" line as the intro text. All left-aligned. Three arrangements:
+// 608px text column; in the column the H1, the city line, then the H2 "What I do" with its
+// paragraph and the "Currently" line. All left-aligned. Three arrangements:
 //   below md    88px photo beside name + city, text at full width underneath
 //   md to 74rem [240px photo | text column ≤ 608px], the pair centred as a whole
 //   from 74rem  the text column (608px) is centred on the page, on the axis of the bands
@@ -15,10 +15,12 @@ import headshot from '../assets/about/headshot.webp';
 interface Props {
   name: string;
   city: string;
+  /** H2 above the paragraphs ("What I do"). */
+  heading: string;
   paragraphs: string[];
 }
 
-const { name, city, paragraphs } = Astro.props;
+const { name, city, heading, paragraphs } = Astro.props;
 ---
 
 <Band tone="intro">
@@ -38,6 +40,7 @@ const { name, city, paragraphs } = Astro.props;
       <p class="mt-1 text-base xs:text-lg md:mt-2">{city}</p>
     </div>
     <div class="col-span-2 mt-8 space-y-4 leading-relaxed md:col-span-1 md:col-start-2 md:mt-6 min-[74rem]:col-start-1">
+      <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">{heading}</h2>
       {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </div>

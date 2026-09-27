@@ -1,7 +1,7 @@
 ---
-// Button — the accent action (design system §4): accent fill, white text. At most two per
-// page; check-design.mjs counts `bg-accent` inside <main>. The focus ring comes from
-// global.css and takes the band's text colour.
+// Button — the accent action (design system §4): accent fill, white label, both from `.btn`
+// in global.css. At most two per page; check-design.mjs counts `.btn` inside <main>. The
+// focus ring comes from global.css and takes the band's text colour.
 interface Props {
   href: string;
   /** Opens in a new tab (the Cal.com booking page). */
@@ -15,5 +15,5 @@ const { href, external = false } = Astro.props;
   href={href}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener' : undefined}
-  class="inline-flex items-center rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-hover"
+  class="btn px-5 py-2.5 text-sm"
 ><slot /></a>

@@ -1,20 +1,17 @@
 ---
 // List — content band, one 608px column, entries separated by hairlines, entry titles
-// left-aligned (design system §5). Projects and FAQ. Entries are ListEntry components.
+// left-aligned (design system §5). The FAQ; entries are ListEntry components.
 import Band from './Band.astro';
 
 interface Props {
   id?: string;
-  /** Numbered semantics where the order carries meaning (projects: newest first). */
-  ordered?: boolean;
 }
 
-const { id, ordered = false } = Astro.props;
-const Tag = ordered ? 'ol' : 'ul';
+const { id } = Astro.props;
 ---
 
 <Band tone="content" id={id}>
-  <Tag class="mx-auto max-w-[38rem] divide-y divide-hairline">
+  <ul class="mx-auto max-w-[38rem] divide-y divide-hairline">
     <slot />
-  </Tag>
+  </ul>
 </Band>

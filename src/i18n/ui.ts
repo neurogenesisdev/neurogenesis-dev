@@ -20,7 +20,9 @@ export interface UiStrings {
   footer: {
     /** Right-hand column headings (references/huberman-footer.png); the Contact column uses nav.contact. */
     updates: string;
+    legal: string;
     faq: string;
+    /** Label of the newsletter's email input. */
     email: string;
     impressum: string;
     privacy: string;
@@ -49,6 +51,7 @@ const en: UiStrings = {
   },
   footer: {
     updates: 'Updates',
+    legal: 'Legal',
     faq: 'FAQ',
     email: 'Email',
     impressum: 'Impressum',
@@ -77,6 +80,8 @@ const de: UiStrings = {
   },
   footer: {
     updates: 'Updates',
+    // Proposed (v2 names the column in English only), Luis to approve.
+    legal: 'Rechtliches',
     faq: 'FAQ',
     email: 'E-Mail',
     impressum: 'Impressum',

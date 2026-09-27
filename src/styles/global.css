@@ -26,12 +26,13 @@
 @theme {
   /* xs: below this the header moves the EN/DE switch into the mobile menu (Header.astro) */
   --breakpoint-xs: 25rem;
-  /* Bands (design system §2): four colours, one meaning each. The intro band is a
+  /* Bands (design system v2 §2): five colours, one meaning each. The intro band is a
      gradient, so it has two stops; the classes are .band-* further down. */
   --color-band-intro-from: #0a0a0a;
   --color-band-intro-to: #4a4a4a;
   --color-band-content: #EEEAE6;
   --color-band-reading: #FFFFFF;
+  --color-band-booking: #16263B;
   --color-band-footer: #2B2B2B;
   /* dark surfaces: header, code blocks, media tiles, search modal */
   --color-bg-0: #0a0a0a;
@@ -53,9 +54,10 @@
   /* hairlines: the text colour of the band at low opacity, so one rule fits both light bands */
   --color-hairline: color-mix(in srgb, #0a0a0a 16%, transparent);
   --color-hairline-dark: color-mix(in srgb, #fafafa 22%, transparent);
-  /* The one accent: buttons, the header Contact link, the wordmark. Nothing else. */
+  /* The one accent: buttons, the header Contact link, the wordmark (text + border).
+     The value is what the header Contact button rendered on 2026-09-27, rgb(31, 111, 235).
+     One token: no hover shade, no opacity steps (design system v2 §2). */
   --color-accent: #1F6FEB;
-  --color-accent-hover: #1A63D6;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Fira Code', monospace;
@@ -73,7 +75,7 @@
 
 /* ── Bands ─────────────────────────────────────── */
 /* Band.astro sets `band band-<tone>`; scripts/check-design.mjs reads these class names
-   from dist/ (order, adjacency, contact on band-reading). */
+   from dist/ (order, adjacency, where the booking band may sit). */
 
 /* Intro fade (references/linear-hero-1280.png): flat for the top half, then an eased
    rise to the grey end. Text on it can reach the grey end, so it is paper-0 throughout. */
@@ -101,9 +103,37 @@
   color: var(--color-ink-0);
 }
 
+/* Navy means one thing: book a call. Booking.astro only. */
+.band-booking {
+  background-color: var(--color-band-booking);
+  color: var(--color-paper-0);
+}
+
 .band-footer {
   background-color: var(--color-band-footer);
   color: var(--color-paper-1);
+}
+
+/* ── Button ────────────────────────────────────── */
+/* Every button carries `.btn` (design system §4: accent fill, white label), so fill and
+   label have one source; padding and text size stay with the element. Hover underlines the
+   label: a darker fill would be a second blue. check-design.mjs compares the computed
+   colours in the browser. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-weight: 500;
+    text-underline-offset: 4px;
+  }
+
+  .btn:hover {
+    text-decoration-line: underline;
+  }
 }
 
 /* The last band of a page takes the spare height, so the footer sits at the bottom

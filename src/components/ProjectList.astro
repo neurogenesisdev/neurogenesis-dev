@@ -1,0 +1,74 @@
+---
+// ProjectList — the /projects list (design system v2 §5, references/chiang-work-1280.png):
+// content band, one row per project. Left column: the date, small caps and muted; right:
+// the title with ↗, the summary, then the tag pills. The title link covers the row
+// (::after), so the whole row is the target: on hover it gets a white background and the
+// title an underline — no accent. A project without a link is a plain row.
+// The block is 50rem wide: the date column plus the 608px text column.
+import Band from './Band.astro';
+import TagList from './TagList.astro';
+
+export interface ProjectRow {
+  date: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  href?: string;
+  /** Optional dark media tile under the pills. */
+  media?: { src: string; alt: string; caption?: string };
+}
+
+interface Props {
+  items: ProjectRow[];
+  id?: string;
+}
+
+const { items, id } = Astro.props;
+---
+
+<Band tone="content" id={id}>
+  <ol class="mx-auto max-w-[50rem] space-y-4">
+    {items.map((item) => (
+      <li
+        class:list={[
+          'group relative grid gap-x-6 gap-y-2 rounded-lg p-4 transition-colors duration-150 motion-reduce:transition-none sm:grid-cols-[8.5rem_minmax(0,1fr)]',
+          item.href && 'hover:bg-surface-0 focus-within:bg-surface-0',
+        ]}
+      >
+        <p class="text-xs font-semibold uppercase leading-7 tracking-wide tabular-nums text-ink-1">{item.date}</p>
+        <div>
+          <h2 class="text-lg font-semibold leading-snug">
+            {item.href ? (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+                class="decoration-1 underline-offset-4 after:absolute after:inset-0 after:rounded-lg group-hover:underline"
+              >
+                {item.title}
+                <span
+                  aria-hidden="true"
+                  class="inline-block transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                >{'↗︎'}</span>
+              </a>
+            ) : (
+              item.title
+            )}
+          </h2>
+          <p class="mt-2 text-ink-1">{item.summary}</p>
+          <div class="mt-4">
+            <TagList tags={item.tags} />
+          </div>
+          {item.media && (
+            <figure class="mt-4">
+              <div class="aspect-video overflow-hidden rounded-lg bg-bg-1">
+                <img src={item.media.src} alt={item.media.alt} width="1280" height="720" loading="lazy" class="size-full object-cover" />
+              </div>
+              {item.media.caption && <figcaption class="mt-2 text-sm text-ink-1">{item.media.caption}</figcaption>}
+            </figure>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</Band>

@@ -48,8 +48,12 @@ const projects = defineCollection({
     /** Reverse-chronological sort key. */
     year: z.number().int().min(2000),
     role: localized,
-    /** Display names (Astro, n8n, …); rendered as non-linkable pills. */
-    tags: z.array(z.string()).min(1),
+    /**
+     * Display names (Astro, n8n, …); rendered as non-linkable pills. Three to five, all on
+     * one level: language, framework, platform/host or core tool — never CI, libraries or
+     * config details (design system v2 §5).
+     */
+    tags: z.array(z.string()).min(3).max(5),
     links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
     /** Optional dark media tile under the entry; omitted → nothing renders. */
     media: z
