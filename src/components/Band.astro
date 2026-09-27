@@ -1,28 +1,29 @@
 ---
-// Band — full-width horizontal section with a colour tone and a centred site-container.
-// Tones (visual reset): navy (white text, cards navy-1), offwhite / white / grey (ink text).
-// Adjacent bands must differ; never two light tones next to each other (Home.astro, ServicesPage.astro).
-// Headings, leads, buttons and card grids are centred inside; card bodies stay left-aligned.
-export type BandTone = 'navy' | 'offwhite' | 'white' | 'grey';
+// Band — a full-width horizontal section in one of the four band colours (design system §2).
+//   intro    dark gradient   top of every page (rendered through Intro / AboutIntro)
+//   content  off-white       browse: cards, lists, forms
+//   reading  white           read: article and legal bodies, contact, the home demo
+//   footer   dark grey       end of every page (Footer.astro)
+// Two adjacent bands never share a tone; scripts/check-design.mjs checks the built pages.
+// The band sets colour and vertical rhythm only; what is inside decides its own alignment.
+export type BandTone = 'intro' | 'content' | 'reading' | 'footer';
 
 interface Props {
   tone: BandTone;
   id?: string;
-  class?: string;
+  /** `footer` for the site footer; everything else is a section. */
+  as?: 'section' | 'footer';
+  /** Names the module for check-design.mjs (e.g. "contact"). */
+  module?: string;
+  /** Replaces the container's default padding (Intro sets its own height). */
+  containerClass?: string;
 }
 
-const { tone, id, class: className } = Astro.props;
-
-const toneClass: Record<BandTone, string> = {
-  navy: 'bg-navy text-paper-0',
-  offwhite: 'bg-offwhite text-ink-0',
-  white: 'bg-surface-0 text-ink-0',
-  grey: 'bg-grey text-ink-0',
-};
+const { tone, id, as: Tag = 'section', module, containerClass = 'py-16 sm:py-20' } = Astro.props;
 ---
 
-<section id={id} class:list={['w-full', toneClass[tone], className]}>
-  <div class="site-container py-16 text-center sm:py-20">
+<Tag id={id} class:list={['band', `band-${tone}`, 'w-full']} data-module={module}>
+  <div class:list={['site-container', containerClass]}>
     <slot />
   </div>
-</section>
+</Tag>

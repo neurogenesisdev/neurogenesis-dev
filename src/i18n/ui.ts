@@ -1,7 +1,7 @@
 // UI strings for the site shell (header, footer, buttons, language switch).
 // `UiStrings` is the single contract: every locale must provide every key,
 // so a missing DE key fails `npm run check` (tsc structural typing).
-// Page copy stays in content/ — this file is shell chrome only.
+// Page copy lives in ./copy.ts — this file is shell chrome only.
 
 export type Lang = 'en' | 'de';
 
@@ -18,9 +18,10 @@ export interface UiStrings {
     contact: string;
   };
   footer: {
-    /** Column headings (references/huberman-footer.png); the Contact column uses nav.contact. */
-    pages: string;
+    /** Right-hand column headings (references/huberman-footer.png); the Contact column uses nav.contact. */
     updates: string;
+    faq: string;
+    email: string;
     impressum: string;
     privacy: string;
   };
@@ -33,7 +34,7 @@ export interface UiStrings {
     en: string;
     de: string;
   };
-  /** One-line offer under the wordmark in the header and in the home hero (web-presence.md T5). */
+  /** The offer line: home intro line and /services H1 (web-presence.md T5). */
   offer: string;
 }
 
@@ -47,13 +48,14 @@ const en: UiStrings = {
     contact: 'Contact',
   },
   footer: {
-    pages: 'Pages',
     updates: 'Updates',
+    faq: 'FAQ',
+    email: 'Email',
     impressum: 'Impressum',
     privacy: 'Privacy',
   },
   buttons: {
-    book: 'Book a 30-minute call',
+    book: 'Book a call',
     subscribe: 'Subscribe',
   },
   langSwitch: {
@@ -74,13 +76,14 @@ const de: UiStrings = {
     contact: 'Kontakt',
   },
   footer: {
-    pages: 'Seiten',
     updates: 'Updates',
+    faq: 'FAQ',
+    email: 'E-Mail',
     impressum: 'Impressum',
     privacy: 'Datenschutz',
   },
   buttons: {
-    book: '30-Minuten-Erstgespräch buchen',
+    book: 'Gespräch buchen',
     subscribe: 'Abonnieren',
   },
   langSwitch: {

@@ -1,0 +1,17 @@
+---
+// TextLink — the band's text colour plus an underline (design system §4). No blue text
+// links anywhere; "→" links are text links too.
+interface Props {
+  href: string;
+  external?: boolean;
+}
+
+const { href, external = false } = Astro.props;
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class="underline decoration-1 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-2"
+><slot /></a>

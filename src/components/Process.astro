@@ -1,26 +1,26 @@
 ---
-// Process — "How a project runs": five numbered one-sentence steps, centred.
-// Shared by Home (white band) and ServicesPage (off-white band).
-import Band, { type BandTone } from './Band.astro';
+// Process — "How a project runs": five numbered one-sentence steps under a centred H2.
+// A block, not a band: it shares the /services content band with the cards. The numbers
+// stay because the steps are a sequence; each step hangs from a hairline.
+import BandHeading from './BandHeading.astro';
 
 interface Props {
   title: string;
   steps: string[];
-  tone: BandTone;
   id?: string;
 }
 
-const { title, steps, tone, id } = Astro.props;
+const { title, steps, id } = Astro.props;
 ---
 
-<Band tone={tone} id={id}>
-  <h2 class="text-2xl font-semibold text-ink-0 sm:text-3xl">{title}</h2>
-  <ol class="mx-auto mt-10 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-5">
+<div id={id}>
+  <BandHeading>{title}</BandHeading>
+  <ol class="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
     {steps.map((step, i) => (
-      <li>
-        <span class="font-mono text-sm text-ink-1">{String(i + 1).padStart(2, '0')}</span>
-        <p class="mt-2 text-ink-0">{step}</p>
+      <li class="border-t border-hairline pt-4">
+        <span class="text-2xl font-semibold tabular-nums">{i + 1}</span>
+        <p class="mt-2 text-ink-1">{step}</p>
       </li>
     ))}
   </ol>
-</Band>
+</div>

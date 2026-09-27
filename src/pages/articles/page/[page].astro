@@ -1,14 +1,15 @@
 ---
-// /articles/page/N (T7, §3.1b): same bands as /articles. Page 1 redirects to /articles (_redirects).
+// /articles/page/N: intro → post list (content). Page 1 redirects to /articles (_redirects).
+// Built only once more than ten articles are published.
 import type { GetStaticPaths } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleList from '../../../components/ArticleList.astro';
 import Band from '../../../components/Band.astro';
-import PostCard from '../../../components/PostCard.astro';
-import Pagination from '../../../components/Pagination.astro';
-import SearchButton from '../../../components/SearchButton.astro';
+import Intro from '../../../components/Intro.astro';
 import SearchModal from '../../../components/SearchModal.astro';
 import { getVisiblePosts } from '../../../lib/content-filters';
+import { c, ARTICLES_EN } from '../../../i18n/copy';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const POSTS_PER_PAGE = 10;
@@ -45,30 +46,15 @@ const { posts, currentPage, totalPages } = Astro.props;
 <BaseLayout
   title={`Articles -- Page ${currentPage}`}
   description={`Articles, page ${currentPage} of ${totalPages} on neurogenesis.dev`}
-  fillMain
 >
-  <Band tone="navy" id="articles">
-    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Articles</h1>
-    <p class="mx-auto mt-3 max-w-prose text-paper-1">
-      Page {currentPage} of {totalPages}
-    </p>
-    <div class="mt-6 flex justify-center"><SearchButton /></div>
-  </Band>
+  <Intro title={c('en').articles.title} line={ARTICLES_EN.page(currentPage, totalPages)} />
 
-  <Band tone="offwhite" id="list" class="flex-1">
-    <div class="mx-auto max-w-[42rem] text-left">
-      {posts.length > 0 ? (
-        <div class="space-y-4">
-          {posts.map((post) => (
-            <PostCard post={post} tone="light" />
-          ))}
-        </div>
-      ) : (
-        <p class="text-ink-1 italic">No posts on this page.</p>
-      )}
-
-      <Pagination currentPage={currentPage} totalPages={totalPages} basePath="/articles" />
-    </div>
+  <Band tone="content" id="list">
+    {posts.length > 0 ? (
+      <ArticleList posts={posts} search pagination={{ currentPage, totalPages }} />
+    ) : (
+      <p class="text-center text-ink-1">{ARTICLES_EN.emptyPage}</p>
+    )}
   </Band>
 
   <SearchModal />

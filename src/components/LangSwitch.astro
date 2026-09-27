@@ -1,9 +1,9 @@
 ---
 // LangSwitch — EN/DE links, no JS, no cookie (ADR-0038).
 // A page that has a counterpart passes `alternates` (via BaseLayout); a page can
-// override the target with `switchTo`. Everything else — /articles/*, tags,
-// newsletter, 404 — is English-only: the DE link goes to
-// /de/ with a hint, so the switch never points at a URL that does not exist.
+// override the target with `switchTo`. Everything else — the articles themselves, their
+// list pages, tags — is English-only: the DE link goes to /de/ with a hint, so the switch
+// never points at a URL that does not exist. The 404 pages switch to the other home.
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {

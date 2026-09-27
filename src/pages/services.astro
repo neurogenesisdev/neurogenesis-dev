@@ -1,36 +1,5 @@
 ---
-// EN /services. Copy lives here (ADR-0038); layout in components/pages/ServicesPage.astro.
-// Every string verbatim from web-presence.md "/services copy — T5 (settled)";
-// the Automation card uses the short version from the visual-reset brief (2026-09-24).
-// Wording rules: no claimed experience, no plural "clients", no "agency".
 import ServicesPage from '../components/pages/ServicesPage.astro';
-import type { ServicesCopy } from '../components/pages/ServicesPage.astro';
-import { t } from '../i18n/ui';
-import { offerCards, aboutText, processCopy } from '../i18n/t5-copy';
-
-const ui = t('en');
-
-const copy: ServicesCopy = {
-  title: ui.nav.services,
-  description: ui.offer,
-  hero: {
-    offer: ui.offer,
-    expansion:
-      "You tell me what you need; I build it and take care of the technical side. Impressum, privacy policy, search-engine basics and accessibility are built in from the start. Website and automation come from one person – you talk directly to the one who builds it. Everything runs in your name and belongs to you; if you'd rather not deal with it yourself, I'll look after it.",
-    book: ui.buttons.book,
-  },
-  cards: offerCards('en'),
-  price: 'Prices on request – fixed price after a free 30-minute call and a short follow-up.',
-  process: processCopy('en'),
-  about: {
-    title: 'About me',
-    text: aboutText('en'),
-  },
-  contact: {
-    title: ui.nav.contact,
-    reply: 'I usually reply within one working day.',
-  },
-};
 ---
 
-<ServicesPage lang="en" copy={copy} />
+<ServicesPage lang="en" />

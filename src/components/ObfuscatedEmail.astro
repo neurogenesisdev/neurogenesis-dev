@@ -3,22 +3,24 @@ import { CONTACT_EMAIL } from '../lib/constants';
 
 interface Props {
   email?: string;
-  /** Background the link sits on. accent-text is dark-band-only (check-contrast.mjs);
-   *  on light/muted bands the link is ink-0 + underline, like the About link on Home. */
-  tone?: 'dark' | 'light';
+  /** Link text instead of the address (footer: "Email"). */
+  label?: string;
+  /** `text` (default): the band's text colour + underline (design system §4).
+   *  `nav`: no underline at rest, for the footer link columns. */
+  variant?: 'text' | 'nav';
 }
 
-const { email = CONTACT_EMAIL, tone = 'dark' } = Astro.props;
+const { email = CONTACT_EMAIL, label, variant = 'text' } = Astro.props;
 const linkClass =
-  tone === 'light'
-    ? 'text-ink-0 underline underline-offset-4 transition-colors duration-150 hover:text-ink-1'
-    : 'text-accent-text hover:underline';
+  variant === 'nav'
+    ? 'hover:text-paper-0 transition-colors duration-150'
+    : 'underline decoration-1 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-2';
 const [user, domain] = email.split('@');
 const domainParts = (domain ?? '').split('.');
 const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
 ---
 
-<span data-obfuscated-email data-user={user} data-domain={domain} data-link-class={linkClass}>
+<span data-obfuscated-email data-user={user} data-domain={domain} data-label={label} data-link-class={linkClass}>
   <noscript>{fallback}</noscript>
 </span>
 
@@ -30,14 +32,14 @@ const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
     if (span.dataset.initialized) return;
     span.dataset.initialized = 'true';
 
-    const { user, domain, linkClass } = span.dataset;
+    const { user, domain, label, linkClass } = span.dataset;
     if (!user || !domain) return;
 
     const address = `${user}@${domain}`;
     const link = document.createElement('a');
     link.href = `mailto:${address}`;
-    link.textContent = address;
-    link.className = linkClass ?? 'text-accent-text hover:underline';
+    link.textContent = label ?? address;
+    link.className = linkClass ?? 'underline underline-offset-4';
     span.replaceChildren(link);
   });
 </script>

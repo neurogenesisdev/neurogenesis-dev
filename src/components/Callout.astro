@@ -1,23 +1,24 @@
 ---
+// Callout — a note inside an article, on the white reading band. One neutral style: the
+// off-white of the content band with an ink rule (design system §1.2: nothing is coloured
+// except the four bands and the accent); the icon tells the types apart.
 interface Props {
   type?: 'tip' | 'warning' | 'info' | 'note';
 }
 
 const { type = 'note' } = Astro.props;
 
-const styles: Record<string, { border: string; bg: string; icon: string }> = {
-  tip: { border: 'border-l-emerald-400', bg: 'bg-emerald-400/10', icon: '💡' },
-  warning: { border: 'border-l-amber-400', bg: 'bg-amber-400/10', icon: '⚠️' },
-  info: { border: 'border-l-sky-400', bg: 'bg-sky-400/10', icon: 'ℹ️' },
-  note: { border: 'border-l-accent', bg: 'bg-accent/10', icon: '📝' },
+const icons: Record<NonNullable<Props['type']>, string> = {
+  tip: '💡',
+  warning: '⚠️',
+  info: 'ℹ️',
+  note: '📝',
 };
-
-const style = styles[type] ?? styles.note;
 ---
 
-<aside class:list={['my-6 rounded-r-lg border-l-4 p-4', style.border, style.bg]} role="note">
+<aside class="my-6 rounded-r-lg border-l-4 border-l-ink-0 bg-band-content p-4" role="note">
   <div class="flex gap-3">
-    <span class="shrink-0 text-lg" aria-hidden="true">{style.icon}</span>
+    <span class="shrink-0 text-lg" aria-hidden="true">{icons[type] ?? icons.note}</span>
     <div class="prose prose-sm max-w-none">
       <slot />
     </div>

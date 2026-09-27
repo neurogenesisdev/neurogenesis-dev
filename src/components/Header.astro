@@ -2,8 +2,8 @@
 // Header — site shell top bar (site/t2, visual reset).
 // Left: the boxed NEUROGENESIS DEV logo only (references/huberman-logo.png: square-cornered
 // rectangle, 2px accent border, accent uppercase text, wide tracking, generous padding).
-// Right: primary nav (R2: Services · Projects · Articles · Newsletter · About), Contact as the
-// single accent action, and the EN/DE LangSwitch. Five links plus the logo need the bar from
+// Right: primary nav (Services · Projects · Articles · Newsletter · About), Contact as the
+// accent button-link, and the EN/DE LangSwitch (design system §4). Five links plus the logo need the bar from
 // lg; below lg the links live in the MobileMenu, Contact stays in the bar at every width.
 // Sticky, solid bg-0, no backdrop blur, no client JS on desktop.
 import { NAV_LINKS, CONTACT_LINK, langRoot, isActivePath } from '../lib/constants';
@@ -60,7 +60,7 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
            ::after extends the tap area to 44px without enlarging the button. -->
       <a
         href={contact.href}
-        class="relative inline-flex items-center rounded-md bg-accent px-2.5 py-1.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-text focus-visible:outline-offset-2 after:absolute after:inset-x-0 after:-inset-y-1.5 sm:px-3.5"
+        class="relative inline-flex items-center rounded-md bg-accent px-2.5 py-1.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150 after:absolute after:inset-x-0 after:-inset-y-1.5 sm:px-3.5"
       >
         {contact.label}
       </a>

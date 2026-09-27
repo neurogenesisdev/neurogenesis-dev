@@ -10,12 +10,12 @@ const { posts } = Astro.props;
 ---
 
 {posts.length >= 2 && (
-  <section class="mt-12 pt-8 border-t border-border-light">
+  <div class="mt-12 border-t border-hairline pt-8">
     <h3 class="text-lg font-semibold text-ink-0 mb-4">You might also like</h3>
     <div class="space-y-4">
       {posts.map((post) => (
-        <PostCard post={post} tone="light" />
+        <PostCard post={post} />
       ))}
     </div>
-  </section>
+  </div>
 )}

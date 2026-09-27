@@ -1,3 +1,4 @@
+import { rename, rmdir } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -16,6 +17,19 @@ const LEGAL_ALTERNATES = [
   { url: `${SITE_URL}/de/datenschutz/`, lang: 'de' },
 ];
 const LEGAL_PAIR = LEGAL_ALTERNATES.map(({ url }) => ({ url, links: LEGAL_ALTERNATES }));
+
+// Astro writes src/pages/de/404.astro to de/404/index.html (only the root 404 becomes
+// 404.html). Cloudflare Pages serves the nearest 404.html up the tree for a miss, so the
+// German page has to be de/404.html to answer /de/* misses.
+const de404 = {
+  name: 'de-404',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      await rename(new URL('de/404/index.html', dir), new URL('de/404.html', dir));
+      await rmdir(new URL('de/404/', dir));
+    },
+  },
+};
 
 export default defineConfig({
   site: 'https://neurogenesis.dev',
@@ -43,6 +57,7 @@ export default defineConfig({
         return item;
       },
     }),
+    de404,
   ],
   vite: {
     plugins: [tailwindcss()],

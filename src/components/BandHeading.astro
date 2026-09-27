@@ -1,0 +1,10 @@
+---
+// BandHeading — the centred H2 that opens a band or a block inside one (design system §3).
+interface Props {
+  id?: string;
+}
+
+const { id } = Astro.props;
+---
+
+<h2 id={id} class="text-balance text-center text-2xl font-semibold tracking-tight sm:text-3xl"><slot /></h2>

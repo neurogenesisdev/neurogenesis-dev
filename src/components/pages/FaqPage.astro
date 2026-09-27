@@ -1,0 +1,31 @@
+---
+// /faq, both languages (design system §6): intro → six Q&A (content). Linked from the
+// footer only. Questions are headings on the left edge of the 608px column.
+// Copy: i18n/copy.ts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Intro from '../Intro.astro';
+import List from '../List.astro';
+import ListEntry from '../ListEntry.astro';
+import { c } from '../../i18n/copy';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = c(lang).faq;
+const alternates = { en: '/faq', de: '/de/faq' };
+---
+
+<BaseLayout title={copy.title} description={copy.line} lang={lang} alternates={alternates}>
+  <Intro title={copy.title} line={copy.line} />
+
+  <List id="questions">
+    {copy.items.map((item) => (
+      <ListEntry title={item.question}>
+        <p>{item.answer}</p>
+      </ListEntry>
+    ))}
+  </List>
+</BaseLayout>

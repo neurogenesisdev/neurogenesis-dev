@@ -1,10 +1,15 @@
 ---
+// /tags/<tag>: intro → post list (content). Not in the design system's inventory; built only
+// once an article is published. Same skeleton as every page.
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import PostCard from '../../components/PostCard.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import Band from '../../components/Band.astro';
+import Intro from '../../components/Intro.astro';
+import TextLink from '../../components/TextLink.astro';
 import { isPostVisible } from '../../lib/content-filters';
+import { ARTICLES_EN } from '../../i18n/copy';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (post) => isPostVisible(post));
@@ -34,28 +39,12 @@ interface Props {
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout title={`Posts tagged '${tag}'`} description={`All posts tagged with ${tag} on neurogenesis.dev`}>
-  <div class="site-container py-12">
-    <Breadcrumb items={[
-      { label: 'Home', href: '/' },
-      { label: 'Tags', href: '/tags' },
-      { label: tag },
-    ]} />
-    <h1 class="text-3xl font-semibold text-paper-0">
-      Posts tagged <span class="text-accent-text">'{tag}'</span>
-    </h1>
-    <p class="mt-2 text-paper-2">
-      {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-    </p>
+<BaseLayout title={ARTICLES_EN.tagged(tag)} description={`All posts tagged with ${tag} on neurogenesis.dev`}>
+  <Intro title={ARTICLES_EN.tagged(tag)} line={ARTICLES_EN.postCount(posts.length)} />
 
-    <div class="mt-8 space-y-4">
-      {posts.map((post) => <PostCard post={post} />)}
-    </div>
-
-    <div class="mt-8">
-      <a href="/tags" class="text-sm text-paper-2 hover:text-accent-text transition-colors duration-150">
-        ← All tags
-      </a>
-    </div>
-  </div>
+  <Band tone="content" id="list">
+    <ArticleList posts={posts}>
+      <p class="mt-8 text-sm"><TextLink href="/tags">{ARTICLES_EN.tags.all}</TextLink></p>
+    </ArticleList>
+  </Band>
 </BaseLayout>

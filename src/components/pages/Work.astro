@@ -1,115 +1,69 @@
 ---
-// /projects and /de/projects (T6 as /work, renamed in R2): reverse-chronological project list, brittanychiang.com model
-// (references/chiang-work-1280.png), not a résumé. Copy objects live in the page files
-// (src/pages/projects.astro, src/pages/de/projects.astro) per ADR-0038; entries come from
-// content/projects/ (published only). Bands: navy intro (centred h1 + lead) → off-white
-// list (entry bodies left-aligned) → charcoal footer. No hero, therefore no booking button.
-//
-// Measured from the reference at 1280: content column 607px; date column 140px + 16px gap;
-// date 12px/16px semibold uppercase, tracking .3px, 4px down from the title; title 16px/22px
-// medium; summary 14px/21px; pills 12px/20px, 4px 12px padding, full radius, 8px above;
-// 48px between entries.
+// /projects, both languages (design system §6): intro → project list (content).
+// Entries come from content/projects/ (published only), newest first. Copy: i18n/copy.ts.
+// (The file keeps its R1 name; the route was /work until R2.)
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../Band.astro';
+import Intro from '../Intro.astro';
+import List from '../List.astro';
+import ListEntry from '../ListEntry.astro';
 import TagList from '../TagList.astro';
+import TextLink from '../TextLink.astro';
+import { c } from '../../i18n/copy';
 import type { Lang } from '../../i18n/ui';
-
-export interface WorkCopy {
-  /** <title> — the nav label for this language. */
-  title: string;
-  /** Meta description. */
-  description: string;
-  /** One sentence under the heading. */
-  lead: string;
-  /** Shown when no entry is published. */
-  empty: string;
-}
 
 interface Props {
   lang: Lang;
-  copy: WorkCopy;
 }
 
-const { lang, copy } = Astro.props;
+const { lang } = Astro.props;
+const copy = c(lang).projects;
 const alternates = { en: '/projects', de: '/de/projects' };
 
 const projects = (await getCollection('projects', ({ data }) => data.published)).sort(
   (a, b) => b.data.year - a.data.year || a.data.order - b.data.order
 );
-
-const linkClass =
-  'text-ink-0 underline underline-offset-4 transition-colors duration-150 hover:text-ink-1';
 ---
 
-<BaseLayout title={copy.title} description={copy.description} lang={lang} alternates={alternates} fillMain>
-  <!-- 1. Intro on navy: heading and lead, centred by Band. -->
-  <Band tone="navy" id="work">
-    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{copy.title}</h1>
-    <p class="mx-auto mt-3 max-w-prose text-paper-1">{copy.lead}</p>
-  </Band>
+<BaseLayout title={copy.title} description={copy.line} lang={lang} alternates={alternates}>
+  <Intro title={copy.title} line={copy.line} />
 
-  <!-- 2. The list on off-white. Body left-aligned inside the centred band. -->
-  <Band tone="offwhite" id="projects" class="flex-1">
-    {projects.length === 0 ? (
-      <p class="text-ink-1">{copy.empty}</p>
-    ) : (
-      <ol class="mx-auto max-w-[38rem] space-y-12 text-left">
-        {projects.map(({ data }) => {
-          const [primary, ...rest] = data.links;
-          return (
-            <li class="sm:grid sm:grid-cols-[140px_1fr] sm:gap-x-4">
-              <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-ink-1">
-                {data.year}
-              </p>
-              <div class="mt-2 sm:mt-0">
-                <h2 class="text-base font-medium leading-snug text-ink-0">
-                  {primary ? (
-                    <a href={primary.href} target="_blank" rel="noopener" class={linkClass}>
-                      {data.title[lang]}
-                    </a>
-                  ) : (
-                    data.title[lang]
-                  )}
-                </h2>
-                <p class="mt-1 text-sm leading-normal text-ink-1">{data.role[lang]}</p>
-                <p class="mt-2 text-sm leading-normal text-ink-1">{data.summary[lang]}</p>
-                {rest.length > 0 && (
-                  <ul class="mt-2 flex flex-wrap gap-x-4 text-sm leading-normal">
-                    {rest.map((link) => (
-                      <li>
-                        <a href={link.href} target="_blank" rel="noopener" class={linkClass}>
-                          {link.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div class="mt-2">
-                  <TagList tags={data.tags} tone="light" />
+  {projects.length === 0 ? (
+    <Band tone="content" id="projects">
+      <p class="text-center text-ink-1">{copy.empty}</p>
+    </Band>
+  ) : (
+    <List id="projects" ordered>
+      {projects.map(({ data }) => {
+        const [primary, ...rest] = data.links;
+        return (
+          <ListEntry title={data.title[lang]} href={primary?.href} meta={String(data.year)}>
+            <p class="text-sm">{data.role[lang]}</p>
+            <p class="mt-2">{data.summary[lang]}</p>
+            {rest.length > 0 && (
+              <ul class="mt-2 flex flex-wrap gap-x-4 text-sm text-ink-0">
+                {rest.map((link) => (
+                  <li><TextLink href={link.href} external>{link.label}</TextLink></li>
+                ))}
+              </ul>
+            )}
+            <div class="mt-4">
+              <TagList tags={data.tags} />
+            </div>
+            {data.media && (
+              <figure class="mt-4">
+                <div class="aspect-video overflow-hidden rounded-lg bg-bg-1">
+                  <img src={data.media.src} alt={data.media.alt[lang]} width="1280" height="720" loading="lazy" class="size-full object-cover" />
                 </div>
-                {data.media && (
-                  <figure class="mt-4">
-                    <div class="aspect-video overflow-hidden rounded-lg bg-bg-1">
-                      <img
-                        src={data.media.src}
-                        alt={data.media.alt[lang]}
-                        width="1280"
-                        height="720"
-                        loading="lazy"
-                        class="size-full object-cover"
-                      />
-                    </div>
-                    {data.media.caption && (
-                      <figcaption class="mt-2 text-sm text-ink-1">{data.media.caption[lang]}</figcaption>
-                    )}
-                  </figure>
+                {data.media.caption && (
+                  <figcaption class="mt-2 text-sm">{data.media.caption[lang]}</figcaption>
                 )}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    )}
-  </Band>
+              </figure>
+            )}
+          </ListEntry>
+        );
+      })}
+    </List>
+  )}
 </BaseLayout>

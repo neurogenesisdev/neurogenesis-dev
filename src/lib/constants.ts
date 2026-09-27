@@ -28,9 +28,9 @@ export function langRoot(lang: Lang): string {
 }
 
 /**
- * Primary nav, in the settled order (R2): Services · Projects · Articles · Newsletter · About.
- * Header, mobile menu and the footer Pages column all render this list.
- * Services is included only when SERVICES_LIVE.
+ * Primary nav, in the settled order: Services · Projects · Articles · Newsletter · About.
+ * Header and mobile menu render this list. Services is included only when SERVICES_LIVE.
+ * /articles and /newsletter have DE twins since R3; the articles themselves stay EN-only.
  */
 export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
   const strings = t(lang);
@@ -39,12 +39,17 @@ export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
   if (SERVICES_LIVE) links.push({ label: strings.nav.services, href: `${root}services` });
   links.push(
     { label: strings.nav.projects, href: `${root}projects` },
-    // Articles and the newsletter are EN-only (ADR-0038): same target from both languages.
-    { label: strings.nav.articles, href: '/articles' },
-    { label: strings.nav.newsletter, href: '/newsletter' },
+    { label: strings.nav.articles, href: `${root}articles` },
+    { label: strings.nav.newsletter, href: `${root}newsletter` },
     { label: strings.nav.about, href: `${root}about` }
   );
   return links;
+}
+
+/** Footer, left column (design system §5): the primary nav without the newsletter. */
+export function FOOTER_PAGES(lang: Lang = 'en'): NavLink[] {
+  const newsletter = `${langRoot(lang)}newsletter`;
+  return NAV_LINKS(lang).filter((link) => link.href !== newsletter);
 }
 
 /** True when `pathname` is `href` or lives under it. */
@@ -70,3 +75,16 @@ export const CONTACT_EMAIL = 'luiswg@neurogenesis.dev';
 export const BOOKING_URL = 'https://cal.com/luiswg-neurogenesis';
 export const LEGAL_NAME = 'Luis Gordon';
 export const LEGAL_ADDRESS = ['Am Poloplatz 8', '60528 Frankfurt am Main', 'Deutschland'] as const;
+/**
+ * "Stand" of the Impressum, shown in its intro line. The text lives in ImpressumPage.astro and
+ * has no `updated` field of its own; this is the date the German text was last changed
+ * (first published, commit 92a47f5). Update it together with the text.
+ */
+export const IMPRESSUM_UPDATED = new Date('2026-09-14');
+
+/** Legal dates in the intro line: EN "25 September 2026", DE "25.09.2026". */
+export function formatLegalDate(date: Date, lang: Lang): string {
+  return lang === 'de'
+    ? date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' })
+    : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}

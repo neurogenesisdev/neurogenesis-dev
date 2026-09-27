@@ -20,8 +20,6 @@ interface Props {
   alternates?: { en: string; de: string };
   /** Counterpart URL for the language switch when it differs from `alternates`. */
   switchTo?: string;
-  /** Make <main> a flex column so a page's last band (flex-1) fills a tall viewport (Work). Off by default: it shrinks mx-auto children. */
-  fillMain?: boolean;
 }
 
 const {
@@ -34,7 +32,6 @@ const {
   lang = (Astro.currentLocale as Lang | undefined) ?? 'en',
   alternates,
   switchTo,
-  fillMain = false,
 } = Astro.props;
 
 // Trailing slash to match the canonical URL and the sitemap (build.format 'directory').
@@ -142,7 +139,8 @@ const jsonLd = buildJsonLd();
       Skip to content
     </a>
     <Header lang={lang} alternates={alternates} switchTo={switchTo} />
-    <main id="main-content" tabindex="-1" class:list={['flex-1', fillMain && 'flex flex-col']}>
+    <!-- Every page is a column of bands; the last one takes the spare height (global.css). -->
+    <main id="main-content" tabindex="-1" class="flex flex-1 flex-col">
       <slot />
     </main>
     <Footer lang={lang} />

@@ -1,35 +1,23 @@
 ---
-// Post card. `dark` (default) is the legacy style on bg-0 (/tags/*); `light` (T7) is a
-// white card on the off-white articles band and the white reading band: ink text,
-// ink-0 underlined title on hover (§3.1b: links on light bands = ink-0 underline).
+// Post card: a white card with a hairline on the off-white content band (article lists)
+// and on the white reading band (related posts). Ink text; the title underlines on hover
+// (design system §4: links take the band's text colour).
 import type { CollectionEntry } from 'astro:content';
 import TagList from './TagList.astro';
 import { formatDate, readingTime } from '../lib/utils';
 
 interface Props {
   post: CollectionEntry<'blog'>;
-  tone?: 'dark' | 'light';
 }
 
-const { post, tone = 'dark' } = Astro.props;
-const light = tone === 'light';
-
-const cardClass = light
-  ? 'group block rounded-lg border border-border-light bg-surface-0 p-5 transition-colors duration-150 hover:border-ink-2'
-  : 'group block border border-border rounded-lg p-5 card-shadow transition-all duration-150 hover:border-bg-2 hover:-translate-y-0.5';
-const titleClass = light
-  ? 'text-lg font-semibold text-ink-0 underline-offset-4 group-hover:underline'
-  : 'text-lg font-semibold text-paper-0 group-hover:text-accent-text transition-colors duration-150';
-const metaClass = light ? 'mt-1 flex items-center gap-2 text-sm text-ink-1' : 'mt-1 flex items-center gap-2 text-sm text-paper-2';
-const seriesClass = light ? 'text-xs font-medium text-ink-1' : 'text-xs text-accent-text/80 font-medium';
-const excerptClass = light ? 'mt-2 text-ink-1 line-clamp-2' : 'mt-2 text-paper-1 line-clamp-2';
+const { post } = Astro.props;
 ---
 
-<a href={`/articles/${post.id}`} class={cardClass} data-card={light ? undefined : true}>
-  <h3 class={titleClass}>
+<a href={`/articles/${post.id}`} class="group block rounded-lg border border-hairline bg-surface-0 p-5 transition-colors duration-150 hover:border-ink-0">
+  <h3 class="text-lg font-semibold text-ink-0 underline-offset-4 group-hover:underline">
     {post.data.title}
   </h3>
-  <div class={metaClass}>
+  <div class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-ink-1">
     <time datetime={post.data.date.toISOString()}>
       {formatDate(post.data.date)}
     </time>
@@ -38,14 +26,14 @@ const excerptClass = light ? 'mt-2 text-ink-1 line-clamp-2' : 'mt-2 text-paper-1
     {post.data.series && (
       <>
         <span aria-hidden="true">&middot;</span>
-        <span class={seriesClass}>{post.data.series}</span>
+        <span class="text-xs font-medium">{post.data.series}</span>
       </>
     )}
   </div>
-  <p class={excerptClass}>{post.data.excerpt}</p>
+  <p class="mt-2 line-clamp-2 text-ink-1">{post.data.excerpt}</p>
   {post.data.tags.length > 0 && (
     <div class="mt-3">
-      <TagList tags={post.data.tags} tone={tone} />
+      <TagList tags={post.data.tags} />
     </div>
   )}
 </a>

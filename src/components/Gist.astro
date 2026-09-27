@@ -90,9 +90,9 @@ if (!fetchError && files.length > 0) {
 
 <div class="my-6">
   {fetchError ? (
-    <div class="border border-border rounded-lg p-4">
-      <p class="text-paper-2 text-sm">Gist could not be loaded at build time.</p>
-      <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-accent-text hover:underline text-sm">
+    <div class="rounded-lg border border-hairline p-4">
+      <p class="text-sm text-ink-1">Gist could not be loaded at build time.</p>
+      <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-sm underline underline-offset-4">
         View on GitHub
       </a>
     </div>
@@ -107,7 +107,7 @@ if (!fetchError && files.length > 0) {
         </div>
       ))}
       <div class="text-right">
-        <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-accent-text hover:underline text-xs">
+        <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-xs underline underline-offset-4">
           View on GitHub
         </a>
       </div>

@@ -26,19 +26,18 @@
 @theme {
   /* xs: below this the header moves the EN/DE switch into the mobile menu (Header.astro) */
   --breakpoint-xs: 25rem;
-  /* dark bands */
+  /* Bands (design system §2): four colours, one meaning each. The intro band is a
+     gradient, so it has two stops; the classes are .band-* further down. */
+  --color-band-intro-from: #0a0a0a;
+  --color-band-intro-to: #4a4a4a;
+  --color-band-content: #EEEAE6;
+  --color-band-reading: #FFFFFF;
+  --color-band-footer: #2B2B2B;
+  /* dark surfaces: header, code blocks, media tiles, search modal */
   --color-bg-0: #0a0a0a;
   --color-bg-1: #141414;
   --color-bg-2: #1f1f1f;
-  /* home hero gradient end only (Linear-style fade); not a band colour */
-  --color-bg-3: #555555;
-  /* colour bands (visual reset): navy / off-white / white / light grey, charcoal footer */
-  --color-navy: #16263B;
-  --color-navy-1: #1F3350; /* card surface on navy */
-  --color-offwhite: #EEEAE6;
-  --color-grey: #E4E4E4;
-  --color-charcoal: #2B2B2B;
-  /* light bands */
+  /* light surfaces: cards and inputs on the content band */
   --color-surface-0: #ffffff;
   --color-surface-1: #f5f5f5;
   --color-surface-2: #e5e5e5;
@@ -51,12 +50,12 @@
   --color-paper-1: #a3a3a3;
   --color-paper-2: #737373; /* muted text on dark (secondary, >= 3:1) */
   --color-border: #262626;
-  --color-border-light: #e5e5e5;
+  /* hairlines: the text colour of the band at low opacity, so one rule fits both light bands */
+  --color-hairline: color-mix(in srgb, #0a0a0a 16%, transparent);
+  --color-hairline-dark: color-mix(in srgb, #fafafa 22%, transparent);
+  /* The one accent: buttons, the header Contact link, the wordmark. Nothing else. */
   --color-accent: #1F6FEB;
   --color-accent-hover: #1A63D6;
-  --color-accent-text: #6CA8FF; /* accent for text, rings and thin marks on dark */
-  --color-success: #4ade80;
-  --color-error: #f87171;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Fira Code', monospace;
@@ -72,18 +71,61 @@
   padding-inline: 1rem;
 }
 
-/* Hero fade (references/linear-hero-1280.png): flat bg-0 for the top half,
-   then an eased rise through the bottom third to bg-3. Home and Services heroes. */
-@utility hero-fade {
+/* ── Bands ─────────────────────────────────────── */
+/* Band.astro sets `band band-<tone>`; scripts/check-design.mjs reads these class names
+   from dist/ (order, adjacency, contact on band-reading). */
+
+/* Intro fade (references/linear-hero-1280.png): flat for the top half, then an eased
+   rise to the grey end. Text on it can reach the grey end, so it is paper-0 throughout. */
+.band-intro {
+  background-color: var(--color-band-intro-from);
   background-image: linear-gradient(
     to bottom,
-    var(--color-bg-0) 0%,
-    var(--color-bg-0) 50%,
-    #1a1a1a 65%,
-    #2e2e2e 78%,
-    #444444 90%,
-    var(--color-bg-3) 100%
+    var(--color-band-intro-from) 0%,
+    var(--color-band-intro-from) 50%,
+    color-mix(in srgb, var(--color-band-intro-to) 22%, var(--color-band-intro-from)) 65%,
+    color-mix(in srgb, var(--color-band-intro-to) 50%, var(--color-band-intro-from)) 78%,
+    color-mix(in srgb, var(--color-band-intro-to) 80%, var(--color-band-intro-from)) 90%,
+    var(--color-band-intro-to) 100%
   );
+  color: var(--color-paper-0);
+}
+
+.band-content {
+  background-color: var(--color-band-content);
+  color: var(--color-ink-0);
+}
+
+.band-reading {
+  background-color: var(--color-band-reading);
+  color: var(--color-ink-0);
+}
+
+.band-footer {
+  background-color: var(--color-band-footer);
+  color: var(--color-paper-1);
+}
+
+/* The last band of a page takes the spare height, so the footer sits at the bottom
+   of a tall viewport (main is a flex column, BaseLayout). */
+main > .band:last-of-type {
+  flex: 1 0 auto;
+}
+
+/* Focus rings take the band's text colour: the accent is for actions and the wordmark only. */
+:focus-visible {
+  outline: 2px solid var(--color-paper-0);
+  outline-offset: 2px;
+}
+
+.band-content :focus-visible,
+.band-reading :focus-visible {
+  outline-color: var(--color-ink-0);
+}
+
+/* The skip link moves focus to <main>; the target itself shows no ring. */
+#main-content:focus-visible {
+  outline: none;
 }
 
 /* ── Base ──────────────────────────────────────── */
@@ -101,7 +143,7 @@ body {
 .prose {
   --tw-prose-body: var(--color-paper-1);
   --tw-prose-headings: var(--color-paper-0);
-  --tw-prose-links: var(--color-accent-text);
+  --tw-prose-links: var(--color-paper-0);
   --tw-prose-bold: var(--color-paper-0);
   --tw-prose-code: var(--color-paper-0);
   --tw-prose-pre-bg: var(--color-bg-1);
@@ -130,7 +172,7 @@ body {
 
 
 /* ── Prose on light bands (T7: posts, legal) ──── */
-/* Ink text, ink-0 underlined links (§3.1b: accent-text is dark-band-only), grey
+/* Ink text, ink-0 underlined links (design system §4: no blue text links), off-white
    inline-code chips; code blocks keep their dark Shiki theme (pre bg stays bg-1).
    `.prose-ink .prose` re-applies the variables to nested prose (Callout's inner
    `prose prose-sm`), which the global `.prose` block would otherwise reset to the
@@ -146,13 +188,21 @@ body {
   --tw-prose-pre-bg: var(--color-bg-1);
   --tw-prose-pre-code: var(--color-paper-1);
   --tw-prose-quotes: var(--color-ink-1);
-  --tw-prose-quote-borders: var(--color-grey);
-  --tw-prose-hr: var(--color-border-light);
-  --tw-prose-th-borders: var(--color-grey);
-  --tw-prose-td-borders: var(--color-border-light);
+  --tw-prose-quote-borders: var(--color-hairline);
+  --tw-prose-hr: var(--color-hairline);
+  --tw-prose-th-borders: var(--color-hairline);
+  --tw-prose-td-borders: var(--color-hairline);
   --tw-prose-counters: var(--color-ink-1);
   --tw-prose-bullets: var(--color-ink-2);
   --tw-prose-captions: var(--color-ink-1);
+}
+
+
+/* Long German compounds in legal headings ("Verbraucherstreitbeilegung") must not
+   overflow 320px. */
+.prose-ink :where(h1, h2, h3, h4) {
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 
@@ -170,7 +220,7 @@ body {
 
 
 .prose-ink :where(code):not(:where(pre *)) {
-  background-color: var(--color-grey);
+  background-color: var(--color-band-content);
   color: var(--color-ink-0);
 }
 
@@ -198,7 +248,7 @@ body {
 
 
 .anchor-link:hover {
-  color: var(--color-accent-text);
+  color: var(--color-paper-0);
 }
 
 
@@ -222,7 +272,7 @@ body {
 
 :root {
   --pagefind-ui-scale: 0.9;
-  --pagefind-ui-primary: var(--color-accent-text);
+  --pagefind-ui-primary: var(--color-paper-0);
   --pagefind-ui-text: var(--color-paper-0);
   --pagefind-ui-background: var(--color-bg-1);
   --pagefind-ui-border: var(--color-border);
@@ -246,14 +296,16 @@ body {
 
 
 .pagefind-ui__search-input:focus {
-  border-color: var(--color-accent-text) !important;
+  border-color: var(--color-paper-0) !important;
   outline: none !important;
-  box-shadow: 0 0 0 2px var(--color-accent-text) !important;
+  box-shadow: 0 0 0 2px var(--color-paper-0) !important;
 }
 
 
 .pagefind-ui__result-link {
-  color: var(--color-accent-text) !important;
+  color: var(--color-paper-0) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
 }
 
 
@@ -269,26 +321,6 @@ body {
 
 .pagefind-ui__message {
   color: var(--color-paper-2) !important;
-}
-
-
-/* ── Card shadows ────────────────────────────── */
-
-.card-shadow {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-
-[data-card]:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .card-shadow,
-  [data-card]:hover {
-    transition: none;
-  }
 }
 
 
@@ -319,7 +351,7 @@ body {
 
 
 .prose sup a[data-footnote-ref] {
-  color: var(--color-accent-text);
+  color: var(--color-paper-0);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.75rem;
@@ -332,7 +364,7 @@ body {
 
 
 .prose [data-footnote-backref] {
-  color: var(--color-accent-text);
+  color: var(--color-paper-0);
   text-decoration: none;
   font-size: 0.75rem;
 }
@@ -345,7 +377,7 @@ body {
 
 /* Footnotes on the light reading band */
 .prose-ink .footnotes {
-  border-top-color: var(--color-border-light);
+  border-top-color: var(--color-hairline);
 }
 
 
@@ -364,7 +396,7 @@ body {
 
 .prose-ink [data-sidenote] {
   color: var(--color-ink-1);
-  border-left-color: var(--color-grey);
+  border-left-color: var(--color-hairline);
 }
 
 
@@ -396,7 +428,7 @@ body {
 
 
 [data-sidenote] .sidenote-marker {
-  color: var(--color-accent-text);
+  color: var(--color-paper-0);
   font-weight: 600;
   font-size: 0.75rem;
   margin-right: 0.25rem;
@@ -415,11 +447,8 @@ body {
     --sidenote-gap: 2rem;
   }
 
-  /* Only the post body reserves the gutter (PostLayout); legal prose stays centred. */
-  .prose-sidenotes {
-    padding-right: calc(var(--sidenote-width) + var(--sidenote-gap));
-  }
-
+  /* The reading column stays centred at 608px; sidenotes hang into the right margin:
+     640 + 304 + 32 + 280 = 1256px, inside a 1280px viewport. */
   [data-sidenote] {
     display: block;
     float: right;

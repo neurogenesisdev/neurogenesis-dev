@@ -1,0 +1,25 @@
+---
+// ListEntry — one entry of a List: a left-aligned title and whatever follows it.
+// `meta` is a small line above the title (projects: the year).
+interface Props {
+  title: string;
+  href?: string;
+  meta?: string;
+}
+
+const { title, href, meta } = Astro.props;
+---
+
+<li class="py-8 first:pt-0 last:pb-0">
+  {meta && <p class="text-sm font-semibold text-ink-1">{meta}</p>}
+  <h2 class:list={['text-lg font-semibold leading-snug', meta && 'mt-1']}>
+    {href ? (
+      <a href={href} target="_blank" rel="noopener" class="underline decoration-1 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-2">{title}</a>
+    ) : (
+      title
+    )}
+  </h2>
+  <div class="mt-2 text-ink-1">
+    <slot />
+  </div>
+</li>

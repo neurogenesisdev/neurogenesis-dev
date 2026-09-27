@@ -1,0 +1,44 @@
+---
+// AboutIntro — the /about variant of the intro band (design system §5): headshot beside a
+// 608px text column; in the column the H1, the city line, then the "What I do" paragraph
+// and the "Currently" line as the intro text. All left-aligned. Three arrangements:
+//   below md    88px photo beside name + city, text at full width underneath
+//   md to 74rem [240px photo | text column ≤ 608px], the pair centred as a whole
+//   from 74rem  the text column (608px) is centred on the page, on the axis of the bands
+//               below; the photo hangs into the margin to its left, 32px gap
+// 74rem, not lg: the photo needs 304 + 32 + 240 = 576px left of the page axis plus the 16px
+// gutter, i.e. a 1184px viewport.
+import { Image } from 'astro:assets';
+import Band from './Band.astro';
+import headshot from '../assets/about/headshot.webp';
+
+interface Props {
+  name: string;
+  city: string;
+  paragraphs: string[];
+}
+
+const { name, city, paragraphs } = Astro.props;
+---
+
+<Band tone="intro">
+  <div class="relative mx-auto grid max-w-[38rem] grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 md:max-w-[56rem] md:grid-cols-[15rem_minmax(0,1fr)] md:gap-x-12 min-[74rem]:max-w-[38rem] min-[74rem]:grid-cols-1">
+    <Image
+      src={headshot}
+      alt={name}
+      width={240}
+      height={240}
+      widths={[88, 176, 240, 480]}
+      sizes="(min-width: 48rem) 240px, 88px"
+      loading="eager"
+      class="size-22 self-start md:row-span-2 md:size-60 min-[74rem]:absolute min-[74rem]:right-full min-[74rem]:top-0 min-[74rem]:mr-8"
+    />
+    <div class="self-center md:self-start">
+      <h1 class="text-2xl font-semibold tracking-tight xs:text-3xl md:text-4xl">{name}</h1>
+      <p class="mt-1 text-base xs:text-lg md:mt-2">{city}</p>
+    </div>
+    <div class="col-span-2 mt-8 space-y-4 leading-relaxed md:col-span-1 md:col-start-2 md:mt-6 min-[74rem]:col-start-1">
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</Band>

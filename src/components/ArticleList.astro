@@ -1,0 +1,29 @@
+---
+// ArticleList — post cards in one 672px column, with the search trigger above and the
+// pagination below. Used inside a content band: /articles (in the newsletter band's
+// `before` slot), /articles/page/N, series and tag pages.
+import type { CollectionEntry } from 'astro:content';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import SearchButton from './SearchButton.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  /** Renders the search trigger; the page mounts SearchModal. */
+  search?: boolean;
+  pagination?: { currentPage: number; totalPages: number };
+}
+
+const { posts, search = false, pagination } = Astro.props;
+---
+
+<div class="mx-auto max-w-[42rem]">
+  {search && <div class="mb-6 flex justify-end"><SearchButton /></div>}
+  <div class="space-y-4">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+  {pagination && (
+    <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} basePath="/articles" />
+  )}
+  <slot />
+</div>

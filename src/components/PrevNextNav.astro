@@ -6,12 +6,12 @@ interface Props {
 
 const { prevPost, nextPost } = Astro.props;
 
-// White reading band (T7): ink text, ink-0 underlined titles (§3.1b).
+// White reading band: ink text, underlined titles (design system §4).
 const show = prevPost || nextPost;
 ---
 
 {show && (
-  <nav class="mt-8 flex items-start justify-between gap-4 border-t border-border-light pt-8" aria-label="Previous and next posts">
+  <nav class="mt-8 flex items-start justify-between gap-4 border-t border-hairline pt-8" aria-label="Previous and next posts">
     <div class="flex-1">
       {prevPost && (
         <a href={`/articles/${prevPost.slug}`} class="group block">

@@ -1,22 +1,20 @@
 ---
-// /de/datenschutz (T7, §3.1b): navy intro (title + Stand) → white prose band → charcoal footer.
+// /de/datenschutz (design system §6): intro (Stand line) → body (reading).
 // The German text is the binding one (ADR-0038); its source is src/content/legal/datenschutz.md.
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../../components/Band.astro';
-import { SITE } from '../../lib/constants';
+import Intro from '../../components/Intro.astro';
+import { SITE, formatLegalDate } from '../../lib/constants';
+import { c } from '../../i18n/copy';
 
 const entry = await getEntry('legal', 'datenschutz');
 if (!entry) {
   throw new Error('Legal entry "datenschutz" not found');
 }
 const { Content } = await render(entry);
-const updated = entry.data.updated.toLocaleDateString('de-DE', {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const legal = c('de').legal;
+const updated = `${legal.updated}: ${formatLegalDate(entry.data.updated, 'de')}`;
 ---
 
 <BaseLayout
@@ -25,15 +23,11 @@ const updated = entry.data.updated.toLocaleDateString('de-DE', {
   lang="de"
   alternates={{ en: '/privacy', de: '/de/datenschutz' }}
   switchTo="/privacy"
-  fillMain
 >
-  <Band tone="navy" id="datenschutz">
-    <h1 class="break-words text-2xl font-semibold tracking-tight xs:text-3xl sm:text-4xl">{entry.data.title}</h1>
-    <p class="mt-3 text-sm text-paper-1">Stand: {updated}</p>
-  </Band>
+  <Intro title={legal.privacy} line={updated} />
 
-  <Band tone="white" id="erklaerung" class="flex-1">
-    <div class="mx-auto max-w-prose text-left prose prose-ink">
+  <Band tone="reading" id="erklaerung">
+    <div class="prose prose-ink mx-auto max-w-[38rem]">
       <Content />
     </div>
   </Band>

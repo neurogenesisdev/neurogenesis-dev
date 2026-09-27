@@ -1,0 +1,42 @@
+---
+// Intro — the first band of every page (design system §5): H1 plus exactly one line,
+// centred. `height="screen"` is the home page: the band fills the viewport under the
+// header (3.75rem). The default slot holds the optional button (home, /services); the
+// `meta` slot the date row of an article.
+import Band from './Band.astro';
+
+interface Props {
+  title: string;
+  line?: string;
+  height?: 'content' | 'screen';
+  /** `display` is the name on home; `title` everything else. */
+  size?: 'display' | 'title';
+  id?: string;
+}
+
+const { title, line, height = 'content', size = 'title', id } = Astro.props;
+
+const containerClass =
+  height === 'screen'
+    ? 'flex min-h-[calc(100svh-3.75rem)] flex-col items-center justify-center py-16 text-center'
+    : 'flex flex-col items-center py-16 text-center sm:py-24';
+const titleClass =
+  size === 'display'
+    ? 'text-4xl font-semibold tracking-tight sm:text-6xl'
+    : 'max-w-3xl text-balance break-words text-[1.75rem] font-semibold leading-tight tracking-tight xs:text-3xl sm:text-5xl sm:leading-[1.1]';
+---
+
+<Band tone="intro" id={id} containerClass={containerClass}>
+  <h1 class={titleClass}>{title}</h1>
+  {Astro.slots.has('meta') && (
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm">
+      <slot name="meta" />
+    </div>
+  )}
+  {line && (
+    <p class:list={['max-w-[38rem] text-pretty', size === 'display' ? 'mt-5 text-lg sm:text-2xl' : 'mt-5 text-base sm:text-lg']}>{line}</p>
+  )}
+  {Astro.slots.has('default') && (
+    <p class="mt-8"><slot /></p>
+  )}
+</Band>

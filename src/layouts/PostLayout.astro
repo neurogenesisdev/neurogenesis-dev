@@ -1,18 +1,19 @@
 ---
-// PostLayout (T7, §3.1b): navy intro band (breadcrumb, title, meta, search) → white reading
-// band (series nav, TOC, prose-ink body, tags/share, prev/next, related, comments) → the shared
-// NewsletterBand → charcoal footer. Code blocks stay dark inside the white band; footnotes
-// render as sidenotes from 1280px (rehype-sidenotes, width reserved on the reading column).
+// PostLayout (design system §6): intro (title, date · reading time, summary) → body
+// (reading: search, series nav, TOC, prose-ink body, tags/share, prev/next, related) →
+// newsletter (content) → footer. Articles are EN-only (ADR-0038). Code blocks stay dark
+// inside the white band; footnotes render as sidenotes from 1280px (rehype-sidenotes), in
+// the margin right of the centred column.
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import Band from '../components/Band.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
+import Intro from '../components/Intro.astro';
 import SeriesNav from '../components/SeriesNav.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import PostFooter from '../components/PostFooter.astro';
 import PrevNextNav from '../components/PrevNextNav.astro';
-import NewsletterBand from '../components/NewsletterBand.astro';
+import Newsletter from '../components/Newsletter.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import LinkPreview from '../components/LinkPreview.astro';
@@ -20,7 +21,6 @@ import RelatedPosts from '../components/RelatedPosts.astro';
 import MermaidInit from '../components/MermaidInit.astro';
 import SearchButton from '../components/SearchButton.astro';
 import SearchModal from '../components/SearchModal.astro';
-import { NEWSLETTER_COPY } from '../i18n/t5-copy';
 import { formatDate, readingTime, isSameDay } from '../lib/utils';
 
 interface SeriesPost {
@@ -45,8 +45,9 @@ const showUpdatedDate = entry.data.updatedDate && !isSameDay(entry.data.date, en
 // E2: Auto-generated OG fallback -- file at public/og/{slug}.png
 const autoOgPath = !entry.data.cover ? `/og/${entry.id}.png` : undefined;
 
-// Reading column: 65ch, plus the sidenote gutter from 1280px (global.css --sidenote-*).
-const columnClass = 'mx-auto max-w-prose text-left xl:max-w-[calc(65ch+var(--sidenote-width)+var(--sidenote-gap))]';
+// Reading column: 608px, centred on the page. From 1280px the sidenotes hang into the
+// right margin (global.css --sidenote-*), like the headshot on /about.
+const columnClass = 'mx-auto max-w-[38rem]';
 ---
 
 <BaseLayout
@@ -64,46 +65,39 @@ const columnClass = 'mx-auto max-w-prose text-left xl:max-w-[calc(65ch+var(--sid
 
   <ReadingProgress />
 
-  <!-- 1. Intro on navy: breadcrumb, title, meta and the search trigger, centred by Band. -->
-  <Band tone="navy" id="post-intro">
-    <header class="mx-auto max-w-prose">
-      <Breadcrumb tone="navy" items={[
-        { label: 'Home', href: '/' },
-        { label: 'Articles', href: '/articles' },
-        { label: entry.data.title },
-      ]} />
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{entry.data.title}</h1>
-      <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-paper-1">
-        <time datetime={entry.data.date.toISOString()}>
-          {formatDate(entry.data.date)}
-        </time>
-        {showUpdatedDate && (
-          <>
-            <span aria-hidden="true">&middot;</span>
-            <span class="text-accent-text text-xs">
-              Updated <time datetime={entry.data.updatedDate!.toISOString()}>
-                {formatDate(entry.data.updatedDate!)}
-              </time>
-            </span>
-          </>
-        )}
-        <span aria-hidden="true">&middot;</span>
-        <span>{readingTime(entry.body)}</span>
-      </div>
-      <div class="mt-6 flex justify-center"><SearchButton /></div>
-    </header>
-  </Band>
+  <!-- 1. Intro: title, date · reading time, summary. -->
+  <Intro title={entry.data.title} line={entry.data.excerpt} id="post-intro">
+    <Fragment slot="meta">
+      <time datetime={entry.data.date.toISOString()}>
+        {formatDate(entry.data.date)}
+      </time>
+      {showUpdatedDate && (
+        <>
+          <span aria-hidden="true">&middot;</span>
+          <span>
+            Updated <time datetime={entry.data.updatedDate!.toISOString()}>
+              {formatDate(entry.data.updatedDate!)}
+            </time>
+          </span>
+        </>
+      )}
+      <span aria-hidden="true">&middot;</span>
+      <span>{readingTime(entry.body)}</span>
+    </Fragment>
+  </Intro>
 
-  <!-- 2. The article on white. Body left-aligned inside the centred band. -->
-  <Band tone="white" id="post">
+  <!-- 2. The article on the white reading band, in one centred column. -->
+  <Band tone="reading" id="post">
     <article class={columnClass}>
+      <div class="mb-6 flex justify-end"><SearchButton /></div>
+
       {entry.data.series && seriesPosts && (
         <SeriesNav seriesName={entry.data.series} currentSlug={entry.id} posts={seriesPosts} />
       )}
 
       <TableOfContents headings={headings} />
 
-      <div class="prose prose-ink prose-sidenotes max-w-none">
+      <div class="prose prose-ink max-w-none">
         <slot />
       </div>
 
@@ -117,8 +111,8 @@ const columnClass = 'mx-auto max-w-prose text-left xl:max-w-[calc(65ch+var(--sid
     </article>
   </Band>
 
-  <!-- 3. Newsletter: the same band as home (NewsletterBand, one source). -->
-  <NewsletterBand lang="en" copy={NEWSLETTER_COPY} />
+  <!-- 3. Newsletter: the same module as /newsletter and /articles. -->
+  <Newsletter lang="en" />
 
   <SearchModal />
   <ImageLightbox />

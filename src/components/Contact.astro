@@ -1,0 +1,39 @@
+---
+// Contact — one component on home, /services, /about and /contact, always on the white
+// reading band (design system §5): H2 → email link → booking button → reply line, centred
+// and stacked. Slots:
+//   form     above the email (/contact; the form itself is task S2)
+//   default  continues the band under the reply line (/about: Socials)
+// `note` sits beside the button (/contact: "– free, 30 minutes"); `reply` under it.
+// /contact passes no heading: its H1 already says "Contact".
+import Band from './Band.astro';
+import BandHeading from './BandHeading.astro';
+import Button from './Button.astro';
+import ObfuscatedEmail from './ObfuscatedEmail.astro';
+import { BOOKING_URL } from '../lib/constants';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  heading?: string;
+  reply?: string;
+  note?: string;
+}
+
+const { lang, heading, reply, note } = Astro.props;
+const ui = t(lang);
+---
+
+<Band tone="reading" id="contact" module="contact">
+  <div class="text-center">
+    {heading && <BandHeading>{heading}</BandHeading>}
+    <slot name="form" />
+    <p class:list={['text-lg', heading && 'mt-8']}><ObfuscatedEmail /></p>
+    <p class="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+      <Button href={BOOKING_URL} external>{ui.buttons.book}</Button>
+      {note && <span class="text-ink-1">{note}</span>}
+    </p>
+    {reply && <p class="mt-4 text-ink-1">{reply}</p>}
+  </div>
+  <slot />
+</Band>

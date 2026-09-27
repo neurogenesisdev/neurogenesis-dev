@@ -1,0 +1,21 @@
+---
+// 404, both languages (design system §6): intro → footer. Cloudflare Pages serves the
+// nearest 404.html, so /de/* misses get the German page.
+// Copy: the design system's proposal (i18n/copy.ts), pending Luis's approval.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Intro from '../Intro.astro';
+import { c } from '../../i18n/copy';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = c(lang).notFound;
+---
+
+<BaseLayout title={copy.title} description={copy.line} lang={lang} switchTo={lang === 'en' ? '/de/' : '/'}>
+  <meta slot="head" name="robots" content="noindex" />
+  <Intro title={copy.title} line={copy.line} />
+</BaseLayout>

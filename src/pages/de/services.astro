@@ -1,38 +1,5 @@
 ---
-// DE /de/services. Copy lives here (ADR-0038); layout in components/pages/ServicesPage.astro.
-// Every string verbatim from web-presence.md "/services copy — T5 (settled)";
-// the Automation card uses the short version from the visual-reset brief (2026-09-24).
-// Wording rules: no claimed experience, no plural "Kunden", no "Agentur", Sie.
-// The process block (heading settled in R2) is shared with the DE home: i18n/t5-copy.ts.
 import ServicesPage from '../../components/pages/ServicesPage.astro';
-import type { ServicesCopy } from '../../components/pages/ServicesPage.astro';
-import { t } from '../../i18n/ui';
-import { offerCards, aboutText, processCopy } from '../../i18n/t5-copy';
-
-const ui = t('de');
-
-const copy: ServicesCopy = {
-  title: ui.nav.services,
-  description: ui.offer,
-  hero: {
-    offer: ui.offer,
-    expansion:
-      'Sie sagen, was Sie brauchen – ich baue es und kümmere mich um die Technik. Impressum, Datenschutzerklärung, Suchmaschinen-Grundlagen und Barrierefreiheit sind von Anfang an eingebaut. Website und Automatisierung kommen aus einer Hand – Sie sprechen direkt mit dem, der es baut. Alles läuft in Ihrem Namen und gehört Ihnen; wenn Sie sich nicht selbst darum kümmern möchten, übernehme ich das.',
-    book: ui.buttons.book,
-  },
-  cards: offerCards('de'),
-  price:
-    'Preise auf Anfrage – Festpreis nach einem kostenlosen 30-Minuten-Gespräch und einer kurzen Rücksprache.',
-  process: processCopy('de'),
-  about: {
-    title: 'Über mich',
-    text: aboutText('de'),
-  },
-  contact: {
-    title: ui.nav.contact,
-    reply: 'Antwort in der Regel innerhalb von 1 Werktag.',
-  },
-};
 ---
 
-<ServicesPage lang="de" copy={copy} />
+<ServicesPage lang="de" />

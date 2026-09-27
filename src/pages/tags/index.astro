@@ -1,7 +1,12 @@
 ---
+// /tags: intro → tag list (content). Not in the design system's inventory; it 302s to
+// /articles while nothing is published (public/_redirects). Same skeleton as every page.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Band from '../../components/Band.astro';
+import Intro from '../../components/Intro.astro';
 import { isPostVisible } from '../../lib/content-filters';
+import { ARTICLES_EN } from '../../i18n/copy';
 
 const posts = await getCollection('blog', (post) => isPostVisible(post));
 
@@ -13,27 +18,27 @@ for (const post of posts) {
 }
 
 const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+const copy = ARTICLES_EN.tags;
 ---
 
-<BaseLayout title="Tags" description="Browse posts by tag on neurogenesis.dev">
-  <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">Tags</h1>
-    <p class="mt-2 text-paper-2">Browse all topics. Select a tag to see related posts.</p>
+<BaseLayout title={copy.title} description="Browse posts by tag on neurogenesis.dev">
+  <Intro title={copy.title} line={copy.line} />
 
+  <Band tone="content" id="tags">
     {sortedTags.length > 0 ? (
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mx-auto flex max-w-[38rem] flex-wrap justify-center gap-3">
         {sortedTags.map(([tag, count]) => (
           <a
             href={`/tags/${tag}`}
-            class="inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-1 px-3 py-1.5 text-sm text-paper-2 hover:text-accent-text hover:border-bg-2 transition-colors duration-150"
+            class="inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 text-sm text-ink-1 transition-colors duration-150 hover:border-ink-0 hover:text-ink-0"
           >
             {tag}
-            <span class="text-xs opacity-60">({count})</span>
+            <span class="text-xs">({count})</span>
           </a>
         ))}
       </div>
     ) : (
-      <p class="mt-8 text-paper-2 italic">No tags yet.</p>
+      <p class="text-center text-ink-1">{copy.empty}</p>
     )}
-  </div>
+  </Band>
 </BaseLayout>

@@ -12,10 +12,10 @@ interface Props {
 const { tags, title, url, showShare } = Astro.props;
 ---
 
-<footer class="mt-8 pt-8 border-t border-border-light space-y-6">
+<footer class="mt-8 pt-8 border-t border-hairline space-y-6">
   {tags.length > 0 && (
     <div>
-      <TagList tags={tags} linkable={true} tone="light" />
+      <TagList tags={tags} linkable={true} />
     </div>
   )}
   {showShare && (
