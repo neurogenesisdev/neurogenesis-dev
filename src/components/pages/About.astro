@@ -197,10 +197,11 @@ const sections = [
     <p class="mt-4">{c.contact.reply}</p>
   </Band>
 
-  <!-- 3. Socials (off-white): "Name – line", names link out (light band: ink-0 underline). -->
+  <!-- 3. Socials (off-white): "Name – line", names link out (light band: ink-0 underline).
+       The list is as wide as its longest line and centred under the heading; items left-aligned. -->
   <Band tone="offwhite" id="socials">
     <h2 class={bandHeadingClass}>{c.socials.title}</h2>
-    <ul class="mx-auto mt-8 max-w-[38rem] list-disc space-y-2 pl-5 text-left leading-relaxed text-ink-1">
+    <ul class="mx-auto mt-8 w-fit max-w-[38rem] list-disc space-y-2 pl-5 text-left leading-relaxed text-ink-1">
       {c.socials.items.map((social) => (
         <li>
           {/* Name on the tag's own line: whitespace inside the <a> would be underlined. */}
