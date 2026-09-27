@@ -1,4 +1,4 @@
-// Settled T5 copy shared by Home and /services (web-presence.md "/services copy — T5 (settled)";
+// Settled T5 copy shared by Home and /services (cards, process, About) (web-presence.md "/services copy — T5 (settled)";
 // the Automation card uses the short version from the visual-reset brief, 2026-09-24).
 // One source so the home cards and About teaser cannot drift from /services again.
 import type { Lang } from './ui';
@@ -50,9 +50,44 @@ const ABOUT: Record<Lang, string> = {
   de: 'Ich baue seit 2025 Websites und Automatisierungen – bisher für eigene Projekte, aktuell die erste Website für einen Kunden. Sie bekommen dafür volle Aufmerksamkeit, direkten Kontakt und einen fairen Einstiegspreis.',
 };
 
+export interface ProcessCopy {
+  title: string;
+  steps: string[];
+}
+
+// "How a project runs": one source for Home and /services (R2). Steps verbatim from
+// web-presence.md T5; DE heading settled in R2.
+const PROCESS: Record<Lang, ProcessCopy> = {
+  en: {
+    title: 'How a project runs',
+    steps: [
+      "Free 30-minute call: what you need, what's realistic.",
+      'You work out what you want – with my questions and a short to-do list.',
+      "Fixed price, in writing, with what's included and what isn't.",
+      'Build, with a preview link and a written update every week.',
+      'Handover: everything in your name. Maintenance & Support optional.',
+    ],
+  },
+  de: {
+    title: 'So läuft ein Projekt ab',
+    steps: [
+      'Kostenloses 30-Minuten-Gespräch: was Sie brauchen, was realistisch ist.',
+      'Sie klären für sich, was Sie wollen – mit meinen Fragen und einer kurzen To-do-Liste.',
+      'Festpreis, schriftlich, mit dem, was drin ist und was nicht.',
+      'Umsetzung mit Vorschau-Link und jede Woche einem schriftlichen Update.',
+      'Übergabe: alles in Ihrem Namen. Wartung & Support optional.',
+    ],
+  },
+};
+
 /** The three offer cards (Website / Automation / Maintenance & Support). */
 export function offerCards(lang: Lang): OfferCard[] {
   return CARDS[lang];
+}
+
+/** "How a project runs": heading + five steps, shared by Home and /services. */
+export function processCopy(lang: Lang): ProcessCopy {
+  return PROCESS[lang];
 }
 
 /** The settled "About" paragraph. */

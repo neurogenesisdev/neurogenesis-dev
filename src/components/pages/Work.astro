@@ -1,7 +1,7 @@
 ---
-// /work and /de/work (T6): reverse-chronological project list, brittanychiang.com model
+// /projects and /de/projects (T6 as /work, renamed in R2): reverse-chronological project list, brittanychiang.com model
 // (references/chiang-work-1280.png), not a résumé. Copy objects live in the page files
-// (src/pages/work.astro, src/pages/de/work.astro) per ADR-0038; entries come from
+// (src/pages/projects.astro, src/pages/de/projects.astro) per ADR-0038; entries come from
 // content/projects/ (published only). Bands: navy intro (centred h1 + lead) → off-white
 // list (entry bodies left-aligned) → charcoal footer. No hero, therefore no booking button.
 //
@@ -32,7 +32,7 @@ interface Props {
 }
 
 const { lang, copy } = Astro.props;
-const alternates = { en: '/work', de: '/de/work' };
+const alternates = { en: '/projects', de: '/de/projects' };
 
 const projects = (await getCollection('projects', ({ data }) => data.published)).sort(
   (a, b) => b.data.year - a.data.year || a.data.order - b.data.order

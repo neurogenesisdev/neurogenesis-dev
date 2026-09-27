@@ -2,7 +2,9 @@
 // Header — site shell top bar (site/t2, visual reset).
 // Left: the boxed NEUROGENESIS DEV logo only (references/huberman-logo.png: square-cornered
 // rectangle, 2px accent border, accent uppercase text, wide tracking, generous padding).
-// Right: primary nav, Contact as the single accent action, and the EN/DE LangSwitch.
+// Right: primary nav (R2: Services · Projects · Articles · Newsletter · About), Contact as the
+// single accent action, and the EN/DE LangSwitch. Five links plus the logo need the bar from
+// lg; below lg the links live in the MobileMenu, Contact stays in the bar at every width.
 // Sticky, solid bg-0, no backdrop blur, no client JS on desktop.
 import { NAV_LINKS, CONTACT_LINK, langRoot, isActivePath } from '../lib/constants';
 import type { Lang } from '../i18n/ui';
@@ -37,9 +39,9 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
       </span>
     </a>
 
-    <div class="flex items-center gap-2 sm:gap-4 md:gap-6">
+    <div class="flex items-center gap-2 sm:gap-4 lg:gap-6">
       <!-- Desktop nav -->
-      <div class="hidden sm:flex items-center gap-4 md:gap-6">
+      <div class="hidden lg:flex items-center gap-6">
         {links.map((link) => (
           <a
             href={link.href}
@@ -68,9 +70,9 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
         <LangSwitch lang={lang} alternates={alternates} switchTo={switchTo} />
       </div>
 
-      <!-- Mobile nav -->
+      <!-- Mobile nav (below lg). The switch is in the bar from sm, so it shows here only below sm. -->
       <MobileMenu links={links}>
-        <div class="mt-1 border-t border-border px-3 pt-2">
+        <div class="mt-1 border-t border-border px-3 pt-2 sm:hidden">
           <LangSwitch lang={lang} alternates={alternates} switchTo={switchTo} />
         </div>
       </MobileMenu>

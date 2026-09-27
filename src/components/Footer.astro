@@ -1,9 +1,12 @@
 ---
-// Footer — Huberman structure (references/huberman-footer.png): link columns on top
-// (Pages · Updates · Legal), a hairline divider, then copyright left and social icons right.
+// Footer — Huberman structure (references/huberman-footer.png), R2 arrangement: three link
+// columns (Pages · Updates · Contact), each centred, the group centred on the page as a whole
+// (equal-width columns, so Updates sits on the page axis); below md the columns stack. Under
+// them the legal fine print on one centred line, a full-width hairline, then copyright left
+// and social icons right.
 // Charcoal band, paper-0 headings, paper-1 links (paper-2 fails 3:1 on charcoal — check-contrast.mjs).
-// No Contact link here: Contact lives in the header only. No accent: blue is the booking action.
-import { SITE, SOCIAL_LINKS, NAV_LINKS } from '../lib/constants';
+// No accent: blue is the booking action.
+import { SITE, SOCIAL_LINKS, NAV_LINKS, CONTACT_LINK } from '../lib/constants';
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -21,14 +24,13 @@ const legal = lang === 'de'
 const columns = [
   { heading: strings.footer.pages, links: NAV_LINKS(lang) },
   // Newsletter is EN-only (ADR-0038): same target from both languages.
-  { heading: strings.footer.updates, links: [{ label: strings.footer.newsletter, href: '/newsletter' }] },
-  {
-    heading: strings.footer.legal,
-    links: [
-      { label: strings.footer.impressum, href: legal.impressum },
-      { label: strings.footer.privacy, href: legal.privacy },
-    ],
-  },
+  { heading: strings.footer.updates, links: [{ label: strings.nav.newsletter, href: '/newsletter' }] },
+  { heading: strings.nav.contact, links: [CONTACT_LINK(lang)] },
+];
+
+const finePrint = [
+  { label: strings.footer.impressum, href: legal.impressum },
+  { label: strings.footer.privacy, href: legal.privacy },
 ];
 
 const linkClass = 'text-sm text-paper-1 hover:text-paper-0 transition-colors duration-150';
@@ -72,10 +74,10 @@ const socials: { key: keyof typeof SOCIAL_LINKS; label: string; path: string }[]
 
 <footer class="bg-charcoal text-paper-1">
   <div class="site-container py-12 sm:py-14">
-    <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-12">
+    <div class="mx-auto grid w-fit gap-y-10 text-center md:grid-cols-3 md:gap-x-16">
       {columns.map((column) => (
         <div>
-          <h2 class="text-sm font-semibold text-paper-0">{column.heading}</h2>
+          <h2 class="text-sm font-bold text-paper-0">{column.heading}</h2>
           <ul class="mt-4 flex flex-col gap-2.5">
             {column.links.map((link) => (
               <li>
@@ -87,7 +89,16 @@ const socials: { key: keyof typeof SOCIAL_LINKS; label: string; path: string }[]
       ))}
     </div>
 
-    <hr class="mt-12 border-0 border-t border-paper-2/40" />
+    <p class="mt-12 flex items-center justify-center gap-2 text-xs text-paper-1">
+      {finePrint.map((link, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">&middot;</span>}
+          <a href={link.href} class="py-1 hover:text-paper-0 transition-colors duration-150">{link.label}</a>
+        </>
+      ))}
+    </p>
+
+    <hr class="mt-6 border-0 border-t border-paper-2/40" />
 
     <div class="flex flex-col items-center justify-between gap-5 pt-6 sm:flex-row">
       <p class="text-sm text-paper-1">&copy; {year} {SITE.author}</p>

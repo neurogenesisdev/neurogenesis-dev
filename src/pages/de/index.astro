@@ -1,15 +1,14 @@
 ---
 // DE home. Copy lives here (ADR-0038); layout in components/pages/Home.astro.
-// German copy from the Mentor is pending. Only four sources are used verbatim:
-// the offer line and button label from ui.ts, the /services cards and About
-// paragraph (i18n/t5-copy.ts), the five T5 process steps and the T5 "Über mich" sentences
-// from web-presence.md.
+// German copy from the Mentor is pending. Only these sources are used verbatim:
+// the offer line and button label from ui.ts; the /services cards, the process block
+// (heading settled in R2) and the About paragraph from i18n/t5-copy.ts.
 // Everything else is a TODO(Mentor) placeholder — never machine-translated prose.
 // Newsletter band omitted: the form is EN-only (ADR-0038).
 import Home from '../../components/pages/Home.astro';
 import type { HomeCopy } from '../../components/pages/Home.astro';
 import { t } from '../../i18n/ui';
-import { offerCards, aboutText } from '../../i18n/t5-copy';
+import { offerCards, aboutText, processCopy } from '../../i18n/t5-copy';
 import { LEGAL_NAME } from '../../lib/constants';
 
 const ui = t('de');
@@ -32,16 +31,7 @@ const copy: HomeCopy = {
       { src: '/media/n8n-canvas-poster.png', alt: TODO, caption: TODO }, // TODO(Mentor)
     ],
   },
-  process: {
-    title: TODO, // TODO(Mentor)
-    steps: [
-      'Kostenloses 30-Minuten-Gespräch: was Sie brauchen, was realistisch ist.',
-      'Sie klären für sich, was Sie wollen – mit meinen Fragen und einer kurzen To-do-Liste.',
-      'Festpreis, schriftlich, mit dem, was drin ist und was nicht.',
-      'Umsetzung mit Vorschau-Link und jede Woche einem schriftlichen Update.',
-      'Übergabe: alles in Ihrem Namen. Wartung & Support optional.',
-    ],
-  },
+  process: processCopy('de'),
   about: {
     title: ui.nav.about,
     text: aboutText('de'),

@@ -3,9 +3,9 @@ import type { Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
-  /** Render the box's own heading + blurb. Home passes false: its band supplies the heading. */
+  /** Render the form's own heading + blurb. NewsletterBand passes false except on /newsletter. */
   heading?: boolean;
-  /** Home's navy band: no box, centred, white input on navy (check-contrast: paper-0 on navy). */
+  /** Navy band (NewsletterBand): no box, centred, white input on navy (check-contrast: paper-0 and paper-1 on navy). */
   plain?: boolean;
 }
 
@@ -25,7 +25,7 @@ const privacyHref = lang === 'de' ? '/de/datenschutz' : '/privacy';
     {heading && (
       <>
         <h3 class="text-lg font-semibold text-paper-0">Stay in the loop</h3>
-        <p class="mt-1 text-sm text-paper-2">
+        <p class:list={['mt-1 text-sm', plain ? 'text-paper-1' : 'text-paper-2']}>
           Get notified when I publish new posts. No spam, unsubscribe anytime.
         </p>
       </>

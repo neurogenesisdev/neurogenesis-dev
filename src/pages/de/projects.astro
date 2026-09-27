@@ -1,5 +1,5 @@
 ---
-// DE /de/work. Copy lives here (ADR-0038); layout in components/pages/Work.astro.
+// DE /de/projects (R2: renamed from /de/work). Copy lives here (ADR-0038); layout in components/pages/Work.astro.
 // Wording rules (web-presence.md): Sie, no claimed experience, no "Kunden" plural, no "Agentur".
 import Work from '../../components/pages/Work.astro';
 import type { WorkCopy } from '../../components/pages/Work.astro';
@@ -9,7 +9,7 @@ import { LEGAL_NAME } from '../../lib/constants';
 const ui = t('de');
 
 const copy: WorkCopy = {
-  title: ui.nav.work,
+  title: ui.nav.projects,
   description: `Projekte von ${LEGAL_NAME}: diese zweisprachige Astro-Website auf Cloudflare Pages und ein Automatisierungs-Stack mit n8n, Claude API und Telegram-Assistent.`,
   lead: 'Projekte, die ich baue und betreibe, neueste zuerst.',
   empty: 'Noch nichts veröffentlicht.',

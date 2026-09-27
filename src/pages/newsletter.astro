@@ -1,24 +1,22 @@
 ---
+// /newsletter (R2, §3.1b): the shared navy NewsletterBand as the page band → charcoal footer.
+// EN-only (ADR-0038). Copy unchanged from before R2 except the back link.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import NewsletterForm from '../components/NewsletterForm.astro';
+import NewsletterBand from '../components/NewsletterBand.astro';
+import type { NewsletterCopy } from '../i18n/t5-copy';
+
+const copy: NewsletterCopy = {
+  title: 'Newsletter',
+  lead: 'Get new posts delivered to your inbox. I write about software engineering, science, biohacking, and building in public. No spam — unsubscribe anytime.',
+};
 ---
 
-<BaseLayout title="Newsletter" description="Subscribe to get new posts delivered to your inbox — no spam, unsubscribe anytime.">
-  <div class="site-container py-12">
-    <h1 class="text-3xl font-semibold text-paper-0">Newsletter</h1>
-    <p class="mt-4 text-paper-1">
-      Get new posts delivered to your inbox. I write about software engineering,
-      science, biohacking, and building in public. No spam — unsubscribe anytime.
-    </p>
-
-    <div class="mt-8">
-      <NewsletterForm />
-    </div>
-
-    <p class="mt-8 text-sm text-paper-2">
+<BaseLayout title="Newsletter" description="Subscribe to get new posts delivered to your inbox — no spam, unsubscribe anytime." fillMain>
+  <NewsletterBand lang="en" copy={copy} page class="flex-1">
+    <p class="mt-8 text-sm">
       <a href="/articles" class="text-accent-text hover:underline">
-        &larr; Browse the blog
+        &larr; Browse articles
       </a>
     </p>
-  </div>
+  </NewsletterBand>
 </BaseLayout>

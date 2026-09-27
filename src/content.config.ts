@@ -37,7 +37,7 @@ const blog = defineCollection({
 /** One string per site language (ADR-0038: EN at /, DE under /de/). */
 const localized = z.object({ en: z.string(), de: z.string() });
 
-// Projects: the /work list (T6). Frontmatter only — there are no detail pages.
+// Projects: the /projects list (T6, renamed from /work in R2). Frontmatter only — there are no detail pages.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './content/projects' }),
   schema: z.object({

@@ -11,17 +11,16 @@ export const DEFAULT_LANG: Lang = 'en';
 export interface UiStrings {
   nav: {
     services: string;
-    work: string;
+    projects: string;
     articles: string;
+    newsletter: string;
     about: string;
     contact: string;
   };
   footer: {
-    /** Column headings (references/huberman-footer.png). */
+    /** Column headings (references/huberman-footer.png); the Contact column uses nav.contact. */
     pages: string;
     updates: string;
-    legal: string;
-    newsletter: string;
     impressum: string;
     privacy: string;
   };
@@ -41,16 +40,15 @@ export interface UiStrings {
 const en: UiStrings = {
   nav: {
     services: 'Services',
-    work: 'Work',
+    projects: 'Projects',
     articles: 'Articles',
+    newsletter: 'Newsletter',
     about: 'About',
     contact: 'Contact',
   },
   footer: {
     pages: 'Pages',
     updates: 'Updates',
-    legal: 'Legal',
-    newsletter: 'Newsletter',
     impressum: 'Impressum',
     privacy: 'Privacy',
   },
@@ -69,16 +67,15 @@ const en: UiStrings = {
 const de: UiStrings = {
   nav: {
     services: 'Leistungen',
-    work: 'Projekte',
+    projects: 'Projekte',
     articles: 'Artikel',
+    newsletter: 'Newsletter',
     about: 'Über mich',
     contact: 'Kontakt',
   },
   footer: {
     pages: 'Seiten',
     updates: 'Updates',
-    legal: 'Rechtliches',
-    newsletter: 'Newsletter',
     impressum: 'Impressum',
     privacy: 'Datenschutz',
   },

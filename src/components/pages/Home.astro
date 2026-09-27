@@ -13,7 +13,7 @@ import NewsletterBand from '../NewsletterBand.astro';
 import Process from '../Process.astro';
 import { BOOKING_URL, LEGAL_NAME } from '../../lib/constants';
 import type { Lang } from '../../i18n/ui';
-import type { NewsletterCopy } from '../../i18n/t5-copy';
+import type { NewsletterCopy, ProcessCopy } from '../../i18n/t5-copy';
 
 export interface HomeTile {
   src: string;
@@ -27,8 +27,8 @@ export interface HomeCopy {
   hero: { offer: string; book: string };
   offers: { title: string; items: { title: string; description: string }[] };
   automation: { title: string; lead: string; tiles: HomeTile[] };
-  /** Five one-sentence steps (web-presence.md T5). */
-  process: { title: string; steps: string[] };
+  /** Heading + five one-sentence steps (i18n/t5-copy.ts, shared with /services). */
+  process: ProcessCopy;
   about: { title: string; text: string; link: { href: string; label: string } };
   /** Newsletter is EN-only (ADR-0038): omit on DE. */
   newsletter?: NewsletterCopy;

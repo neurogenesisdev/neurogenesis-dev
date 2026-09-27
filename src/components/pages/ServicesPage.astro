@@ -4,14 +4,15 @@
 // component only lays out the bands: gradient mini-hero (offer line as H1, no name, the single
 // booking button) → navy cards + plain price line → off-white process → white About → grey
 // contact block (heading, email link, reply line — no button) → charcoal footer.
-// Unlinked + noindex until the FDR-005 gate opens (SERVICES_LIVE in constants.ts
-// controls the nav; the sitemap filter is in astro.config.mjs).
+// Live since R2: linked from the header and footer, indexable, in the sitemap. SERVICES_LIVE
+// (constants.ts) is the FDR-005 gate: false drops the nav link and sets noindex again.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Band from '../Band.astro';
 import Process from '../Process.astro';
 import ObfuscatedEmail from '../ObfuscatedEmail.astro';
-import { BOOKING_URL } from '../../lib/constants';
+import { BOOKING_URL, SERVICES_LIVE } from '../../lib/constants';
 import type { Lang } from '../../i18n/ui';
+import type { ProcessCopy } from '../../i18n/t5-copy';
 
 export interface ServicesCard {
   title: string;
@@ -27,7 +28,7 @@ export interface ServicesCopy {
   cards: ServicesCard[];
   /** Plain centred price sentence under the cards. */
   price: string;
-  process: { title: string; steps: string[] };
+  process: ProcessCopy;
   about: { title: string; text: string };
   contact: { title: string; reply: string };
 }
@@ -44,7 +45,7 @@ const bookClass =
 ---
 
 <BaseLayout title={copy.title} description={copy.description} lang={lang} alternates={alternates}>
-  <meta slot="head" name="robots" content="noindex, nofollow" />
+  {!SERVICES_LIVE && <meta slot="head" name="robots" content="noindex, nofollow" />}
 
   <!-- 1. Mini-hero: outreach lands here without seeing the home hero. Same black→grey fade. -->
   <section class="w-full hero-fade text-paper-0" id="offer">

@@ -10,8 +10,12 @@ export const SITE = {
   twitter: '@neurogenesisdev',
 } as const;
 
-/** Flip to true once /services is ready to be linked from the header. */
-export const SERVICES_LIVE = false;
+/**
+ * FDR-005 gate, open since R2 (2026-09-27): /services is in the header and footer nav and
+ * indexable. `false` takes it out of the nav and sets noindex again; the sitemap has no
+ * services filter any more (astro.config.mjs), so re-add one there if the gate ever closes.
+ */
+export const SERVICES_LIVE: boolean = true;
 
 export interface NavLink {
   label: string;
@@ -23,16 +27,21 @@ export function langRoot(lang: Lang): string {
   return lang === 'en' ? '/' : `/${lang}/`;
 }
 
-/** Primary nav for the header. Services is included only when SERVICES_LIVE. */
+/**
+ * Primary nav, in the settled order (R2): Services · Projects · Articles · Newsletter · About.
+ * Header, mobile menu and the footer Pages column all render this list.
+ * Services is included only when SERVICES_LIVE.
+ */
 export function NAV_LINKS(lang: Lang = 'en'): NavLink[] {
   const strings = t(lang);
   const root = langRoot(lang);
   const links: NavLink[] = [];
   if (SERVICES_LIVE) links.push({ label: strings.nav.services, href: `${root}services` });
   links.push(
-    { label: strings.nav.work, href: `${root}work` },
-    // Articles are EN-only (ADR-0038): same target from both languages.
+    { label: strings.nav.projects, href: `${root}projects` },
+    // Articles and the newsletter are EN-only (ADR-0038): same target from both languages.
     { label: strings.nav.articles, href: '/articles' },
+    { label: strings.nav.newsletter, href: '/newsletter' },
     { label: strings.nav.about, href: `${root}about` }
   );
   return links;

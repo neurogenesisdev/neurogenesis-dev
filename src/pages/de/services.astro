@@ -3,15 +3,13 @@
 // Every string verbatim from web-presence.md "/services copy — T5 (settled)";
 // the Automation card uses the short version from the visual-reset brief (2026-09-24).
 // Wording rules: no claimed experience, no plural "Kunden", no "Agentur", Sie.
-// The process heading is not in the source: TODO(Mentor) placeholder as on the DE home.
+// The process block (heading settled in R2) is shared with the DE home: i18n/t5-copy.ts.
 import ServicesPage from '../../components/pages/ServicesPage.astro';
 import type { ServicesCopy } from '../../components/pages/ServicesPage.astro';
 import { t } from '../../i18n/ui';
-import { offerCards, aboutText } from '../../i18n/t5-copy';
+import { offerCards, aboutText, processCopy } from '../../i18n/t5-copy';
 
 const ui = t('de');
-// TODO(Mentor): placeholder line, same phrase as the T3 stubs.
-const TODO = 'Folgt in Kürze.';
 
 const copy: ServicesCopy = {
   title: ui.nav.services,
@@ -25,16 +23,7 @@ const copy: ServicesCopy = {
   cards: offerCards('de'),
   price:
     'Preise auf Anfrage – Festpreis nach einem kostenlosen 30-Minuten-Gespräch und einer kurzen Rücksprache.',
-  process: {
-    title: TODO, // TODO(Mentor)
-    steps: [
-      'Kostenloses 30-Minuten-Gespräch: was Sie brauchen, was realistisch ist.',
-      'Sie klären für sich, was Sie wollen – mit meinen Fragen und einer kurzen To-do-Liste.',
-      'Festpreis, schriftlich, mit dem, was drin ist und was nicht.',
-      'Umsetzung mit Vorschau-Link und jede Woche einem schriftlichen Update.',
-      'Übergabe: alles in Ihrem Namen. Wartung & Support optional.',
-    ],
-  },
+  process: processCopy('de'),
   about: {
     title: 'Über mich',
     text: aboutText('de'),

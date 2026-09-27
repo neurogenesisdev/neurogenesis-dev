@@ -1,5 +1,5 @@
 ---
-// MobileMenu — details/summary disclosure for the primary nav on small screens.
+// MobileMenu — details/summary disclosure for the primary nav below lg.
 // Receives the same links as the desktop nav; Contact lives outside it in Header.
 // The default slot renders after the links (Header puts the EN/DE switch there below sm).
 import { isActivePath, type NavLink } from '../lib/constants';
@@ -14,7 +14,7 @@ const pathname = Astro.url.pathname;
 const isActive = (href: string): boolean => isActivePath(pathname, href);
 ---
 
-<div class="sm:hidden" data-mobile-menu>
+<div class="lg:hidden" data-mobile-menu>
   <details class="group">
     <summary
       class="flex items-center justify-center size-9 rounded-md sm:size-10 text-paper-1 hover:text-paper-0 transition-colors duration-150 cursor-pointer list-none [&::-webkit-details-marker]:hidden"

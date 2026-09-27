@@ -158,7 +158,7 @@ function isValidInternalLink(href: string): boolean {
     return publishedTags.has(tagMatch[1]);
   }
 
-  // /projects/<slug> detail pages were removed in T6 (redirected to /work): such links are dead.
+  // /projects/<slug> detail pages were removed in T6; /projects is the list page (R2), /projects/<slug> links are dead.
 
   // Known routes that are dynamic but valid
   if (clean === '/rss.xml') return true;
