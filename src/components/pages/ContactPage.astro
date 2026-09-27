@@ -2,7 +2,8 @@
 // /contact, both languages (design system §6, §7): intro → contact (reading): form, then
 // email + "Book a call" – free, 30 minutes. The form posts to functions/api/contact.ts.
 // The Turnstile script is loaded here and nowhere else; public/_headers allows
-// challenges.cloudflare.com on /contact only.
+// challenges.cloudflare.com on /contact only. It renders nothing by itself
+// (render=explicit) and calls renderContactTurnstile, defined in ContactForm, when ready.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Contact from '../Contact.astro';
 import ContactForm from '../ContactForm.astro';
@@ -20,7 +21,7 @@ const alternates = { en: '/contact', de: '/de/contact' };
 ---
 
 <BaseLayout title={copy.title} description={copy.line} lang={lang} alternates={alternates}>
-  <script is:inline slot="head" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script is:inline slot="head" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=renderContactTurnstile" defer></script>
 
   <Intro title={copy.title} line={copy.line} />
 
