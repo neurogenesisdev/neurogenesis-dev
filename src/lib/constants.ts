@@ -70,27 +70,6 @@ export const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/neurogenesisdev/',
 } as const;
 
-/**
- * /about layout (design system §5, R5): two variants until Luis has chosen from the
- * screenshots in .shots/r5/.
- *   A  intro = headshot, name, city; What I do, The name, Interests on off-white
- *   B  all of that in the intro band
- * Socials sit on white in both.
- */
-export type AboutLayout = 'A' | 'B';
-export const ABOUT_LAYOUT: AboutLayout = 'A';
-
-/**
- * Intro band of layout A from md up (phones keep the 88px photo beside the name), two
- * sub-variants until Luis has chosen from .shots/r5/about-intro-*:
- *   right   name + city on the left edge of the 608px text column, the 240px headshot to
- *           their right
- *   center  name + city centred on the page axis, the 240px headshot to their left
- * The gap is 32px in both; photo and name block share one horizontal axis.
- */
-export type AboutIntroLayout = 'right' | 'center';
-export const ABOUT_INTRO: AboutIntroLayout = 'center';
-
 export const CONTACT_EMAIL = 'luiswg@neurogenesis.dev';
 /**
  * Cloudflare Turnstile site key for the /contact widget, from the build variable

@@ -1,25 +1,15 @@
 ---
-// AboutIntro — the /about variant of the intro band (design system §5): headshot, H1 and
-// the city line, then whatever the slot holds. All text left-aligned.
-// Below md, both layouts: 88px photo beside name + city, slot text at full width underneath.
-//
-// Layout A passes nothing. From md up the 240px photo and the name block share one
-// horizontal axis, 32px apart (ABOUT_INTRO, lib/constants.ts):
-//   right   name + city on the left edge of the centred 608px column, the photo to their
-//           right
-//   center  the name block is as wide as its text and centred on the page axis; the photo
-//           hangs to its left, out of the flow, so it cannot shift the block
-//
-// Layout B passes the text blocks:
-//   md to 74rem [240px photo | text column ≤ 608px], the pair centred as a whole
-//   from 74rem  the text column (608px) is centred on the page, on the axis of the bands
-//               below; the photo hangs into the margin to its left, 32px gap
-// 74rem, not lg: the photo needs 304 + 32 + 240 = 576px left of the page axis plus the 16px
-// gutter, i.e. a 1184px viewport.
+// AboutIntro — the /about variant of the intro band (design system §5, R5): headshot, H1
+// and the city line, nothing else. Text left-aligned. Two arrangements:
+//   below 50rem  88px photo beside name + city, in the 608px column
+//   from 50rem   the name block is as wide as its text and centred on the page axis; the
+//                240px photo hangs to its left at 32px, out of the flow, so it cannot
+//                shift the block. Photo and name block share one horizontal axis.
+// 50rem, not md: left of the page axis the photo needs half the name block (100px) + 32 +
+// 240px plus the 16px gutter, i.e. a 776px viewport; at 768px it would sit in the gutter.
 import { Image } from 'astro:assets';
 import Band from './Band.astro';
 import headshot from '../assets/about/headshot.webp';
-import { ABOUT_INTRO } from '../lib/constants';
 
 interface Props {
   name: string;
@@ -27,66 +17,25 @@ interface Props {
 }
 
 const { name, city } = Astro.props;
-const hasText = Astro.slots.has('default');
-
-const phone = {
-  wrapper: 'mx-auto grid max-w-[38rem] grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4',
-  photo: 'size-22 self-start',
-  name: 'self-center',
-};
-
-function layout(): { wrapper: string; photo: string; name: string } {
-  if (hasText) {
-    return {
-      wrapper: 'relative md:max-w-[56rem] md:grid-cols-[15rem_minmax(0,1fr)] md:gap-x-12 min-[74rem]:max-w-[38rem] min-[74rem]:grid-cols-1',
-      photo: 'md:row-span-2 md:size-60 min-[74rem]:absolute min-[74rem]:right-full min-[74rem]:top-0 min-[74rem]:mr-8',
-      name: 'md:self-start',
-    };
-  }
-  switch (ABOUT_INTRO) {
-    case 'right':
-      return {
-        wrapper: 'md:flex md:items-center md:gap-x-8',
-        photo: 'md:order-last md:size-60 md:self-center',
-        name: '',
-      };
-    case 'center':
-      // max-w-none: the photo's containing block is the name block, narrower than 240px.
-      return {
-        wrapper: 'md:relative md:flex md:min-h-60 md:w-fit md:max-w-none md:items-center',
-        photo: 'md:absolute md:right-full md:top-1/2 md:mr-8 md:size-60 md:max-w-none md:-translate-y-1/2',
-        name: '',
-      };
-    default: {
-      const unknown: never = ABOUT_INTRO;
-      throw new Error(`Unknown ABOUT_INTRO: ${String(unknown)}`);
-    }
-  }
-}
-
-const from = layout();
 ---
 
 <Band tone="intro">
-  <div class:list={[phone.wrapper, from.wrapper]} data-about-intro={hasText ? undefined : ABOUT_INTRO}>
+  <div class="mx-auto grid max-w-[38rem] grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 min-[50rem]:relative min-[50rem]:flex min-[50rem]:min-h-60 min-[50rem]:w-fit min-[50rem]:max-w-none min-[50rem]:items-center">
+    <!-- max-w-none: from 50rem the photo's containing block is the name block, narrower
+         than 240px. -->
     <Image
       src={headshot}
       alt={name}
       width={240}
       height={240}
       widths={[88, 176, 240, 480]}
-      sizes="(min-width: 48rem) 240px, 88px"
+      sizes="(min-width: 50rem) 240px, 88px"
       loading="eager"
-      class:list={[phone.photo, from.photo]}
+      class="size-22 self-start min-[50rem]:absolute min-[50rem]:right-full min-[50rem]:top-1/2 min-[50rem]:mr-8 min-[50rem]:size-60 min-[50rem]:max-w-none min-[50rem]:-translate-y-1/2"
     />
-    <div class:list={[phone.name, from.name]} data-about-name>
-      <h1 class="text-2xl font-semibold tracking-tight xs:text-3xl md:text-4xl">{name}</h1>
-      <p class="mt-1 text-base xs:text-lg md:mt-2">{city}</p>
+    <div class="self-center" data-about-name>
+      <h1 class="text-2xl font-semibold tracking-tight xs:text-3xl min-[50rem]:text-4xl">{name}</h1>
+      <p class="mt-1 text-base xs:text-lg min-[50rem]:mt-2">{city}</p>
     </div>
-    {hasText && (
-      <div class="col-span-2 mt-8 md:col-span-1 md:col-start-2 md:mt-6 min-[74rem]:col-start-1">
-        <slot />
-      </div>
-    )}
   </div>
 </Band>
