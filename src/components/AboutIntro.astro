@@ -1,9 +1,16 @@
 ---
-// AboutIntro — the /about variant of the intro band (design system §5): headshot beside a
-// 608px text column; in the column the H1 and the city line, then whatever the slot holds.
-// All left-aligned. Layout A passes nothing (name and city sit at mid-height of the photo),
-// layout B passes the text blocks. Three arrangements:
-//   below md    88px photo beside name + city, text at full width underneath
+// AboutIntro — the /about variant of the intro band (design system §5): headshot, H1 and
+// the city line, then whatever the slot holds. All text left-aligned.
+// Below md, both layouts: 88px photo beside name + city, slot text at full width underneath.
+//
+// Layout A passes nothing. From md up the 240px photo and the name block share one
+// horizontal axis, 32px apart (ABOUT_INTRO, lib/constants.ts):
+//   right   name + city on the left edge of the centred 608px column, the photo to their
+//           right
+//   center  the name block is as wide as its text and centred on the page axis; the photo
+//           hangs to its left, out of the flow, so it cannot shift the block
+//
+// Layout B passes the text blocks:
 //   md to 74rem [240px photo | text column ≤ 608px], the pair centred as a whole
 //   from 74rem  the text column (608px) is centred on the page, on the axis of the bands
 //               below; the photo hangs into the margin to its left, 32px gap
@@ -12,6 +19,7 @@
 import { Image } from 'astro:assets';
 import Band from './Band.astro';
 import headshot from '../assets/about/headshot.webp';
+import { ABOUT_INTRO } from '../lib/constants';
 
 interface Props {
   name: string;
@@ -20,10 +28,47 @@ interface Props {
 
 const { name, city } = Astro.props;
 const hasText = Astro.slots.has('default');
+
+const phone = {
+  wrapper: 'mx-auto grid max-w-[38rem] grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4',
+  photo: 'size-22 self-start',
+  name: 'self-center',
+};
+
+function layout(): { wrapper: string; photo: string; name: string } {
+  if (hasText) {
+    return {
+      wrapper: 'relative md:max-w-[56rem] md:grid-cols-[15rem_minmax(0,1fr)] md:gap-x-12 min-[74rem]:max-w-[38rem] min-[74rem]:grid-cols-1',
+      photo: 'md:row-span-2 md:size-60 min-[74rem]:absolute min-[74rem]:right-full min-[74rem]:top-0 min-[74rem]:mr-8',
+      name: 'md:self-start',
+    };
+  }
+  switch (ABOUT_INTRO) {
+    case 'right':
+      return {
+        wrapper: 'md:flex md:items-center md:gap-x-8',
+        photo: 'md:order-last md:size-60 md:self-center',
+        name: '',
+      };
+    case 'center':
+      // max-w-none: the photo's containing block is the name block, narrower than 240px.
+      return {
+        wrapper: 'md:relative md:flex md:min-h-60 md:w-fit md:max-w-none md:items-center',
+        photo: 'md:absolute md:right-full md:top-1/2 md:mr-8 md:size-60 md:max-w-none md:-translate-y-1/2',
+        name: '',
+      };
+    default: {
+      const unknown: never = ABOUT_INTRO;
+      throw new Error(`Unknown ABOUT_INTRO: ${String(unknown)}`);
+    }
+  }
+}
+
+const from = layout();
 ---
 
 <Band tone="intro">
-  <div class="relative mx-auto grid max-w-[38rem] grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 md:max-w-[56rem] md:grid-cols-[15rem_minmax(0,1fr)] md:gap-x-12 min-[74rem]:max-w-[38rem] min-[74rem]:grid-cols-1">
+  <div class:list={[phone.wrapper, from.wrapper]} data-about-intro={hasText ? undefined : ABOUT_INTRO}>
     <Image
       src={headshot}
       alt={name}
@@ -32,9 +77,9 @@ const hasText = Astro.slots.has('default');
       widths={[88, 176, 240, 480]}
       sizes="(min-width: 48rem) 240px, 88px"
       loading="eager"
-      class="size-22 self-start md:row-span-2 md:size-60 min-[74rem]:absolute min-[74rem]:right-full min-[74rem]:top-0 min-[74rem]:mr-8"
+      class:list={[phone.photo, from.photo]}
     />
-    <div class:list={['self-center', hasText ? 'md:self-start' : 'min-[74rem]:flex min-[74rem]:min-h-60 min-[74rem]:flex-col min-[74rem]:justify-center']}>
+    <div class:list={[phone.name, from.name]} data-about-name>
       <h1 class="text-2xl font-semibold tracking-tight xs:text-3xl md:text-4xl">{name}</h1>
       <p class="mt-1 text-base xs:text-lg md:mt-2">{city}</p>
     </div>
