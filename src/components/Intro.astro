@@ -4,7 +4,6 @@
 // follows. Exceptions:
 //   `hero` (home)   the band is 65 % of the viewport high, the text at mid-height, the
 //                   line one type step larger
-//   `second` slot   a second line under the first (/contact: the email line)
 //   no line         the result pages, H1 only
 // The `meta` slot holds the date row of an article; the `line` slot replaces the `line`
 // prop where the line holds a link.
@@ -32,11 +31,6 @@ const containerClass = `flex flex-col items-center py-16 text-center sm:py-24${h
   {(line || Astro.slots.has('line')) && (
     <p class:list={['mt-5', lineClass]}>
       {Astro.slots.has('line') ? <slot name="line" /> : line}
-    </p>
-  )}
-  {Astro.slots.has('second') && (
-    <p class:list={['mt-3', lineClass]}>
-      <slot name="second" />
     </p>
   )}
 </Band>

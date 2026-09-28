@@ -7,6 +7,8 @@
 // The widget runs in Invisible mode (design system §7) and is rendered explicitly: it
 // shows nothing and only adds the token field to the form.
 // `website` is the honeypot: off-screen, out of the tab order, hidden from assistive tech.
+// The `lead` slot is one paragraph above the form, in the form's column (/contact: the
+// email line).
 import { TURNSTILE_SITE_KEY } from '../lib/constants';
 import { c } from '../i18n/copy';
 import type { Lang } from '../i18n/ui';
@@ -23,44 +25,51 @@ const fieldClass =
   'mt-1.5 block w-full rounded-md border border-ink-2 bg-surface-0 px-3 py-2 text-base text-ink-0';
 ---
 
-<form method="post" action="/api/contact" class="mx-auto max-w-[32rem] space-y-5 text-left">
-  <input type="hidden" name="lang" value={lang} />
-  <div class="sr-only" aria-hidden="true">
-    <label for="contact-website">Website</label>
-    <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
-  </div>
+<div class="mx-auto max-w-[32rem] text-left">
+  {Astro.slots.has('lead') && (
+    <p class="mb-8 text-pretty text-base">
+      <slot name="lead" />
+    </p>
+  )}
+  <form method="post" action="/api/contact" class="space-y-5">
+    <input type="hidden" name="lang" value={lang} />
+    <div class="sr-only" aria-hidden="true">
+      <label for="contact-website">Website</label>
+      <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
 
-  <div>
-    <label for="contact-name" class={labelClass}>{copy.name}</label>
-    <input id="contact-name" type="text" name="name" required maxlength="200" autocomplete="name" class={fieldClass} />
-  </div>
-  <div>
-    <label for="contact-email" class={labelClass}>{copy.email}</label>
-    <input id="contact-email" type="email" name="email" required maxlength="320" autocomplete="email" class={fieldClass} />
-  </div>
-  <div>
-    <label for="contact-message" class={labelClass}>{copy.message}</label>
-    <textarea id="contact-message" name="message" required minlength="10" maxlength="5000" rows="7" class={fieldClass}></textarea>
-  </div>
+    <div>
+      <label for="contact-name" class={labelClass}>{copy.name}</label>
+      <input id="contact-name" type="text" name="name" required maxlength="200" autocomplete="name" class={fieldClass} />
+    </div>
+    <div>
+      <label for="contact-email" class={labelClass}>{copy.email}</label>
+      <input id="contact-email" type="email" name="email" required maxlength="320" autocomplete="email" class={fieldClass} />
+    </div>
+    <div>
+      <label for="contact-message" class={labelClass}>{copy.message}</label>
+      <textarea id="contact-message" name="message" required minlength="10" maxlength="5000" rows="7" class={fieldClass}></textarea>
+    </div>
 
-  <div class="text-center">
-    <!-- Invisible widget: the box holds the token field and takes no space. It sits in the
-         button's block so that it is not a row of its own in the form's spacing. -->
-    <div data-turnstile data-sitekey={TURNSTILE_SITE_KEY} data-language={lang}></div>
-    <!-- Called by the Turnstile script once it has loaded (onload parameter, ContactPage).
-         Inline and classic, so it is defined before that deferred script runs. -->
-    <script is:inline>
-      window.renderContactTurnstile = function () {
-        const box = document.querySelector('[data-turnstile]');
-        if (!box || !window.turnstile) return;
-        window.turnstile.render(box, {
-          sitekey: box.dataset.sitekey,
-          language: box.dataset.language,
-        });
-      };
-    </script>
-    <button type="submit" class="btn px-5 py-2.5 text-sm">
-      {copy.send}
-    </button>
-  </div>
-</form>
+    <div class="text-center">
+      <!-- Invisible widget: the box holds the token field and takes no space. It sits in the
+           button's block so that it is not a row of its own in the form's spacing. -->
+      <div data-turnstile data-sitekey={TURNSTILE_SITE_KEY} data-language={lang}></div>
+      <!-- Called by the Turnstile script once it has loaded (onload parameter, ContactPage).
+           Inline and classic, so it is defined before that deferred script runs. -->
+      <script is:inline>
+        window.renderContactTurnstile = function () {
+          const box = document.querySelector('[data-turnstile]');
+          if (!box || !window.turnstile) return;
+          window.turnstile.render(box, {
+            sitekey: box.dataset.sitekey,
+            language: box.dataset.language,
+          });
+        };
+      </script>
+      <button type="submit" class="btn px-5 py-2.5 text-sm">
+        {copy.send}
+      </button>
+    </div>
+  </form>
+</div>

@@ -73,7 +73,7 @@ export interface SiteCopy {
     title: string;
     /** /contact intro line. */
     line: string;
-    /** Second intro line of /contact; `{email}` is where the address goes. */
+    /** /contact, above the form; `{email}` is where the address goes. */
     emailLine: string;
     /** /contact form (design system §7). `error` holds `{email}` where the address goes. */
     form: { name: string; email: string; message: string; send: string; success: string; error: string };
