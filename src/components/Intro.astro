@@ -1,20 +1,28 @@
 ---
-// Intro — the first band of every page (design system v2 §5): H1 plus exactly one line,
-// centred, content height on every page, home included. No button: where a call is the
-// next step the booking band follows. The `meta` slot holds the date row of an article;
-// the `line` slot replaces the `line` prop where the line holds a link (/contact/error).
+// Intro — the first band of every page (design system v2 §5, R5): H1 plus one line,
+// centred, content height. No button: where a call is the next step the booking band
+// follows. Exceptions:
+//   `hero` (home)   the band is 65 % of the viewport high, the text at mid-height, the
+//                   line one type step larger
+//   `second` slot   a second line under the first (/contact: the email line)
+//   no line         the result pages, H1 only
+// The `meta` slot holds the date row of an article; the `line` slot replaces the `line`
+// prop where the line holds a link.
 import Band from './Band.astro';
 
 interface Props {
   title: string;
   line?: string;
   id?: string;
+  hero?: boolean;
 }
 
-const { title, line, id } = Astro.props;
+const { title, line, id, hero = false } = Astro.props;
+const lineClass = ['max-w-[38rem] text-pretty', hero ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'];
+const containerClass = `flex flex-col items-center py-16 text-center sm:py-24${hero ? ' min-h-[65svh] justify-center' : ''}`;
 ---
 
-<Band tone="intro" id={id} containerClass="flex flex-col items-center py-16 text-center sm:py-24">
+<Band tone="intro" id={id} containerClass={containerClass}>
   <h1 class="max-w-3xl text-balance break-words text-[1.75rem] font-semibold leading-tight tracking-tight xs:text-3xl sm:text-5xl sm:leading-[1.1]">{title}</h1>
   {Astro.slots.has('meta') && (
     <div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm">
@@ -22,8 +30,13 @@ const { title, line, id } = Astro.props;
     </div>
   )}
   {(line || Astro.slots.has('line')) && (
-    <p class="mt-5 max-w-[38rem] text-pretty text-base sm:text-lg">
+    <p class:list={['mt-5', lineClass]}>
       {Astro.slots.has('line') ? <slot name="line" /> : line}
+    </p>
+  )}
+  {Astro.slots.has('second') && (
+    <p class:list={['mt-3', lineClass]}>
+      <slot name="second" />
     </p>
   )}
 </Band>

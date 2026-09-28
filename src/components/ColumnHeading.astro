@@ -1,0 +1,11 @@
+---
+// ColumnHeading — the H2 inside a text column, on the column's left edge (design system §3).
+// /about uses it for every heading, Socials included (R5).
+interface Props {
+  id?: string;
+}
+
+const { id } = Astro.props;
+---
+
+<h2 id={id} class="text-xl font-semibold tracking-tight sm:text-2xl"><slot /></h2>

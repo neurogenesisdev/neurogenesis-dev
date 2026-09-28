@@ -4,8 +4,8 @@
 // /contact/sent or /contact/error. Field names and limits mirror the function.
 // The Turnstile widget needs its script (loaded by ContactPage, /contact only); without
 // JS the post carries no token and the visitor lands on the error page with the email.
-// The widget is rendered explicitly: the normal size is 300px wide and would overflow the
-// 288px a 320px screen leaves, so a form narrower than 300px gets the compact one.
+// The widget runs in Invisible mode (design system §7) and is rendered explicitly: it
+// shows nothing and only adds the token field to the form.
 // `website` is the honeypot: off-screen, out of the tab order, hidden from assistive tech.
 import { TURNSTILE_SITE_KEY } from '../lib/constants';
 import { c } from '../i18n/copy';
@@ -43,27 +43,24 @@ const fieldClass =
     <textarea id="contact-message" name="message" required minlength="10" maxlength="5000" rows="7" class={fieldClass}></textarea>
   </div>
 
-  <!-- Managed widget; min-h reserves the normal size's 65px so the button does not jump. -->
-  <div data-turnstile data-sitekey={TURNSTILE_SITE_KEY} data-language={lang} class="min-h-[65px]"></div>
-  <!-- Called by the Turnstile script once it has loaded (onload parameter, ContactPage).
-       Inline and classic, so it is defined before that deferred script runs. -->
-  <script is:inline>
-    window.renderContactTurnstile = function () {
-      const box = document.querySelector('[data-turnstile]');
-      const form = box && box.closest('form');
-      if (!box || !form || !window.turnstile) return;
-      window.turnstile.render(box, {
-        sitekey: box.dataset.sitekey,
-        language: box.dataset.language,
-        theme: 'light',
-        size: form.clientWidth < 300 ? 'compact' : 'normal',
-      });
-    };
-  </script>
-
-  <p class="text-center">
+  <div class="text-center">
+    <!-- Invisible widget: the box holds the token field and takes no space. It sits in the
+         button's block so that it is not a row of its own in the form's spacing. -->
+    <div data-turnstile data-sitekey={TURNSTILE_SITE_KEY} data-language={lang}></div>
+    <!-- Called by the Turnstile script once it has loaded (onload parameter, ContactPage).
+         Inline and classic, so it is defined before that deferred script runs. -->
+    <script is:inline>
+      window.renderContactTurnstile = function () {
+        const box = document.querySelector('[data-turnstile]');
+        if (!box || !window.turnstile) return;
+        window.turnstile.render(box, {
+          sitekey: box.dataset.sitekey,
+          language: box.dataset.language,
+        });
+      };
+    </script>
     <button type="submit" class="btn px-5 py-2.5 text-sm">
       {copy.send}
     </button>
-  </p>
+  </div>
 </form>

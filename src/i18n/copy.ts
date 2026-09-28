@@ -1,8 +1,9 @@
 // Page and module copy, EN + DE (design system §1.4: copy has one source).
 // Every string is verbatim from freelance-practice/business/web-presence.md:
 //   "Design rules + copy for the site-wide sweep (2026-09-27)", "/services copy — T5" and
-//   "/about page — settled 2026-09-27", or from site-design-system.md v2 §5 (booking band,
-//   "What I do" heading). Never reword to fit a layout or a check.
+//   "R5 — /about rewrite, home hero, /contact email (2026-09-28)", or from
+//   site-design-system.md v2 §5 (booking band, "What I do" heading). Never reword to fit a
+//   layout or a check. EN copy is in American spelling (design system §6).
 // Exceptions, each marked where it occurs:
 //   - the booking heading is the design system's proposal (v2 §5), pending Luis's approval;
 //   - the Automation card is the short version from the visual reset (2026-09-24), which
@@ -29,7 +30,7 @@ export interface QaCopy {
   answer: string;
 }
 
-export type SocialKey = 'linkedin' | 'github' | 'instagram' | 'x' | 'facebook' | 'threads';
+export type SocialKey = 'linkedin' | 'github' | 'instagram' | 'x' | 'facebook';
 
 export interface SiteCopy {
   /** Shared by home and /services. */
@@ -61,8 +62,8 @@ export interface SiteCopy {
   about: {
     city: string;
     whatIDoTitle: string;
-    whatIDo: string;
-    currently: string;
+    /** Paragraphs. */
+    whatIDo: string[];
     name: { title: string; text: string };
     interests: { title: string; items: string[] };
     socials: { title: string; items: { key: SocialKey; name: string; line: string }[] };
@@ -72,6 +73,8 @@ export interface SiteCopy {
     title: string;
     /** /contact intro line. */
     line: string;
+    /** Second intro line of /contact; `{email}` is where the address goes. */
+    emailLine: string;
     /** /contact form (design system §7). `error` holds `{email}` where the address goes. */
     form: { name: string; email: string; message: string; send: string; success: string; error: string };
   };
@@ -114,7 +117,7 @@ const en: SiteCopy = {
       lead: 'One workflow that runs today: the inbox sorts itself.',
       // Placeholders until T8. EN alt texts carried over.
       tiles: [
-        { src: '/media/demo-inbox-poster.png', alt: 'Demo inbox after the workflow has labelled every mail' },
+        { src: '/media/demo-inbox-poster.png', alt: 'Demo inbox after the workflow has labeled every mail' },
         { src: '/media/n8n-canvas-poster.png', alt: 'The n8n workflow canvas that sorts the demo inbox' },
       ],
       link: 'How it works →',
@@ -165,22 +168,23 @@ const en: SiteCopy = {
   about: {
     city: 'Frankfurt am Main',
     whatIDoTitle: 'What I do',
-    whatIDo:
-      "I build websites and automations for independent professionals, small businesses and creators – as one person, with AI tooling from day one. Self-taught: freeCodeCamp and The Odin Project got me started in 2025; since January 2026 I've been building for real – this site, the automation stack behind it, and currently my first client website. No degree, no team behind me: you talk to the person who builds it.",
-    currently: 'Currently: the first client website, and round two of this site.',
+    whatIDo: [
+      "I build websites and automations for independent professionals, small businesses and creators – on my own, and by choice. Self-taught: freeCodeCamp's free curriculum got me started in 2025; since January 2026 I've been building for real – this site, the automation stack behind it, and my first client website.",
+      "No team behind me, and none needed. The admin and grunt work that eats a solo developer's week – inbox, drafts, boilerplate – runs on automations I built for myself first. What's left is what you're actually paying for: the thinking, the building, and one person who answers for the result.",
+    ],
     name: {
       title: 'The name',
-      text: 'Neurogenesis is the birth of new neurons – the brain rebuilding itself as it learns. Neuro also stands for neural networks, the technology behind the AI tools I build with; artificial and biological learning have more in common than it seems. Genesis is creation. Together: learning and building, with AI.',
+      text: 'Neurogenesis is the growth of new neurons – in adults mostly in the hippocampus, the part of the brain tied to learning and memory. The prefix also points to neural networks, the technique behind the AI models I use and, in automations, offer: artificial and biological networks share one idea – learning by strengthening the right connections. Genesis is creation. The name is the job description: keep learning, keep creating.',
     },
     interests: {
       title: 'Interests',
       items: [
-        'Neuroscience, psychology, philosophy',
+        'Automation and AI – how one person does what used to take a team',
+        'Neuroscience, psychology, philosophy – what I read, listen to and watch most',
         'Languages – German and English natively, French, Italian, learning Japanese',
-        'Music – I sing, accompanying myself on piano and guitar',
+        'Optimization – of body and mind (sleep, light, training, supplements, habits) and of everything else I run: hardware, software, routines',
         'Running (5 km a day) and calisthenics',
-        'AI tooling and automation – how one person does what used to take a team',
-        'Self-improvement and biohacking – physical and mental, behavioural and chemical',
+        'Music – I sing, accompanying myself on piano and guitar',
       ],
     },
     socials: {
@@ -188,16 +192,16 @@ const en: SiteCopy = {
       items: [
         { key: 'linkedin', name: 'LinkedIn', line: 'professional profile' },
         { key: 'github', name: 'GitHub', line: 'code and configs' },
-        { key: 'instagram', name: 'Instagram', line: 'the occasional photo' },
-        { key: 'x', name: 'X', line: 'what I read and who I follow' },
+        { key: 'instagram', name: 'Instagram', line: 'mostly quiet' },
+        { key: 'x', name: 'X', line: 'short thoughts and insights' },
         { key: 'facebook', name: 'Facebook', line: "if that's where you are" },
-        { key: 'threads', name: 'Threads', line: 'the text side of Instagram' },
       ],
     },
   },
   contact: {
     title: 'Contact',
     line: 'A question, a project, or just a hello – write to me or book a call. I usually reply within one working day.',
+    emailLine: 'Prefer your own mail app? {email} – same inbox, same reply time.',
     form: {
       name: 'Name',
       email: 'Email',
@@ -210,7 +214,7 @@ const en: SiteCopy = {
   },
   faq: {
     title: 'FAQ',
-    line: 'Questions people ask before the first call. More will follow from real enquiries.',
+    line: 'Questions people ask before the first call. More will follow from real inquiries.',
     items: [
       {
         question: 'What does a website cost?',
@@ -337,22 +341,23 @@ const de: SiteCopy = {
   about: {
     city: 'Frankfurt am Main',
     whatIDoTitle: 'Was ich mache',
-    whatIDo:
-      'Ich baue Websites und Automatisierungen für Selbstständige, kleine Unternehmen und Creator – allein, mit KI-Werkzeugen vom ersten Tag an. Autodidakt: freeCodeCamp und The Odin Project waren 2025 der Einstieg; seit Januar 2026 baue ich richtig – diese Website, die Automatisierungen dahinter und aktuell die erste Website für einen Kunden. Kein Abschluss, kein Team im Hintergrund: Sie sprechen mit dem, der es baut.',
-    currently: 'Aktuell: die erste Kunden-Website und Runde zwei dieser Seite.',
+    whatIDo: [
+      'Ich baue Websites und Automatisierungen für Selbstständige, kleine Unternehmen und Creator – allein, und mit Absicht. Autodidakt: Der kostenlose Lehrplan von freeCodeCamp war 2025 der Einstieg; seit Januar 2026 baue ich richtig – diese Website, die Automatisierungen dahinter und meine erste Website für einen Kunden.',
+      'Kein Team im Hintergrund, und keins nötig. Die Verwaltungs- und Fleißarbeit, die einem Solo-Entwickler die Woche frisst – Posteingang, Entwürfe, Standardcode – läuft über Automatisierungen, die ich zuerst für mich selbst gebaut habe. Was bleibt, ist das, wofür Sie tatsächlich bezahlen: das Denken, das Bauen und eine Person, die für das Ergebnis geradesteht.',
+    ],
     name: {
       title: 'Der Name',
-      text: 'Neurogenese ist die Entstehung neuer Nervenzellen – das Gehirn baut sich beim Lernen um. Neuro steht auch für neuronale Netze, die Technik hinter den KI-Werkzeugen, mit denen ich baue; künstliches und biologisches Lernen haben mehr gemeinsam, als es scheint. Genesis ist Schöpfung. Zusammen: lernen und bauen, mit KI.',
+      text: 'Neurogenese ist das Entstehen neuer Nervenzellen – bei Erwachsenen vor allem im Hippocampus, dem Teil des Gehirns, der für Lernen und Gedächtnis zuständig ist. Die Vorsilbe verweist auch auf neuronale Netze, die Technik hinter den KI-Modellen, die ich nutze und in Automatisierungen anbiete: Künstliche und biologische Netze teilen eine Idee – Lernen, indem die richtigen Verbindungen gestärkt werden. Genesis ist Schöpfung. Der Name ist die Stellenbeschreibung: weiterlernen, weiter erschaffen.',
     },
     interests: {
       title: 'Interessen',
       items: [
-        'Neurowissenschaft, Psychologie, Philosophie',
+        'Automatisierung und KI – wie eine Person schafft, was früher ein Team brauchte',
+        'Neurowissenschaft, Psychologie, Philosophie – was ich am meisten lese, höre und schaue',
         'Sprachen – Deutsch und Englisch als Muttersprachen, Französisch, Italienisch, dabei Japanisch zu lernen',
-        'Musik – ich singe und begleite mich selbst am Klavier und an der Gitarre',
+        'Optimierung – von Körper und Kopf (Schlaf, Licht, Training, Supplemente, Gewohnheiten) und von allem anderen, das ich betreibe: Hardware, Software, Abläufe',
         'Laufen (täglich 5 km) und Calisthenics',
-        'KI-Werkzeuge und Automatisierung – wie eine Person schafft, was früher ein Team brauchte',
-        'Selbstverbesserung und Biohacking – körperlich und mental, verhaltensbezogen und chemisch',
+        'Musik – ich singe und begleite mich selbst am Klavier und an der Gitarre',
       ],
     },
     socials: {
@@ -360,16 +365,16 @@ const de: SiteCopy = {
       items: [
         { key: 'linkedin', name: 'LinkedIn', line: 'berufliches Profil' },
         { key: 'github', name: 'GitHub', line: 'Code und Konfigurationen' },
-        { key: 'instagram', name: 'Instagram', line: 'gelegentlich ein Foto' },
-        { key: 'x', name: 'X', line: 'was ich lese und wem ich folge' },
+        { key: 'instagram', name: 'Instagram', line: 'meist still' },
+        { key: 'x', name: 'X', line: 'kurze Gedanken und Einsichten' },
         { key: 'facebook', name: 'Facebook', line: 'falls Sie dort unterwegs sind' },
-        { key: 'threads', name: 'Threads', line: 'die Textseite von Instagram' },
       ],
     },
   },
   contact: {
     title: 'Kontakt',
     line: 'Eine Frage, ein Projekt oder einfach ein Hallo – schreiben Sie mir oder buchen Sie ein Gespräch. Antwort in der Regel innerhalb von 1 Werktag.',
+    emailLine: 'Lieber im eigenen Mailprogramm? {email} – gleicher Posteingang, gleiche Antwortzeit.',
     form: {
       name: 'Name',
       email: 'E-Mail',

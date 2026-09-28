@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-updated: 2026-09-27
+updated: 2026-09-28
 ---
 
 ## Präambel
@@ -9,7 +9,7 @@ Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, we
 
 Die verwendeten Begriffe sind nicht geschlechtsspezifisch.
 
-Stand: 27. September 2026
+Stand: 28. September 2026
 
 ## Verantwortlicher
 
@@ -174,7 +174,7 @@ Wir verarbeiten die Daten der Nutzer, um ihnen unsere Online-Dienste zur Verfüg
 * **Erhebung von Zugriffsdaten und Logfiles:** Der Zugriff auf unser Onlineangebot wird in Form von sogenannten "Server-Logfiles" protokolliert. Zu den Serverlogfiles können die Adresse und der Name der abgerufenen Webseiten und Dateien, Datum und Uhrzeit des Abrufs, übertragene Datenmengen, Meldung über erfolgreichen Abruf, Browsertyp nebst Version, das Betriebssystem des Nutzers, Referrer URL (die zuvor besuchte Seite) und im Regelfall IP-Adressen und der anfragende Provider gehören. Die Serverlogfiles können zum einen zu Sicherheitszwecken eingesetzt werden, z. B. um eine Überlastung der Server zu vermeiden (insbesondere im Fall von missbräuchlichen Angriffen, sogenannten DDoS-Attacken), und zum anderen, um die Auslastung der Server und ihre Stabilität sicherzustellen; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO). Löschung von Daten: Logfile-Informationen werden für die Dauer von maximal 30 Tagen gespeichert und danach gelöscht oder anonymisiert. Daten, deren weitere Aufbewahrung zu Beweiszwecken erforderlich ist, sind bis zur endgültigen Klärung des jeweiligen Vorfalls von der Löschung ausgenommen.
 * **Content-Delivery-Network:** Wir setzen ein "Content-Delivery-Network" (CDN) ein. Ein CDN ist ein Dienst, mit dessen Hilfe Inhalte eines Onlineangebotes, insbesondere große Mediendateien, wie Grafiken oder Programm-Skripte, mit Hilfe regional verteilter und über das Internet verbundener Server schneller und sicherer ausgeliefert werden können; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
 * **Cloudflare:** Hosting (Cloudflare Pages), Content-Delivery-Network und Sicherheitsdienste; Dienstanbieter: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA; Website: https://www.cloudflare.com; Datenschutzerklärung: https://www.cloudflare.com/privacypolicy/; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF).
-* **Cloudflare Turnstile:** Schutz des Kontaktformulars vor Spam und Missbrauch; Cloudflare verarbeitet dazu technische Daten und Nutzungsdaten des Browsers (z. B. IP-Adresse, Geräte- und Browserinformationen), um Menschen von Bots zu unterscheiden; Dienstanbieter: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA; Website: https://www.cloudflare.com; Datenschutzerklärung: https://www.cloudflare.com/privacypolicy/; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF). <!-- hand-written, no generator module (2026-09-27); provider fields copied from the Cloudflare entry above -->
+* **Cloudflare Turnstile:** Schutz des Kontaktformulars vor Spam und Missbrauch; Cloudflare verarbeitet dazu technische Daten und Nutzungsdaten des Browsers (z. B. IP-Adresse, Geräte- und Browserinformationen), um Menschen von Bots zu unterscheiden; Dienstanbieter: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA; Website: https://www.cloudflare.com; Datenschutzerklärung: https://www.cloudflare.com/privacypolicy/; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Grundlage Drittlandtransfers: Data Privacy Framework (DPF). Ergänzend gilt der Turnstile Privacy Addendum von Cloudflare: https://www.cloudflare.com/turnstile-privacy-policy/ <!-- hand-written, no generator module (2026-09-27); provider fields copied from the Cloudflare entry above; addendum line 2026-09-28 (Invisible mode) -->
 
 ## Einsatz von Cookies
 

@@ -3,7 +3,8 @@
 // translation; the German text at /de/datenschutz is binding (ADR-0038) and its `updated`
 // field dates both pages. New processor → same commit updates this file and
 // src/content/legal/datenschutz.md. The contact-form, Brevo and Turnstile paragraphs
-// translate the German entries of 2026-09-27 (S2 step 5).
+// translate the German entries of 2026-09-27 (S2 step 5); the Turnstile Privacy Addendum
+// line is of 2026-09-28 (R5). American spelling.
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Band from '../components/Band.astro';
@@ -80,11 +81,11 @@ const updated = `${legal.updated}: ${formatLegalDate(entry.data.updated, 'en')}`
         as part of normal content delivery and analytics operations.
       </p>
 
-      <h2>Contact and enquiry management</h2>
+      <h2>Contact and inquiry management</h2>
       <p>
         When you contact us (e.g. by post, contact form, email, telephone or via social media) and in the context of
-        existing user and business relationships, the details of the enquiring persons are processed to the extent
-        necessary to answer the contact enquiries and any requested measures.
+        existing user and business relationships, the details of the inquiring persons are processed to the extent
+        necessary to answer the contact inquiries and any requested measures.
       </p>
       <ul>
         <li>
@@ -95,7 +96,7 @@ const updated = `${legal.updated}: ${formatLegalDate(entry.data.updated, 'en')}`
         </li>
         <li><strong>Data subjects:</strong> Communication partners.</li>
         <li>
-          <strong>Purposes of processing and legitimate interests:</strong> Communication; organisational and
+          <strong>Purposes of processing and legitimate interests:</strong> Communication; organizational and
           administrative procedures; feedback (e.g. collecting feedback via online form). Provision of our online
           services and user-friendliness.
         </li>
@@ -106,7 +107,7 @@ const updated = `${legal.updated}: ${formatLegalDate(entry.data.updated, 'en')}`
         </li>
         <li>
           <strong>Legal bases:</strong> Legitimate interests (Art. 6(1)(f) GDPR). Performance of a contract and
-          pre-contractual enquiries (Art. 6(1)(b) GDPR).
+          pre-contractual inquiries (Art. 6(1)(b) GDPR).
         </li>
       </ul>
       <p><strong>Further information on processing operations, procedures and services:</strong></p>
@@ -125,7 +126,8 @@ const updated = `${legal.updated}: ${formatLegalDate(entry.data.updated, 'en')}`
           CA 94107, USA; website: <a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer">cloudflare.com</a>;
           <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a>.
           Legal basis: legitimate interests (Art. 6(1)(f) GDPR). Basis for third-country transfers: Data Privacy
-          Framework (DPF).
+          Framework (DPF). Cloudflare's Turnstile Privacy Addendum also applies:
+          <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/turnstile-privacy-policy/</a>
         </li>
       </ul>
       <p>

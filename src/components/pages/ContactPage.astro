@@ -1,6 +1,7 @@
 ---
-// /contact, both languages (design system v2 §6, §7): intro → form with the email link
-// centred under it (content) → booking. The form posts to functions/api/contact.ts.
+// /contact, both languages (design system v2 §6, §7, R5): intro (line, then the email
+// line with the obfuscated link) → form (content) → booking. The form posts to
+// functions/api/contact.ts.
 // The Turnstile script is loaded here and nowhere else; public/_headers allows
 // challenges.cloudflare.com on /contact only. It renders nothing by itself
 // (render=explicit) and calls renderContactTurnstile, defined in ContactForm, when ready.
@@ -20,16 +21,18 @@ interface Props {
 const { lang } = Astro.props;
 const copy = c(lang).contact;
 const alternates = { en: '/contact', de: '/de/contact' };
+const [beforeEmail, afterEmail] = copy.emailLine.split('{email}');
 ---
 
 <BaseLayout title={copy.title} description={copy.line} lang={lang} alternates={alternates}>
   <script is:inline slot="head" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=renderContactTurnstile" defer></script>
 
-  <Intro title={copy.title} line={copy.line} />
+  <Intro title={copy.title} line={copy.line}>
+    <Fragment slot="second">{beforeEmail}<ObfuscatedEmail />{afterEmail}</Fragment>
+  </Intro>
 
   <Band tone="content" id="form">
     <ContactForm lang={lang} />
-    <p class="mt-12 text-center text-lg"><ObfuscatedEmail /></p>
   </Band>
 
   <Booking lang={lang} />

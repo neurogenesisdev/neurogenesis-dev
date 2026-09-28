@@ -22,10 +22,11 @@ for (const [, name, hex] of css.matchAll(
 // One entry for every text/band pair the design system uses (site-design-system.md §2–§5).
 // There is no accent text on any band: links take the band's text colour + underline.
 const pairs = [
-  // Intro band: text runs down the whole fade, so both ends are gated. Only paper-0 is
-  // used on it; paper-1 would fail on the grey end.
+  // Intro band: text runs down the whole fade (/about layout B), so both ends are gated.
+  // Only paper-0 is used on it; paper-1 would fail on the grey end. The end is #707070
+  // since R5; the lightest grey that keeps paper-0 at 4.5:1 is #737373.
   ['paper-0', 'band-intro-from'],
-  ['paper-0', 'band-intro-to'],
+  ['paper-0', 'band-intro-to', 4.5, 'intro gradient end'],
   // Content band (off-white): headings and links ink-0, body and meta ink-1.
   ['ink-0', 'band-content'],
   ['ink-1', 'band-content'],

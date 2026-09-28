@@ -29,7 +29,7 @@
   /* Bands (design system v2 §2): five colours, one meaning each. The intro band is a
      gradient, so it has two stops; the classes are .band-* further down. */
   --color-band-intro-from: #0a0a0a;
-  --color-band-intro-to: #4a4a4a;
+  --color-band-intro-to: #707070;
   --color-band-content: #EEEAE6;
   --color-band-reading: #FFFFFF;
   --color-band-booking: #16263B;
@@ -77,17 +77,19 @@
 /* Band.astro sets `band band-<tone>`; scripts/check-design.mjs reads these class names
    from dist/ (order, adjacency, where the booking band may sit). */
 
-/* Intro fade (references/linear-hero-1280.png): flat for the top half, then an eased
-   rise to the grey end. Text on it can reach the grey end, so it is paper-0 throughout. */
+/* Intro fade (references/linear-hero-1280.png; R5): flat down to 55 % of the band, then an
+   eased rise to the grey end. Text on it can reach the grey end, so it is paper-0
+   throughout; #737373 is the lightest end paper-0 still reads on at 4.5:1
+   (check-contrast.mjs). */
 .band-intro {
   background-color: var(--color-band-intro-from);
   background-image: linear-gradient(
     to bottom,
     var(--color-band-intro-from) 0%,
-    var(--color-band-intro-from) 50%,
-    color-mix(in srgb, var(--color-band-intro-to) 22%, var(--color-band-intro-from)) 65%,
-    color-mix(in srgb, var(--color-band-intro-to) 50%, var(--color-band-intro-from)) 78%,
-    color-mix(in srgb, var(--color-band-intro-to) 80%, var(--color-band-intro-from)) 90%,
+    var(--color-band-intro-from) 55%,
+    color-mix(in srgb, var(--color-band-intro-to) 22%, var(--color-band-intro-from)) 68%,
+    color-mix(in srgb, var(--color-band-intro-to) 50%, var(--color-band-intro-from)) 80%,
+    color-mix(in srgb, var(--color-band-intro-to) 80%, var(--color-band-intro-from)) 91%,
     var(--color-band-intro-to) 100%
   );
   color: var(--color-paper-0);

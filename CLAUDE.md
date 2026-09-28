@@ -203,3 +203,12 @@ At `/session-end`, vault-manager reviews this file and prompts you to create ADR
 - `Newsletter.astro` takes `tone`: `reading` on `/articles` and `/newsletter` (default), `content` under an article. Article pages are not in a production build while every post is a draft; check them with `astro dev`.
 - Project tags: three to five per entry (Zod), one level of abstraction — language, framework, platform/host, core tool. The date column of `/projects` shows `year`; the entries carry no date range.
 - `pkill -f <pattern>` inside a compound Bash command also matches the shell running it: write the pattern as `'http.serve[r] 4175'` or kill by PID.
+
+## Agent notes (2026-09-28, R5)
+- `/about` has two layouts behind `ABOUT_LAYOUT` in `src/lib/constants.ts` (`'A'` ships; `'B'` puts the three text blocks into the intro band). The blocks are one component, `AboutBlocks.astro`; every heading on `/about` is a `ColumnHeading` (left edge of the 608px column). Screenshots of both: `.shots/r5/about-A-*`, `about-B-*`. Once Luis has chosen, delete the constant and the unused branch.
+- To build the other variant without touching `dist/`: flip the constant, `npx astro build --outDir <dir inside the repo>`, flip it back. An `--outDir` on another filesystem (the session scratchpad under `/tmp`) fails with `EXDEV` when Astro moves the images.
+- Intro gradient: flat to 55 %, end `--color-band-intro-to: #707070` (paper-0 on it 4.74:1). `#737373` is the lightest end that keeps paper-0 at 4.5:1 (4.54:1); `#747474` fails. Only paper-0 may sit on the intro band.
+- `Intro.astro`: `hero` (home only: 65svh, text at mid-height, line one step larger), slot `second` (/contact email line), no line at all on the result pages. `check-design.mjs` rule 6 holds `/contact/sent` and `/contact/error` (+ DE) to intro (H1 only) → content (message, `data-result`) → footer.
+- Turnstile runs in Invisible mode: the box sits inside the submit block of `ContactForm.astro` and has no height. Without `PUBLIC_TURNSTILE_SITE_KEY` the build uses Cloudflare's invisible always-pass test key (`1x…BB`); the test secret is unchanged. `check-design.mjs` and screenshots block `https://*`, so the widget is only exercised by a browser run with network.
+- Threads is gone from `SOCIAL_LINKS`, the footer (five icons) and `/about`.
+- EN copy is American spelling; code comments are not copy and were left as they are. Legal dates still use the `en-GB` format ("28 September 2026").

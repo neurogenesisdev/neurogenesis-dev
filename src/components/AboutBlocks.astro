@@ -1,0 +1,39 @@
+---
+// AboutBlocks — the three text blocks of /about: "What I do", "The name", "Interests".
+// One markup source for both layout variants (ABOUT_LAYOUT, design system §5): on the
+// off-white band in A, inside the intro band in B. Headings and text share one left edge.
+// On the intro band the text stays paper-0 throughout: it runs down to the grey end of the
+// fade, where paper-1 fails 4.5:1 (check-contrast.mjs).
+// Copy: i18n/copy.ts, verbatim from web-presence.md § R5 — do not reword.
+import ColumnHeading from './ColumnHeading.astro';
+import { c } from '../i18n/copy';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  tone: 'intro' | 'content';
+}
+
+const { lang, tone } = Astro.props;
+const about = c(lang).about;
+const bodyClass = tone === 'content' ? 'text-ink-1' : undefined;
+---
+
+<div class="space-y-12 leading-relaxed">
+  <div>
+    <ColumnHeading id="what-i-do">{about.whatIDoTitle}</ColumnHeading>
+    <div class:list={['mt-3 space-y-4', bodyClass]}>
+      {about.whatIDo.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+  <div>
+    <ColumnHeading id="name">{about.name.title}</ColumnHeading>
+    <p class:list={['mt-3', bodyClass]}>{about.name.text}</p>
+  </div>
+  <div>
+    <ColumnHeading id="interests">{about.interests.title}</ColumnHeading>
+    <ul class:list={['mt-3 list-disc space-y-2 pl-5', bodyClass]}>
+      {about.interests.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</div>

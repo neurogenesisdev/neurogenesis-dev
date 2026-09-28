@@ -68,18 +68,28 @@ export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/neurogenesisdev/',
   instagram: 'https://www.instagram.com/neurogenesisdev/',
   facebook: 'https://www.facebook.com/neurogenesisdev/',
-  threads: 'https://www.threads.com/@neurogenesisdev',
 } as const;
+
+/**
+ * /about layout (design system §5, R5): two variants until Luis has chosen from the
+ * screenshots in .shots/r5/.
+ *   A  intro = headshot, name, city; What I do, The name, Interests on off-white
+ *   B  all of that in the intro band
+ * Socials sit on white in both.
+ */
+export type AboutLayout = 'A' | 'B';
+export const ABOUT_LAYOUT: AboutLayout = 'A';
 
 export const CONTACT_EMAIL = 'luiswg@neurogenesis.dev';
 /**
  * Cloudflare Turnstile site key for the /contact widget, from the build variable
- * PUBLIC_TURNSTILE_SITE_KEY (GitHub repository variable). Unset or empty → Cloudflare's
- * always-pass test key, which only a test secret accepts: a build without the variable
- * cannot send mail through the production function.
+ * PUBLIC_TURNSTILE_SITE_KEY (GitHub repository variable). The widget runs in Invisible mode
+ * (design system §7). Unset or empty → Cloudflare's always-pass invisible test key, which
+ * only a test secret accepts: a build without the variable cannot send mail through the
+ * production function.
  */
 export const TURNSTILE_SITE_KEY: string =
-  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000BB';
 export const BOOKING_URL = 'https://cal.com/luiswg-neurogenesis';
 export const LEGAL_NAME = 'Luis Gordon';
 export const LEGAL_ADDRESS = ['Am Poloplatz 8', '60528 Frankfurt am Main', 'Deutschland'] as const;

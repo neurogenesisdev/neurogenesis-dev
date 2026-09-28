@@ -7,7 +7,9 @@
 //   4. at most two buttons per page (inside <main>; the header's Contact button-link is
 //      site chrome and not counted);
 //   5. no retired token or string anywhere in dist/ (HTML, CSS, JS), no "30-minute"
-//      inside a link or button.
+//      inside a link or button;
+//   6. the result pages (/contact/sent, /contact/error, EN + DE) are the one exception to
+//      "H1 + one line": intro with the H1 only → the message on the content band → footer.
 // Part 2 opens every page in headless Chromium and compares computed colours: wordmark
 // border, wordmark text, header Contact and every button must all render the accent.
 // Bands are the elements Band.astro renders: <section|footer class="band band-<tone>">.
@@ -31,6 +33,13 @@ const BOOKING_PAGES = new Set([
   'de/services/index.html',
   'contact/index.html',
   'de/contact/index.html',
+]);
+// Where the contact function redirects to (design system §5, R5).
+const RESULT_PAGES = new Set([
+  'contact/sent/index.html',
+  'contact/error/index.html',
+  'de/contact/sent/index.html',
+  'de/contact/error/index.html',
 ]);
 // What the header Contact button rendered on 2026-09-27: the reference for the accent
 // (design system v2 §2). Changing --color-accent means changing this line too.
@@ -121,6 +130,21 @@ function checkPage(html, path) {
   }
   for (const [tag] of html.matchAll(/<[a-z][^>]*\bdata-module="booking"[^>]*>/g)) {
     if (!classTokens(tag).includes('band-booking')) errors.push('Booking module is not on band-booking');
+  }
+
+  if (RESULT_PAGES.has(path)) {
+    const order = list.map((b) => b.tone).join(' → ');
+    if (order !== 'intro → content → footer') {
+      errors.push(`result page: bands are "${order}", expected "intro → content → footer"`);
+    }
+    const inside = (tone) =>
+      new RegExp(`<section\\b[^>]*\\bband-${tone}\\b[^>]*>([\\s\\S]*?)</section>`).exec(html)?.[1] ?? '';
+    const intro = inside('intro');
+    if (!/<h1\b/.test(intro)) errors.push('result page: no H1 in the intro');
+    if (/<p\b/.test(intro)) errors.push('result page: the intro holds a line, expected the H1 only');
+    if (!/<p\b[^>]*\bdata-result="(?:sent|error)"/.test(inside('content'))) {
+      errors.push('result page: no message on the content band');
+    }
   }
 
   const main = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1] ?? '';
