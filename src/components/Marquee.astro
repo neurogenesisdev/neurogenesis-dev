@@ -1,0 +1,23 @@
+---
+// Marquee — the name repeated across a full-width strip (DESIGN.md v3, Components ›
+// Marquee), moved by the scroll itself (view timeline, global.css): still at rest, in the
+// scroll direction while the page scrolls, static where view timelines are unsupported and
+// under reduced motion. Decorative: aria-hidden, the hero eyebrow carries the name.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const repeats = Array.from({ length: 10 });
+---
+
+<div class="marquee py-6 sm:py-8" aria-hidden="true">
+  <div class="marquee-track text-[clamp(2.25rem,6vw+1rem,3.5rem)] font-semibold leading-none tracking-tight text-fg-0">
+    {repeats.map(() => (
+      <>
+        <span>{text}</span>
+        <span class="size-1.5 shrink-0 rounded-full bg-paper-3"></span>
+      </>
+    ))}
+  </div>
+</div>

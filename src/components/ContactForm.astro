@@ -22,7 +22,7 @@ const copy = c(lang).contact.form;
 
 const labelClass = 'block text-sm font-medium';
 const fieldClass =
-  'mt-1.5 block w-full rounded-md border border-ink-2 bg-surface-0 px-3 py-2 text-base text-ink-0';
+  'mt-1.5 block w-full rounded-md border border-line-2 bg-surface-up px-3 py-2 text-base text-fg-0';
 ---
 
 <div class="mx-auto max-w-[32rem] text-left">
@@ -31,7 +31,7 @@ const fieldClass =
       <slot name="lead" />
     </p>
   )}
-  <form method="post" action="/api/contact" class="space-y-5">
+  <form method="post" action="/api/contact" data-astro-reload class="space-y-5">
     <input type="hidden" name="lang" value={lang} />
     <div class="sr-only" aria-hidden="true">
       <label for="contact-website">Website</label>
@@ -57,7 +57,7 @@ const fieldClass =
       <div data-turnstile data-sitekey={TURNSTILE_SITE_KEY} data-language={lang}></div>
       <!-- Called by the Turnstile script once it has loaded (onload parameter, ContactPage).
            Inline and classic, so it is defined before that deferred script runs. -->
-      <script is:inline>
+      <script is:inline data-astro-rerun>
         window.renderContactTurnstile = function () {
           const box = document.querySelector('[data-turnstile]');
           if (!box || !window.turnstile) return;

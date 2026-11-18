@@ -36,6 +36,8 @@ export interface SiteCopy {
   /** Shared by home and /services. */
   offers: { title: string; cards: CardCopy[]; link: string };
   home: {
+    /** The hero (DESIGN.md v3): the role line as H1, one sentence under it, the scroll cue. */
+    hero: { role: string; line: string; cue: string };
     demo: { title: string; lead: string; tiles: { src: string; alt: string }[]; link: string };
     projects: { title: string; link: string };
   };
@@ -112,6 +114,14 @@ const en: SiteCopy = {
     link: 'All services →',
   },
   home: {
+    // Proposed with design system v3 (2026-11-18), Luis to approve: a role line in the
+    // dennissnellenberg.com manner replaces the three-group offer line in the hero; the
+    // offer line stays the /services H1 (ui.ts).
+    hero: {
+      role: 'Freelance web developer & automation engineer',
+      line: 'Websites and workflows for small businesses and independents – built, explained and kept running by one person.',
+      cue: 'Scroll',
+    },
     demo: {
       title: 'Automation in action',
       lead: 'One workflow that runs today: the inbox sorts itself.',
@@ -284,6 +294,12 @@ const de: SiteCopy = {
     link: 'Alle Leistungen →',
   },
   home: {
+    // Proposed with design system v3 (2026-11-18), Luis to approve.
+    hero: {
+      role: 'Freiberuflicher Web- & Automatisierungsentwickler',
+      line: 'Websites und Workflows für kleine Unternehmen und Selbstständige – gebaut, erklärt und am Laufen gehalten von einer Person.',
+      cue: 'Scrollen',
+    },
     demo: {
       title: 'Automatisierung in Aktion',
       lead: 'Ein Workflow, der heute läuft: der Posteingang sortiert sich selbst.',

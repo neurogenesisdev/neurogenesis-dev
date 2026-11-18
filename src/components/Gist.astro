@@ -90,8 +90,8 @@ if (!fetchError && files.length > 0) {
 
 <div class="my-6">
   {fetchError ? (
-    <div class="rounded-lg border border-hairline p-4">
-      <p class="text-sm text-ink-1">Gist could not be loaded at build time.</p>
+    <div class="rounded-lg border border-line p-4">
+      <p class="text-sm text-fg-1">Gist could not be loaded at build time.</p>
       <a href={gistUrl} target="_blank" rel="noopener noreferrer" class="text-sm underline underline-offset-4">
         View on GitHub
       </a>
@@ -99,8 +99,8 @@ if (!fetchError && files.length > 0) {
   ) : (
     <div class="space-y-2">
       {highlightedFiles.map(({ filename, html }) => (
-        <div class="rounded-lg border border-border overflow-hidden">
-          <div class="px-4 py-2 text-xs text-paper-2 bg-[var(--color-bg-1)] border-b border-border font-mono">
+        <div class="rounded-lg border border-line-2 overflow-hidden">
+          <div class="px-4 py-2 text-xs text-fg-2 bg-[var(--color-bg-1)] border-b border-line-2 font-mono">
             {filename}
           </div>
           <div set:html={html} />

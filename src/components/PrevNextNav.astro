@@ -11,12 +11,12 @@ const show = prevPost || nextPost;
 ---
 
 {show && (
-  <nav class="mt-8 flex items-start justify-between gap-4 border-t border-hairline pt-8" aria-label="Previous and next posts">
+  <nav class="mt-8 flex items-start justify-between gap-4 border-t border-line pt-8" aria-label="Previous and next posts">
     <div class="flex-1">
       {prevPost && (
         <a href={`/articles/${prevPost.slug}`} class="group block">
-          <span class="text-xs text-ink-1">← Previous</span>
-          <span class="mt-1 block text-sm text-ink-0 underline underline-offset-4 group-hover:text-ink-1 transition-colors duration-150">
+          <span class="text-xs text-fg-1">← Previous</span>
+          <span class="mt-1 block text-sm text-fg-0 underline underline-offset-4 group-hover:text-fg-1 transition-colors">
             {prevPost.title}
           </span>
         </a>
@@ -25,8 +25,8 @@ const show = prevPost || nextPost;
     <div class="flex-1 text-right">
       {nextPost && (
         <a href={`/articles/${nextPost.slug}`} class="group block">
-          <span class="text-xs text-ink-1">Next →</span>
-          <span class="mt-1 block text-sm text-ink-0 underline underline-offset-4 group-hover:text-ink-1 transition-colors duration-150">
+          <span class="text-xs text-fg-1">Next →</span>
+          <span class="mt-1 block text-sm text-fg-0 underline underline-offset-4 group-hover:text-fg-1 transition-colors">
             {nextPost.title}
           </span>
         </a>

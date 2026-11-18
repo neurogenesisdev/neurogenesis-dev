@@ -1,6 +1,7 @@
 ---
-// MobileMenu — details/summary disclosure for the primary nav below lg.
-// Receives the same links as the desktop nav; Contact lives outside it in Header.
+// MobileMenu — details/summary disclosure for the primary nav below lg, on level 3 with
+// the stacked shadow (DESIGN.md v3: popovers and the mobile menu are the only things that
+// cast). Receives the same links as the desktop nav; Contact lives outside it in Header.
 // The default slot renders after the links (Header puts the EN/DE switch there below sm).
 import { isActivePath, type NavLink } from '../lib/constants';
 
@@ -17,7 +18,7 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
 <div class="lg:hidden" data-mobile-menu>
   <details class="group">
     <summary
-      class="flex items-center justify-center size-9 rounded-md sm:size-10 text-paper-1 hover:text-paper-0 transition-colors duration-150 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+      class="flex size-9 cursor-pointer list-none items-center justify-center rounded-md text-fg-1 transition-colors hover:text-fg-0 sm:size-10 [&::-webkit-details-marker]:hidden"
       aria-label="Toggle navigation menu"
     >
       <!-- Hamburger icon (shown when closed) -->
@@ -25,22 +26,22 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
       <!-- Close icon (shown when open) -->
-      <svg class="size-5 hidden group-open:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <svg class="hidden size-5 group-open:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </summary>
 
-    <nav class="absolute left-0 right-0 top-full border-b border-border bg-bg-0">
-      <div class="site-container py-3 flex flex-col gap-1">
+    <nav class="absolute left-0 right-0 top-full border-b border-line-2 bg-bg-3 shadow-stack">
+      <div class="site-container flex flex-col gap-1 py-3">
         {links.map((link) => (
           <a
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'block py-2.5 px-3 rounded-md text-sm transition-colors duration-150',
+              'block rounded-md px-3 py-2.5 text-sm transition-colors',
               isActive(link.href)
-                ? 'text-paper-0 font-medium bg-bg-1'
-                : 'text-paper-1 hover:text-paper-0 hover:bg-bg-1/50',
+                ? 'bg-translucent font-medium text-fg-0'
+                : 'text-fg-1 hover:bg-translucent hover:text-fg-0',
             ]}
           >
             {link.label}
@@ -53,11 +54,11 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
 </div>
 
 <script>
-  // Close on Escape. Link clicks trigger a full page load, so no close handler is needed.
-  const details = document.querySelector<HTMLDetailsElement>('[data-mobile-menu] details');
-  if (details) {
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && details.open) details.open = false;
-    });
-  }
+  // Close on Escape. The details element is replaced on every client-side navigation, so
+  // it is looked up per keypress rather than captured once.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const details = document.querySelector<HTMLDetailsElement>('[data-mobile-menu] details');
+    if (details?.open) details.open = false;
+  });
 </script>

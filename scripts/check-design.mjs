@@ -1,7 +1,8 @@
-// Design-system gate over the built site (site-design-system.md v2 §8, point 2).
+// Design-system gate over the built site (site-design-system.md v3 §8; tokens in DESIGN.md).
 // Part 1 reads every HTML page in dist/ and fails (exit 1) when a page breaks a rule:
 //   1. the first band is the intro band, the last one the footer;
-//   2. no two adjacent bands share a band class;
+//   2. no two adjacent bands share a band class or an elevation level (the footer sits
+//      behind a hairline and is exempt from the level rule);
 //   3. the booking band sits on /, /services and /contact (EN + DE), once, and nowhere
 //      else; it holds the Booking module and nothing else does;
 //   4. at most two buttons per page (inside <main>; the header's Contact button-link is
@@ -9,13 +10,15 @@
 //   5. no retired token or string anywhere in dist/ (HTML, CSS, JS), no "30-minute"
 //      inside a link or button;
 //   6. the result pages (/contact/sent, /contact/error, EN + DE) are the one exception to
-//      "H1 + one line": intro with the H1 only → the message on the content band → footer.
+//      "H1 + one line": intro with the H1 only → the message on level 1 → footer;
+//   7. the home pages (EN + DE) open with the full-viewport hero over the ambient layer.
 // Part 2 opens every page in headless Chromium and compares computed colours: wordmark
 // border, wordmark text, header Contact and every button must all render the accent.
 // Bands are the elements Band.astro renders: <section|footer class="band band-<tone>">.
 // Run after a build; `npm run lint` expects dist/ to be current.
 // The browser is the system Chromium, driven over the DevTools protocol with Node's own
-// WebSocket: no dependency. CHROME_BIN overrides the binary.
+// WebSocket: no dependency. CHROME_BIN overrides the binary. It runs with its sandbox: the
+// flag that disabled it is retired (vault rule, 2026-11-18).
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -23,7 +26,10 @@ import { tmpdir } from 'node:os';
 import { delimiter, extname, join, normalize, relative, sep } from 'node:path';
 
 const DIST = join(process.cwd(), 'dist');
-const TONES = ['intro', 'content', 'reading', 'booking', 'footer'];
+const TONES = ['intro', 'level-0', 'level-1', 'booking', 'reading', 'footer'];
+// Elevation level of each tone (DESIGN.md v3, Layout): two adjacent sections never share one.
+const LEVEL = { intro: 0, 'level-0': 0, 'level-1': 1, booking: 2, reading: 'white', footer: 0 };
+const HOME_PAGES = new Set(['index.html', 'de/index.html']);
 const MAX_BUTTONS = 2;
 // Paths in dist/ that carry the booking band.
 const BOOKING_PAGES = new Set([
@@ -41,14 +47,24 @@ const RESULT_PAGES = new Set([
   'de/contact/sent/index.html',
   'de/contact/error/index.html',
 ]);
-// What the header Contact button rendered on 2026-09-27: the reference for the accent
-// (design system v2 §2). Changing --color-accent means changing this line too.
-const ACCENT = 'rgb(31, 111, 235)';
+// The accent, Linear's indigo #5E6AD2 (DESIGN.md v3, decided 2026-11-09). Changing
+// --color-accent in global.css means changing this line too.
+const ACCENT = 'rgb(94, 106, 210)';
 
 // Retired by the R3 sweep and by v2. Matched case-insensitively in every text file of dist/.
 const FORBIDDEN = [
   'accent-text',
   'accent-hover',
+  // v2 bands and tokens retired by v3 (2026-11-18).
+  'band-content',
+  'band-intro-from',
+  'band-intro-to',
+  'surface-0',
+  'hairline-dark',
+  '#16263b',
+  '#eeeae6',
+  '#1f6feb',
+  'rgb(31, 111, 235)',
   'Folgt in Kürze',
   'Stay in the loop',
   'Book a 30-minute call',
@@ -115,8 +131,12 @@ function checkPage(html, path) {
   }
 
   list.forEach((band, i) => {
-    if (i > 0 && band.tone === list[i - 1].tone) {
+    if (i === 0) return;
+    const prev = list[i - 1];
+    if (band.tone === prev.tone) {
       errors.push(`bands ${i} and ${i + 1} are both "${band.tone}"`);
+    } else if (band.tone !== 'footer' && LEVEL[band.tone] === LEVEL[prev.tone]) {
+      errors.push(`bands ${i} (${prev.tone}) and ${i + 1} (${band.tone}) share level ${LEVEL[band.tone]}`);
     }
   });
 
@@ -134,17 +154,26 @@ function checkPage(html, path) {
 
   if (RESULT_PAGES.has(path)) {
     const order = list.map((b) => b.tone).join(' → ');
-    if (order !== 'intro → content → footer') {
-      errors.push(`result page: bands are "${order}", expected "intro → content → footer"`);
+    if (order !== 'intro → level-1 → footer') {
+      errors.push(`result page: bands are "${order}", expected "intro → level-1 → footer"`);
     }
     const inside = (tone) =>
       new RegExp(`<section\\b[^>]*\\bband-${tone}\\b[^>]*>([\\s\\S]*?)</section>`).exec(html)?.[1] ?? '';
     const intro = inside('intro');
     if (!/<h1\b/.test(intro)) errors.push('result page: no H1 in the intro');
     if (/<p\b/.test(intro)) errors.push('result page: the intro holds a line, expected the H1 only');
-    if (!/<p\b[^>]*\bdata-result="(?:sent|error)"/.test(inside('content'))) {
-      errors.push('result page: no message on the content band');
+    if (!/<p\b[^>]*\bdata-result="(?:sent|error)"/.test(inside('level-1'))) {
+      errors.push('result page: no message on the level-1 band');
     }
+  }
+
+  if (HOME_PAGES.has(path)) {
+    const hero = /<section\b[^>]*\bid="hero"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1] ?? '';
+    if (!hero) errors.push('home: no hero section');
+    if (!/\bmin-h-svh\b/.test(hero)) errors.push('home: the hero is not the full viewport (min-h-svh)');
+    if (!/data-hero-ambient/.test(hero)) errors.push('home: the hero has no ambient layer');
+    if (!/<video\b/.test(hero) || !/<img\b[^>]*ambient-poster/.test(hero)) errors.push('home: ambient layer without video and poster');
+    if (!/class="marquee\b/.test(hero)) errors.push('home: no marquee under the hero');
   }
 
   const main = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1] ?? '';
@@ -251,7 +280,6 @@ async function launch(binary, profile) {
     binary,
     [
       '--headless=new',
-      '--no-sandbox',
       '--disable-gpu',
       '--disable-dev-shm-usage',
       '--remote-debugging-port=0',

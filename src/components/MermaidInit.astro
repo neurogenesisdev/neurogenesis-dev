@@ -30,7 +30,7 @@
     await mermaid.run({ nodes: mermaidBlocks });
   }
 
-  initMermaid();
+  document.addEventListener('astro:page-load', initMermaid);
   // Note: Mermaid marks processed nodes and doesn't support re-theming in place.
   // This matches KaTeX behavior (static rendering, no dynamic re-theme).
 </script>

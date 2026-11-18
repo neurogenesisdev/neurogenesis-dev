@@ -29,7 +29,7 @@ const [beforeEmail, afterEmail] = copy.emailLine.split('{email}');
 
   <Intro title={copy.title} line={copy.line} />
 
-  <Band tone="content" id="form">
+  <Band tone="level-1" id="form">
     <ContactForm lang={lang}>
       <Fragment slot="lead">{beforeEmail}<ObfuscatedEmail />{afterEmail}</Fragment>
     </ContactForm>

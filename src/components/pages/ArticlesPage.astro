@@ -32,12 +32,12 @@ const posts = allPosts.slice(0, POSTS_PER_PAGE);
   <Intro title={copy.title} line={copy.line} />
 
   {posts.length > 0 && (
-    <Band tone="content" id="list">
+    <Band tone="level-1" id="list">
       <ArticleList posts={posts} search pagination={{ currentPage: 1, totalPages }} />
     </Band>
   )}
 
-  <Newsletter lang={lang} />
+  <Newsletter lang={lang} tone={posts.length > 0 ? 'level-0' : 'level-1'} />
 
   {posts.length > 0 && <SearchModal />}
 </BaseLayout>

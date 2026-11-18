@@ -42,7 +42,7 @@ const { tag, posts } = Astro.props;
 <BaseLayout title={ARTICLES_EN.tagged(tag)} description={`All posts tagged with ${tag} on neurogenesis.dev`}>
   <Intro title={ARTICLES_EN.tagged(tag)} line={ARTICLES_EN.postCount(posts.length)} />
 
-  <Band tone="content" id="list">
+  <Band tone="level-1" id="list">
     <ArticleList posts={posts}>
       <p class="mt-8 text-sm"><TextLink href="/tags">{ARTICLES_EN.tags.all}</TextLink></p>
     </ArticleList>

@@ -1,8 +1,9 @@
 ---
-// Home, both languages (design system v2 §6): the summary page — every section is the
-// short form of another page plus a link there.
-//   intro (hero: name, offer line) → booking → cards "What I offer" (content) →
-//   "Automation in action" (reading) → "Projects": two tiles (content)
+// Home, both languages (DESIGN.md v3, Layout › Page skeleton): the summary page — every
+// section is the short form of another page plus a link there.
+//   hero (full viewport, ambient loop, role line; then the name marquee) →
+//   cards "What I offer" (level 1) → "Automation in action" (level 0) →
+//   "Projects": two tiles (level 1) → booking (level 2) → footer
 // No newsletter, process or about here. Copy: i18n/copy.ts.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -10,7 +11,7 @@ import Band from '../Band.astro';
 import BandHeading from '../BandHeading.astro';
 import Booking from '../Booking.astro';
 import Cards from '../Cards.astro';
-import Intro from '../Intro.astro';
+import Hero from '../Hero.astro';
 import TextLink from '../TextLink.astro';
 import { LEGAL_NAME, langRoot } from '../../lib/constants';
 import { c } from '../../i18n/copy';
@@ -34,9 +35,7 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
 ---
 
 <BaseLayout description={`${LEGAL_NAME} – ${ui.offer}`} lang={lang} alternates={alternates}>
-  <Intro title={LEGAL_NAME} line={ui.offer} hero />
-
-  <Booking lang={lang} />
+  <Hero lang={lang} />
 
   <Cards
     id="offer"
@@ -45,14 +44,14 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
     link={{ label: copy.offers.link, href: `${root}services` }}
   />
 
-  <!-- Dark media on the white band. The posters are placeholders until T8 ships the demo
+  <!-- Media tiles on the page ground. The posters are placeholders until T8 ships the demo
        loop and the n8n canvas; the single caption comes with them. -->
-  <Band tone="reading" id="demo">
+  <Band tone="level-0" id="demo">
     <BandHeading>{copy.home.demo.title}</BandHeading>
-    <p class="mx-auto mt-3 max-w-[38rem] text-center text-ink-1">{copy.home.demo.lead}</p>
+    <p class="mx-auto mt-3 max-w-[38rem] text-center text-fg-1">{copy.home.demo.lead}</p>
     <div class="mt-10 grid gap-6 sm:grid-cols-2">
       {copy.home.demo.tiles.map((tile) => (
-        <div class="aspect-video overflow-hidden rounded-lg bg-bg-1">
+        <div class="aspect-video overflow-hidden rounded-xl border border-line bg-surface-up">
           <img src={tile.src} alt={tile.alt} width="1280" height="720" loading="lazy" class="size-full object-cover" />
         </div>
       ))}
@@ -66,4 +65,6 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
     items={projects}
     link={{ label: copy.home.projects.link, href: `${root}projects` }}
   />
+
+  <Booking lang={lang} />
 </BaseLayout>

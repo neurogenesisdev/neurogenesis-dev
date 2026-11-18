@@ -29,16 +29,16 @@ const nextPage =
       {prevPage ? (
         <a
           href={prevPage}
-          class="inline-flex items-center gap-1 text-sm text-ink-0 underline underline-offset-4 hover:text-ink-1 transition-colors duration-150"
+          class="inline-flex items-center gap-1 text-sm text-fg-0 underline underline-offset-4 hover:text-fg-1 transition-colors"
         >
           &larr; Previous
         </a>
       ) : (
-        <span class="text-sm text-ink-2">&larr; Previous</span>
+        <span class="text-sm text-fg-2">&larr; Previous</span>
       )}
     </div>
 
-    <span class="text-sm text-ink-1">
+    <span class="text-sm text-fg-1">
       Page {currentPage} of {totalPages}
     </span>
 
@@ -46,12 +46,12 @@ const nextPage =
       {nextPage ? (
         <a
           href={nextPage}
-          class="inline-flex items-center gap-1 text-sm text-ink-0 underline underline-offset-4 hover:text-ink-1 transition-colors duration-150"
+          class="inline-flex items-center gap-1 text-sm text-fg-0 underline underline-offset-4 hover:text-fg-1 transition-colors"
         >
           Next &rarr;
         </a>
       ) : (
-        <span class="text-sm text-ink-2">Next &rarr;</span>
+        <span class="text-sm text-fg-2">Next &rarr;</span>
       )}
     </div>
   </nav>

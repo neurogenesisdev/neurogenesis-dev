@@ -13,8 +13,8 @@ interface Props {
 const { email = CONTACT_EMAIL, label, variant = 'text' } = Astro.props;
 const linkClass =
   variant === 'nav'
-    ? 'hover:text-paper-0 transition-colors duration-150'
-    : 'underline decoration-1 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-2';
+    ? 'hover:text-fg-0 transition-colors'
+    : 'underline decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-2';
 const [user, domain] = email.split('@');
 const domainParts = (domain ?? '').split('.');
 const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
@@ -25,8 +25,8 @@ const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
 <span data-obfuscated-email data-user={user} data-domain={domain} data-label={label} data-link-class={linkClass}>
   <noscript>{fallback}</noscript>
 </span><script>
-  // Astro bundles this as a deferred module: the DOM is parsed by the time it runs,
-  // and it runs once per full page load (no client router), so no event hook is needed.
+  // Runs on every page load, the client-side ones included (astro:page-load).
+  const initEmails = (): void => {
   const spans = document.querySelectorAll<HTMLElement>('[data-obfuscated-email]');
   spans.forEach((span) => {
     if (span.dataset.initialized) return;
@@ -42,4 +42,6 @@ const fallback = `${user} [at] ${domainParts.join(' [dot] ')}`;
     link.className = linkClass ?? 'underline underline-offset-4';
     span.replaceChildren(link);
   });
+  };
+  document.addEventListener('astro:page-load', initEmails);
 </script>

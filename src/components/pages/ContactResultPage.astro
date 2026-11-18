@@ -26,7 +26,7 @@ const [beforeEmail, afterEmail] = copy.form.error.split('{email}');
   <meta slot="head" name="robots" content="noindex" />
   <Intro title={copy.title} />
 
-  <Band tone="content" id="result">
+  <Band tone="level-1" id="result">
     <p class="mx-auto max-w-[38rem] text-pretty text-center text-lg" data-result={outcome}>
       {outcome === 'sent' ? copy.form.success : (
         <Fragment>{beforeEmail}<ObfuscatedEmail />{afterEmail}</Fragment>

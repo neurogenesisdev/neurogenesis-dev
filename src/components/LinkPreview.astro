@@ -4,8 +4,8 @@
 ---
 
 <div data-link-preview-tooltip class="link-preview-tooltip" role="tooltip" aria-hidden="true">
-  <div data-link-preview-title class="font-semibold text-paper-0 text-sm"></div>
-  <div data-link-preview-excerpt class="text-paper-2 text-xs mt-1 line-clamp-2"></div>
+  <div data-link-preview-title class="font-semibold text-fg-0 text-sm"></div>
+  <div data-link-preview-excerpt class="text-fg-2 text-xs mt-1 line-clamp-2"></div>
 </div>
 
 <script>
@@ -95,7 +95,7 @@
     }
   }
 
-  initLinkPreview();
+  document.addEventListener('astro:page-load', initLinkPreview);
 </script>
 
 <style>
@@ -104,12 +104,12 @@
     z-index: 80;
     padding: 0.75rem 1rem;
     background: var(--color-bg-1);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-hairline-2);
     border-radius: 0.5rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     pointer-events: none;
     opacity: 0;
-    transition: opacity 150ms ease;
+    transition: opacity 0.16s var(--ease-out-quad);
   }
 
   .link-preview-tooltip.visible {

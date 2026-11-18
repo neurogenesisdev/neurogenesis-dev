@@ -1,0 +1,61 @@
+---
+// Hero — the home intro (DESIGN.md v3, Components › Hero, Elevation › Ambient layer): the
+// full viewport on level 0 over the ambient loop, text left-aligned in the lower half:
+// eyebrow (name · city) in caption type, the role line as H1 in display type, one sentence,
+// no button (the booking band is the call to action). The name marquee follows below the
+// fold, after the ambient layer is masked back to level 0, so two moving layers never share
+// a viewport. Not a Band: the section is the intro band itself (check-design.mjs rule 7).
+// Ambient layer, linear.app/intake recipe: the poster shows at once (and alone under
+// reduced motion), the video fades in over 1 s once it can play. The files are rendered
+// offline from the Paper Shaders warp shader (design-refs/tools/ambient); no shader runs here.
+import Marquee from './Marquee.astro';
+import { LEGAL_NAME } from '../lib/constants';
+import { c } from '../i18n/copy';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = c(lang);
+const hero = copy.home.hero;
+---
+
+<section id="hero" class="band band-intro relative -mt-16 w-full">
+  <div class="relative isolate flex min-h-svh flex-col">
+    <div class="hero-ambient" aria-hidden="true" data-hero-ambient>
+      <img src="/media/ambient-poster.jpg" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" />
+      <video autoplay muted playsinline loop disablepictureinpicture disableRemotePlayback preload="auto" poster="/media/ambient-poster.jpg" tabindex="-1">
+        <source src="/media/ambient.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+        <source src="/media/ambient.vp9.webm" type='video/webm; codecs="vp9"' />
+        <source src="/media/ambient.h264.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="site-container relative z-10 flex flex-1 flex-col justify-end pb-24 pt-32 sm:pb-28">
+      <p class="hero-rise [--i:0] text-xs font-medium uppercase tracking-wide text-fg-2">{LEGAL_NAME} · {copy.about.city}</p>
+      <h1 class="hero-rise [--i:1] mt-5 max-w-[16ch] text-balance text-[clamp(2.25rem,6vw+1rem,3.5rem)] font-semibold leading-[1.05] tracking-tight">{hero.role}</h1>
+      <p class="hero-rise [--i:2] mt-6 max-w-[38rem] text-pretty text-lg text-fg-1">{hero.line}</p>
+      <p class="hero-rise [--i:3] absolute bottom-8 right-[clamp(1rem,4vw,2.5rem)] flex items-center gap-3 text-xs font-medium uppercase tracking-wide text-fg-2" aria-hidden="true">
+        <span>{hero.cue}</span>
+        <span class="hero-cue-line block h-8 w-px bg-fg-2"></span>
+      </p>
+    </div>
+  </div>
+  <Marquee text={LEGAL_NAME} />
+</section>
+
+<script>
+  // Sets data-loaded once the loop can play, which fades the video in over the poster.
+  const initHero = (): void => {
+    const box = document.querySelector<HTMLElement>('[data-hero-ambient]');
+    const video = box?.querySelector('video');
+    if (!box || !video) return;
+    const loaded = (): void => {
+      box.dataset.loaded = '';
+    };
+    if (video.readyState >= 3) loaded();
+    else video.addEventListener('canplay', loaded, { once: true });
+  };
+  document.addEventListener('astro:page-load', initHero);
+</script>

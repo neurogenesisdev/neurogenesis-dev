@@ -6,8 +6,8 @@
 // (Impressum · Privacy). No booking link, no email, no fine print. Then a full-width
 // divider, copyright left, five social icons right (R5). Below md everything stacks and the left
 // column's divider turns horizontal.
-// paper-0 headings and left column, paper-1 links (paper-2 fails 3:1 on the footer band —
-// check-contrast.mjs). No accent here.
+// Level 0 behind a hairline (DESIGN.md v3, Components › Footer): page list in label type at
+// text-primary, caption headings at text-tertiary, links at text-secondary. No accent here.
 import Band from './Band.astro';
 import { SITE, SOCIAL_LINKS, FOOTER_PAGES, CONTACT_LINK, langRoot, type NavLink } from '../lib/constants';
 import { t, type Lang } from '../i18n/ui';
@@ -26,6 +26,7 @@ const legal = lang === 'de'
   : { impressum: '/impressum', privacy: '/privacy' };
 
 const pages = FOOTER_PAGES(lang);
+const contactHref = CONTACT_LINK(lang).href;
 
 const columns: { heading: string; links: NavLink[] }[] = [
   {
@@ -48,7 +49,7 @@ const columns: { heading: string; links: NavLink[] }[] = [
   },
 ];
 
-const linkClass = 'hover:text-paper-0 transition-colors duration-150';
+const linkClass = 'transition-colors hover:text-fg-0';
 
 // Social icons in the settled order (web-presence.md /about); hrefs from SOCIAL_LINKS.
 // Paths are Simple Icons glyphs (24×24 viewBox, CC0), inlined: no icon dependency.
@@ -81,12 +82,12 @@ const socials: { key: keyof typeof SOCIAL_LINKS; label: string; path: string }[]
 ];
 ---
 
-<Band tone="footer" as="footer" containerClass="py-12 sm:py-14">
+<Band tone="footer" as="footer" containerClass="py-12 sm:py-16">
   <div class="grid gap-y-10 md:grid-cols-[16rem_1fr] md:gap-x-12 lg:gap-x-16">
-    <ul class="flex flex-col gap-3 border-b border-hairline-dark pb-10 text-lg font-bold text-paper-0 md:border-b-0 md:border-r md:pb-2">
+    <ul class="flex flex-col gap-3 border-b border-line pb-10 text-base font-medium text-fg-0 md:border-b-0 md:border-r md:pb-2">
       {pages.map((link) => (
         <li>
-          <a href={link.href} class="transition-colors duration-150 hover:text-paper-1">{link.label}</a>
+          <a href={link.href} class="transition-colors hover:text-fg-1">{link.label}</a>
         </li>
       ))}
     </ul>
@@ -94,10 +95,10 @@ const socials: { key: keyof typeof SOCIAL_LINKS; label: string; path: string }[]
     <div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
       {columns.map((column) => (
         <div>
-          <h2 class="text-sm font-bold text-paper-0">{column.heading}</h2>
+          <h2 class="text-xs font-medium uppercase tracking-wide text-fg-2">{column.heading}</h2>
           <ul class="mt-4 flex flex-col gap-2.5 text-sm">
             {column.links.map((link) => (
-              <li><a href={link.href} class={linkClass}>{link.label}</a></li>
+              <li><a href={link.href} class={linkClass} data-astro-reload={link.href === contactHref ? '' : undefined}>{link.label}</a></li>
             ))}
           </ul>
         </div>
@@ -105,7 +106,7 @@ const socials: { key: keyof typeof SOCIAL_LINKS; label: string; path: string }[]
     </div>
   </div>
 
-  <hr class="mt-12 border-0 border-t border-hairline-dark" />
+  <hr class="mt-12 border-0 border-t border-line" />
 
   <div class="flex flex-col items-center justify-between gap-5 pt-6 sm:flex-row">
     <p class="text-sm">&copy; {year} {SITE.author}</p>

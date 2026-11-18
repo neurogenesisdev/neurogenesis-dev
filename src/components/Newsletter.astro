@@ -2,8 +2,8 @@
 // Newsletter — one component, only on /newsletter, /articles and article pages (design
 // system v2 §5): centred H2 → Kit form (input + accent button) → privacy line.
 // No other heading or blurb inside it: the page intro carries the explanation.
-// The band follows the sequence rule: white (`reading`) on /articles and /newsletter,
-// off-white (`content`) under an article, whose body is white.
+// The band follows the adjacency rule: level 1 on /newsletter and under an article (white
+// sheet above), level 0 on /articles once the list (level 1) is above it.
 import Band from './Band.astro';
 import BandHeading from './BandHeading.astro';
 import NewsletterForm from './NewsletterForm.astro';
@@ -12,10 +12,10 @@ import type { Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  tone?: 'reading' | 'content';
+  tone?: 'level-0' | 'level-1';
 }
 
-const { lang, tone = 'reading' } = Astro.props;
+const { lang, tone = 'level-1' } = Astro.props;
 ---
 
 <Band tone={tone} id="newsletter" module="newsletter">

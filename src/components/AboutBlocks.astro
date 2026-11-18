@@ -17,17 +17,17 @@ const about = c(lang).about;
 <div class="space-y-12 leading-relaxed">
   <div>
     <ColumnHeading id="what-i-do">{about.whatIDoTitle}</ColumnHeading>
-    <div class="mt-3 space-y-4 text-ink-1">
+    <div class="mt-3 space-y-4 text-fg-1">
       {about.whatIDo.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </div>
   <div>
     <ColumnHeading id="name">{about.name.title}</ColumnHeading>
-    <p class="mt-3 text-ink-1">{about.name.text}</p>
+    <p class="mt-3 text-fg-1">{about.name.text}</p>
   </div>
   <div>
     <ColumnHeading id="interests">{about.interests.title}</ColumnHeading>
-    <ul class="mt-3 list-disc space-y-2 pl-5 text-ink-1">
+    <ul class="mt-3 list-disc space-y-2 pl-5 text-fg-1">
       {about.interests.items.map((item) => <li>{item}</li>)}
     </ul>
   </div>

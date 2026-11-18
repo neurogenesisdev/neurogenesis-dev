@@ -21,48 +21,103 @@
 }
 
 
-/* ── Theme tokens ──────────────────────────────── */
+/* ── Theme tokens (DESIGN.md v3, 2026-11-18) ───── */
+/* Every value here has a slot in DESIGN.md at the repo root; the names below are the
+   Tailwind spellings of those slots. check-contrast.mjs reads the hex tokens of this block. */
 
 @theme {
   /* xs: below this the header moves the EN/DE switch into the mobile menu (Header.astro) */
   --breakpoint-xs: 25rem;
-  /* Bands (design system v2 §2): five colours, one meaning each. The intro band is a
-     gradient, so it has two stops; the classes are .band-* further down. */
-  --color-band-intro-from: #0a0a0a;
-  --color-band-intro-to: #707070;
-  --color-band-content: #EEEAE6;
-  --color-band-reading: #FFFFFF;
-  --color-band-booking: #16263B;
-  --color-band-footer: #2B2B2B;
-  /* dark surfaces: header, code blocks, media tiles, search modal */
-  --color-bg-0: #0a0a0a;
-  --color-bg-1: #141414;
-  --color-bg-2: #1f1f1f;
-  /* light surfaces: cards and inputs on the content band */
-  --color-surface-0: #ffffff;
-  --color-surface-1: #f5f5f5;
-  --color-surface-2: #e5e5e5;
-  /* text on light */
-  --color-ink-0: #0a0a0a;
+
+  /* Ground: elevation levels (bg-level-0..3). Level 0 is the page; each step is one
+     sheet on the one below. Never skip a level; never put level 0 on level 1. */
+  --color-bg-0: #0A0A0A;
+  --color-bg-1: #101112;
+  --color-bg-2: #161718;
+  --color-bg-3: #1C1D1F;
+  /* Text on the dark levels: primary → quaternary (paper-3 is decoration only, 3.4:1). */
+  --color-paper-0: #F7F8F8;
+  --color-paper-1: #A3A3A3;
+  --color-paper-2: #8A8F98;
+  --color-paper-3: #62666D;
+  /* The one light surface: article and legal bodies (reading-bg, reading-ink). */
+  --color-reading: #FFFFFF;
+  --color-reading-1: #F4F2F4;
+  --color-reading-2: #EEEDEF;
+  --color-ink-0: #1C1D20;
   --color-ink-1: #404040;
   --color-ink-2: #737373;
-  /* text on dark */
-  --color-paper-0: #fafafa;
-  --color-paper-1: #a3a3a3;
-  --color-paper-2: #737373; /* muted text on dark (secondary, >= 3:1) */
-  --color-border: #262626;
-  /* hairlines: the text colour of the band at low opacity, so one rule fits both light bands */
-  --color-hairline: color-mix(in srgb, #0a0a0a 16%, transparent);
-  --color-hairline-dark: color-mix(in srgb, #fafafa 22%, transparent);
-  /* The one accent: buttons, the header Contact link, the wordmark (text + border).
-     The value is what the header Contact button rendered on 2026-09-27, rgb(31, 111, 235).
-     One token: no hover shade, no opacity steps (design system v2 §2). */
-  --color-accent: #1F6FEB;
+  /* Hairlines: the text colour at low alpha, never a solid grey. */
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-2: rgba(255, 255, 255, 0.14);
+  --color-hairline-strong: rgba(255, 255, 255, 0.22);
+  --color-hairline-ink: rgba(28, 29, 32, 0.175);
+  --color-hairline-ink-2: rgba(28, 29, 32, 0.3);
+  --color-hairline-ink-strong: rgba(28, 29, 32, 0.45);
+  --color-translucent: rgba(255, 255, 255, 0.05);
+  /* Header fill once the page has scrolled (level 0 at 80 % behind a 20 px blur). */
+  --color-header: rgba(10, 10, 10, 0.8);
+  /* The one accent, Linear's indigo (decided 2026-11-09): buttons, the header Contact
+     link, the wordmark text and border. Never a surface, never running text, never a link.
+     check-design.mjs asserts rgb(94, 106, 210) in the browser. */
+  --color-accent: #5E6AD2;
+  /* Form validity only. */
+  --color-success: #27A644;
+  --color-danger: #EB5757;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Fira Code', monospace;
+  /* Inter Variable stops (Linear's cut): 510 labels and buttons, 590 every heading. */
+  --font-weight-medium: 510;
+  --font-weight-semibold: 590;
+  --font-weight-bold: 680;
+  /* Tracking: −0.022em on headings (tracking-tight), +0.08em on captions (tracking-wide). */
+  --tracking-tight: -0.022em;
+  --tracking-wide: 0.08em;
+
+  /* Motion: one temperament, ease-out. quint for movement and fades, quad for colour,
+     expo for entrances, in-quart for the one exit (the page-transition cover). */
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+  /* `transition-*` utilities without an explicit duration: regular .16s on ease-out-quad.
+     Tailwind's symmetric default curve is retired. */
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--ease-out-quad);
+
+  /* The one soft shadow (popovers, the search modal, the mobile menu). Nothing else casts. */
+  --shadow-stack: 0 1px 1px rgba(0, 0, 0, 0.15), 0 8px 24px -8px rgba(0, 0, 0, 0.5), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
 }
 
+/* Contextual tokens: the surface a component sits on decides the text and hairline
+   colours. Bands set the variables below; `@theme inline` makes the utilities read them at
+   the element, so one Card/PostCard/TagList works on every level and on the white sheet. */
+@theme inline {
+  --color-fg-0: var(--fg-0);
+  --color-fg-1: var(--fg-1);
+  --color-fg-2: var(--fg-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-surface-up: var(--surface-up);
+  --color-surface-up-2: var(--surface-up-2);
+}
+
+/* Level 0 is the default context: header, menus, modals and anything outside a band. */
+:root {
+  --fg-0: var(--color-paper-0);
+  --fg-1: var(--color-paper-1);
+  --fg-2: var(--color-paper-2);
+  --line: var(--color-hairline);
+  --line-2: var(--color-hairline-2);
+  --line-strong: var(--color-hairline-strong);
+  --surface: var(--color-bg-0);
+  --surface-up: var(--color-bg-1);
+  --surface-up-2: var(--color-bg-2);
+  --header-h: 4rem;
+}
 
 
 /* ── Layout container ─────────────────────────── */
@@ -70,50 +125,50 @@
 @utility site-container {
   max-width: 64rem;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
-/* ── Bands ─────────────────────────────────────── */
+/* ── Bands: sheets on the elevation levels ─────── */
 /* Band.astro sets `band band-<tone>`; scripts/check-design.mjs reads these class names
-   from dist/ (order, adjacency, where the booking band may sit). */
+   from dist/ (order, adjacency, where the booking band may sit). Two adjacent bands never
+   share a level: intro and level-0 are level 0, level-1 is level 1, booking is level 2,
+   the reading sheet is white, the footer is level 0 behind a hairline. */
 
-/* Intro fade (references/linear-hero-1280.png; R5): flat down to 55 % of the band, then an
-   eased rise to the grey end. Text on it can reach the grey end, so it is paper-0
-   throughout; #737373 is the lightest end paper-0 still reads on at 4.5:1
-   (check-contrast.mjs). */
-.band-intro {
-  background-color: var(--color-band-intro-from);
-  background-image: linear-gradient(
-    to bottom,
-    var(--color-band-intro-from) 0%,
-    var(--color-band-intro-from) 55%,
-    color-mix(in srgb, var(--color-band-intro-to) 22%, var(--color-band-intro-from)) 68%,
-    color-mix(in srgb, var(--color-band-intro-to) 50%, var(--color-band-intro-from)) 80%,
-    color-mix(in srgb, var(--color-band-intro-to) 80%, var(--color-band-intro-from)) 91%,
-    var(--color-band-intro-to) 100%
-  );
-  color: var(--color-paper-0);
+.band {
+  color: var(--fg-0);
+  background-color: var(--surface);
 }
 
-.band-content {
-  background-color: var(--color-band-content);
-  color: var(--color-ink-0);
+.band-level-1 {
+  --surface: var(--color-bg-1);
+  --surface-up: var(--color-bg-2);
+  --surface-up-2: var(--color-bg-3);
 }
 
-.band-reading {
-  background-color: var(--color-band-reading);
-  color: var(--color-ink-0);
-}
-
-/* Navy means one thing: book a call. Booking.astro only. */
+/* The one call to action sits on the highest sheet of the page, behind a strong hairline. */
 .band-booking {
-  background-color: var(--color-band-booking);
-  color: var(--color-paper-0);
+  --surface: var(--color-bg-2);
+  --surface-up: var(--color-bg-3);
+  --surface-up-2: var(--color-bg-3);
+  border-top: 1px solid var(--color-hairline-strong);
+}
+
+/* The white reading sheet: article and legal bodies only (decided 2026-11-09). */
+.band-reading {
+  --fg-0: var(--color-ink-0);
+  --fg-1: var(--color-ink-1);
+  --fg-2: var(--color-ink-2);
+  --line: var(--color-hairline-ink);
+  --line-2: var(--color-hairline-ink-2);
+  --line-strong: var(--color-hairline-ink-strong);
+  --surface: var(--color-reading);
+  --surface-up: var(--color-reading-1);
+  --surface-up-2: var(--color-reading-2);
 }
 
 .band-footer {
-  background-color: var(--color-band-footer);
-  color: var(--color-paper-1);
+  color: var(--fg-1);
+  border-top: 1px solid var(--color-hairline-2);
 }
 
 /* ── Button ────────────────────────────────────── */
@@ -129,7 +184,7 @@
     border-radius: 0.375rem;
     background-color: var(--color-accent);
     color: #ffffff;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     text-underline-offset: 4px;
   }
 
@@ -144,15 +199,17 @@ main > .band:last-of-type {
   flex: 1 0 auto;
 }
 
-/* Focus rings take the band's text colour: the accent is for actions and the wordmark only. */
+/* Focus rings take the surface's text colour: the accent is for actions and the wordmark. */
 :focus-visible {
-  outline: 2px solid var(--color-paper-0);
+  outline: 2px solid var(--fg-0);
   outline-offset: 2px;
 }
 
-.band-content :focus-visible,
-.band-reading :focus-visible {
-  outline-color: var(--color-ink-0);
+/* Inputs: the border goes to the text colour, plus a 2 px accent ring at 2 px offset. */
+input:focus-visible,
+textarea:focus-visible {
+  border-color: var(--fg-0);
+  outline-color: var(--color-accent);
 }
 
 /* The skip link moves focus to <main>; the target itself shows no ring. */
@@ -166,11 +223,246 @@ body {
   background-color: var(--color-bg-0);
   color: var(--color-paper-1);
   font-family: var(--font-sans);
+  /* Linear's cut of Inter: single-storey a, straight-legged R. */
+  font-feature-settings: "cv01", "ss03";
   line-height: 1.7;
 }
 
+/* The header is fixed and transparent over the hero; every page starts under it. */
+main {
+  padding-top: var(--header-h);
+}
 
-/* ── Prose dark overrides ──────────────────────── */
+
+/* ── Header: transparent, then blurred once scrolled ── */
+/* Scroll-driven, no JS: over the first 6 rem of scroll the fill, blur and hairline fade
+   in. Where scroll timelines are unsupported the header is solid from the start. */
+
+.site-header {
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  animation: header-fill linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 6rem;
+}
+
+@keyframes header-fill {
+  from {
+    background-color: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: blur(0);
+  }
+  to {
+    background-color: var(--color-header);
+    border-bottom-color: var(--color-hairline-2);
+    backdrop-filter: blur(20px);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .site-header {
+    animation: none;
+    background-color: var(--color-header);
+    border-bottom-color: var(--color-hairline-2);
+    backdrop-filter: blur(20px);
+  }
+}
+
+
+/* ── Hero: ambient layer, entrance, marquee ────── */
+/* The home hero (Hero.astro) is the full viewport on level 0 over a looping video at 60 %
+   opacity, masked back to level 0 before the hero ends (linear.app/intake recipe, measured
+   2026-11-09). The poster shows first and under reduced motion; the video fades in over
+   1 s once it can play (data-loaded, set by the hero's script). */
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 55%, transparent 100%);
+}
+
+.hero-ambient > img,
+.hero-ambient > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-ambient > img {
+  opacity: 0.6;
+}
+
+.hero-ambient > video {
+  opacity: 0;
+  transition: opacity 1s var(--ease-out-quint);
+}
+
+.hero-ambient[data-loaded] > video {
+  opacity: 0.6;
+}
+
+/* Entrance: eyebrow, H1 and sentence rise 24 px and fade in over 1 s on ease-out-expo,
+   0.08 s apart after a 0.2 s delay (--i is the element's index). Only once JS has run
+   (html.js): the no-JS build and the crawler see the text at opacity 1. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+html.js .hero-rise {
+  animation: rise 1s var(--ease-out-expo) both;
+  animation-delay: calc(0.2s + var(--i, 0) * 0.08s);
+}
+
+/* Scroll reveals: a section's content rises 2 em and fades over 0.7 s when the section is
+   10 % into the viewport, once (IntersectionObserver in BaseLayout). */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+html.js [data-reveal] {
+  opacity: 0;
+}
+
+html.js [data-reveal].is-in {
+  animation: reveal 0.7s var(--ease-out-expo) both;
+}
+
+/* Marquee: the name across a full-width strip, moved by the scroll itself (view timeline),
+   never by a clock. At rest it stands still; where view timelines are unsupported it is a
+   static strip. */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  border-block: 1px solid var(--color-hairline);
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  will-change: transform;
+  animation: marquee linear both;
+  animation-timeline: view();
+  animation-range: entry 0% exit 100%;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-30%);
+  }
+}
+
+/* The scroll cue at the foot of the hero: a caption with a 2 rem line that drifts. */
+@keyframes cue {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 6px;
+  }
+}
+
+.hero-cue-line {
+  animation: cue 2.4s var(--ease-out-quint) infinite;
+}
+
+
+/* ── Page transition (Astro ClientRouter) ──────── */
+/* A level-0 panel covers from the bottom over 0.4 s on ease-in-quart (the old page is
+   clipped upward over the dark backdrop), then the new page rises and fades in over 0.5 s on
+   ease-out-quint. Keyframe names are referenced from BaseLayout's transition:animate. To be
+   judged on staging (Luis, 2026-11-09). */
+::view-transition {
+  background-color: var(--color-bg-0);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+@keyframes vt-cover {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes vt-reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+
+/* ── Reduced motion: fewer and gentler, not off ── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient > video {
+    display: none;
+  }
+
+  html.js .hero-rise,
+  html.js [data-reveal].is-in {
+    animation-duration: 0.4s;
+    animation-delay: 0s;
+    translate: 0 0;
+  }
+
+  html.js .hero-rise {
+    animation-name: fade-only;
+  }
+
+  html.js [data-reveal].is-in {
+    animation-name: fade-only;
+  }
+
+  .marquee-track,
+  .hero-cue-line {
+    animation: none;
+  }
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ── Prose on the dark levels ─────────────────── */
 
 .prose {
   --tw-prose-body: var(--color-paper-1);
@@ -178,34 +470,34 @@ body {
   --tw-prose-links: var(--color-paper-0);
   --tw-prose-bold: var(--color-paper-0);
   --tw-prose-code: var(--color-paper-0);
-  --tw-prose-pre-bg: var(--color-bg-1);
+  --tw-prose-pre-bg: var(--color-bg-2);
   --tw-prose-pre-code: var(--color-paper-1);
   --tw-prose-quotes: var(--color-paper-2);
-  --tw-prose-hr: var(--color-border);
-  --tw-prose-th-borders: var(--color-border);
-  --tw-prose-td-borders: var(--color-border);
+  --tw-prose-hr: var(--color-hairline-2);
+  --tw-prose-th-borders: var(--color-hairline-2);
+  --tw-prose-td-borders: var(--color-hairline-2);
   --tw-prose-counters: var(--color-paper-2);
   --tw-prose-bullets: var(--color-paper-2);
 }
 
 
 .prose :where(code):not(:where(pre *)) {
-  background-color: var(--color-bg-1);
+  background-color: var(--color-bg-2);
   padding: 0.125rem 0.375rem;
-  border-radius: 0.25rem;
+  border-radius: 0.375rem;
   font-size: 0.875em;
 }
 
 
 .prose :where(pre) {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-hairline-2);
   border-radius: 0.5rem;
 }
 
 
-/* ── Prose on light bands (T7: posts, legal) ──── */
+/* ── Prose on the white reading sheet (posts, legal) ── */
 /* Ink text, ink-0 underlined links (design system §4: no blue text links), off-white
-   inline-code chips; code blocks keep their dark Shiki theme (pre bg stays bg-1).
+   inline-code chips; code blocks keep their dark Shiki theme (pre bg stays bg-2).
    `.prose-ink .prose` re-applies the variables to nested prose (Callout's inner
    `prose prose-sm`), which the global `.prose` block would otherwise reset to the
    dark palette (Codex P2, T7). */
@@ -217,13 +509,13 @@ body {
   --tw-prose-links: var(--color-ink-0);
   --tw-prose-bold: var(--color-ink-0);
   --tw-prose-code: var(--color-ink-0);
-  --tw-prose-pre-bg: var(--color-bg-1);
+  --tw-prose-pre-bg: var(--color-bg-2);
   --tw-prose-pre-code: var(--color-paper-1);
   --tw-prose-quotes: var(--color-ink-1);
-  --tw-prose-quote-borders: var(--color-hairline);
-  --tw-prose-hr: var(--color-hairline);
-  --tw-prose-th-borders: var(--color-hairline);
-  --tw-prose-td-borders: var(--color-hairline);
+  --tw-prose-quote-borders: var(--color-hairline-ink);
+  --tw-prose-hr: var(--color-hairline-ink);
+  --tw-prose-th-borders: var(--color-hairline-ink);
+  --tw-prose-td-borders: var(--color-hairline-ink);
   --tw-prose-counters: var(--color-ink-1);
   --tw-prose-bullets: var(--color-ink-2);
   --tw-prose-captions: var(--color-ink-1);
@@ -242,7 +534,7 @@ body {
   text-decoration: underline;
   text-underline-offset: 4px;
   overflow-wrap: anywhere; /* bare URLs in the legal texts must not overflow 320px */
-  transition: color 150ms ease;
+  transition: color 0.1s var(--ease-out-quad);
 }
 
 
@@ -252,7 +544,7 @@ body {
 
 
 .prose-ink :where(code):not(:where(pre *)) {
-  background-color: var(--color-band-content);
+  background-color: var(--color-reading-1);
   color: var(--color-ink-0);
 }
 
@@ -275,7 +567,7 @@ body {
   opacity: 0;
   color: var(--color-paper-2);
   text-decoration: none;
-  transition: opacity 150ms ease;
+  transition: opacity 0.16s var(--ease-out-quint);
 }
 
 
@@ -306,8 +598,8 @@ body {
   --pagefind-ui-scale: 0.9;
   --pagefind-ui-primary: var(--color-paper-0);
   --pagefind-ui-text: var(--color-paper-0);
-  --pagefind-ui-background: var(--color-bg-1);
-  --pagefind-ui-border: var(--color-border);
+  --pagefind-ui-background: var(--color-bg-3);
+  --pagefind-ui-border: var(--color-hairline-2);
   --pagefind-ui-tag: var(--color-bg-2);
   --pagefind-ui-border-width: 1px;
   --pagefind-ui-border-radius: 0.375rem;
@@ -317,8 +609,8 @@ body {
 
 .pagefind-ui__search-input {
   color: var(--color-paper-0) !important;
-  background-color: var(--color-bg-0) !important;
-  border-color: var(--color-border) !important;
+  background-color: var(--color-bg-1) !important;
+  border-color: var(--color-hairline-2) !important;
 }
 
 
@@ -330,7 +622,7 @@ body {
 .pagefind-ui__search-input:focus {
   border-color: var(--color-paper-0) !important;
   outline: none !important;
-  box-shadow: 0 0 0 2px var(--color-paper-0) !important;
+  box-shadow: 0 0 0 2px var(--color-accent) !important;
 }
 
 
@@ -361,7 +653,7 @@ body {
 .prose .footnotes {
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-hairline-2);
   font-size: 0.875rem;
 }
 
@@ -385,7 +677,7 @@ body {
 .prose sup a[data-footnote-ref] {
   color: var(--color-paper-0);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-size: 0.75rem;
 }
 
@@ -407,9 +699,9 @@ body {
 }
 
 
-/* Footnotes on the light reading band */
+/* Footnotes on the white reading sheet */
 .prose-ink .footnotes {
-  border-top-color: var(--color-hairline);
+  border-top-color: var(--color-hairline-ink);
 }
 
 
@@ -428,7 +720,7 @@ body {
 
 .prose-ink [data-sidenote] {
   color: var(--color-ink-1);
-  border-left-color: var(--color-hairline);
+  border-left-color: var(--color-hairline-ink);
 }
 
 
@@ -454,14 +746,14 @@ body {
   display: none;
   font-size: 0.8125rem;
   color: var(--color-paper-2);
-  border-left: 2px solid var(--color-border);
+  border-left: 2px solid var(--color-hairline-2);
   padding-left: 1rem;
 }
 
 
 [data-sidenote] .sidenote-marker {
   color: var(--color-paper-0);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-size: 0.75rem;
   margin-right: 0.25rem;
 }
@@ -524,4 +816,3 @@ pre.mermaid {
   border: none;
   text-align: center;
 }
-

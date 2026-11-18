@@ -1,7 +1,7 @@
 ---
 // /about, both languages (design system §5 and §6, R5):
-//   intro (headshot, name, city) → "What I do", "The name", "Interests" (content) →
-//   "Socials" (reading)
+//   intro (headshot, name, city) → "What I do", "The name", "Interests" (level 1) →
+//   "Socials" (level 0)
 // No booking, no contact. Every heading, Socials included, sits on the left edge of the
 // 608px column it belongs to.
 // Copy: i18n/copy.ts, verbatim from web-presence.md § R5 — do not reword.
@@ -40,20 +40,20 @@ const description = opening.slice(0, opening.indexOf('. ') + 1);
 <BaseLayout title={t(lang).nav.about} description={description} lang={lang} alternates={alternates}>
   <AboutIntro name={LEGAL_NAME} city={about.city} />
 
-  <Band tone="content" id="about">
+  <Band tone="level-1" id="about">
     <div class="mx-auto max-w-[38rem]">
       <AboutBlocks lang={lang} />
     </div>
   </Band>
 
   <!-- Socials: "Name – line", names link out. -->
-  <Band tone="reading" id="socials">
+  <Band tone="level-0" id="socials">
     <div class="mx-auto max-w-[38rem] leading-relaxed">
       <ColumnHeading>{about.socials.title}</ColumnHeading>
-      <ul class="mt-3 list-disc space-y-2 pl-5 text-ink-1">
+      <ul class="mt-3 list-disc space-y-2 pl-5 text-fg-1">
         {about.socials.items.map((social) => (
           <li>
-            <span class="text-ink-0"><TextLink href={SOCIAL_URLS[social.key]} external>{social.name}</TextLink></span>
+            <span class="text-fg-0"><TextLink href={SOCIAL_URLS[social.key]} external>{social.name}</TextLink></span>
             {' – '}{social.line}
           </li>
         ))}

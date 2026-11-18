@@ -1,6 +1,6 @@
-// WCAG contrast gate for the design tokens in src/styles/global.css.
+// WCAG contrast gate for the design tokens in src/styles/global.css (DESIGN.md v3).
 // Exits 1 if any text pair falls below its threshold: 4.5:1 (AA, normal text)
-// by default, 3.0:1 for pairs labelled "secondary" (muted/large text).
+// by default, 3.0:1 for pairs labelled "secondary" (muted/large text) or non-text.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -19,48 +19,47 @@ for (const [, name, hex] of css.matchAll(
 }
 
 // [foreground, background, threshold?, label?] — token names or literal hex.
-// One entry for every text/band pair the design system uses (site-design-system.md §2–§5).
-// There is no accent text on any band: links take the band's text colour + underline.
+// One entry for every text/surface pair the design system uses (DESIGN.md v3, Colors and
+// Components). Links take the surface's text colour + underline: there is no accent text.
+// Contextual tokens (fg-*, line*, surface*) resolve to the pairs below per band (global.css).
 const pairs = [
-  // Intro band: a long intro (/services) runs far down the fade, so both ends are gated.
-  // Only paper-0 is used on it; paper-1 would fail on the grey end. The end is #707070
-  // since R5; the lightest grey that keeps paper-0 at 4.5:1 is #737373.
-  ['paper-0', 'band-intro-from'],
-  ['paper-0', 'band-intro-to', 4.5, 'intro gradient end'],
-  // Content band (off-white): headings and links ink-0, body and meta ink-1.
-  ['ink-0', 'band-content'],
-  ['ink-1', 'band-content'],
-  // Reading band (white). ink-2 only as input placeholder and disabled pagination.
-  ['ink-0', 'band-reading'],
-  ['ink-1', 'band-reading'],
-  ['ink-2', 'band-reading', 4.5, 'placeholder'],
-  // Cards and inputs on the content band are surface-0.
-  ['ink-0', 'surface-0'],
-  ['ink-1', 'surface-0'],
-  // Booking band (navy): heading paper-0, line paper-1 (muted), white button label.
-  ['paper-0', 'band-booking'],
-  ['paper-1', 'band-booking', 4.5, 'muted on navy'],
-  ['#ffffff', 'band-booking', 4.5, 'white on navy'],
-  // Footer band: paper-0 headings and left column, paper-1 links.
-  ['paper-0', 'band-footer'],
-  ['paper-1', 'band-footer'],
-  // Accent button on every band: white label on the fill (one accent, no hover shade).
-  ['#ffffff', 'accent'],
-  // The button and the wordmark against what they sit on (non-text / logotype, 3:1).
-  ['accent', 'bg-0', 3.0, 'wordmark on header'],
-  ['accent', 'band-content', 3.0, 'button on content'],
-  ['accent', 'band-reading', 3.0, 'button on reading'],
-  ['accent', 'band-booking', 3.0, 'button on booking'],
-  // Header and mobile menu (bg-0): nav paper-1, active paper-0, separator paper-2.
+  // The dark levels: headings paper-0, body paper-1, meta and captions paper-2.
+  // paper-3 is decoration only (marquee dots) and is held to 3:1 on level 0.
   ['paper-0', 'bg-0'],
   ['paper-1', 'bg-0'],
-  ['paper-2', 'bg-0', 3.0, 'secondary'],
-  // Code blocks and the search modal (bg-1) inside the light bands.
+  ['paper-2', 'bg-0'],
+  ['paper-3', 'bg-0', 3.0, 'decoration'],
   ['paper-0', 'bg-1'],
   ['paper-1', 'bg-1'],
-  // Callout and inline code in articles: ink on the content off-white (same pairs as the
-  // content band above; listed so a token change cannot miss them).
-  ['ink-1', 'band-content', 4.5, 'callout'],
+  ['paper-2', 'bg-1'],
+  ['paper-0', 'bg-2'],
+  ['paper-1', 'bg-2'],
+  ['paper-2', 'bg-2'],
+  ['paper-0', 'bg-3'],
+  ['paper-1', 'bg-3'],
+  ['paper-2', 'bg-3'],
+  // The white reading sheet and the cards on it: ink-0 headings and links, ink-1 body,
+  // ink-2 only as placeholder and disabled pagination.
+  ['ink-0', 'reading'],
+  ['ink-1', 'reading'],
+  ['ink-2', 'reading', 4.5, 'placeholder'],
+  ['ink-0', 'reading-1'],
+  ['ink-1', 'reading-1'],
+  ['ink-0', 'reading-2'],
+  ['ink-1', 'reading-2'],
+  // Accent button on every surface: white label on the fill (one accent, no hover shade).
+  ['#ffffff', 'accent'],
+  // The button and the wordmark against what they sit on (non-text / logotype, 3:1).
+  ['accent', 'bg-0', 3.0, 'wordmark on the header'],
+  ['accent', 'bg-1', 3.0, 'button on level 1'],
+  ['accent', 'bg-2', 3.0, 'button on the booking band'],
+  ['accent', 'reading', 3.0, 'button on the reading sheet'],
+  // Form validity messages on level 1 and on the reading sheet.
+  ['success', 'bg-1', 3.0, 'secondary'],
+  ['danger', 'bg-1', 3.0, 'secondary'],
+  // Code blocks and the search modal inside the light sheet keep the dark palette.
+  ['paper-0', 'bg-2', 4.5, 'code block'],
+  ['paper-1', 'bg-2', 4.5, 'code block'],
 ];
 
 function resolve(ref) {

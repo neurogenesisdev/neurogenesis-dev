@@ -1,13 +1,16 @@
 ---
-// Band — a full-width horizontal section in one of the five band colours (design system v2 §2).
-//   intro    dark gradient   top of every page (rendered through Intro / AboutIntro)
-//   content  off-white       browse: cards, lists, forms
-//   reading  white           read: article and legal bodies, steps, newsletter, the home demo
-//   booking  navy            book a call (Booking.astro only)
-//   footer   dark grey       end of every page (Footer.astro)
-// Two adjacent bands never share a tone; scripts/check-design.mjs checks the built pages.
-// The band sets colour and vertical rhythm only; what is inside decides its own alignment.
-export type BandTone = 'intro' | 'content' | 'reading' | 'booking' | 'footer';
+// Band — a full-width sheet on one of the elevation levels (DESIGN.md v3, Layout).
+//   intro    level 0  top of every page (Intro, Hero, AboutIntro)
+//   level-0  level 0  a section on the page ground
+//   level-1  level 1  a section that reads as its own sheet
+//   booking  level 2  the one call to action, behind a strong hairline (Booking.astro only)
+//   reading  white    article and legal bodies: the single light surface
+//   footer   level 0  end of every page (Footer.astro), behind a hairline
+// Two adjacent bands never share a level; scripts/check-design.mjs checks the built pages.
+// The band sets the surface and, through global.css, the text and hairline colours its
+// content reads (text-fg-*, border-line*, bg-surface-up); what is inside decides its own
+// alignment. Sections carry data-reveal: their content rises into view once (BaseLayout).
+export type BandTone = 'intro' | 'level-0' | 'level-1' | 'booking' | 'reading' | 'footer';
 
 interface Props {
   tone: BandTone;
@@ -20,11 +23,18 @@ interface Props {
   containerClass?: string;
 }
 
-const { tone, id, as: Tag = 'section', module, containerClass = 'py-16 sm:py-20' } = Astro.props;
+const {
+  tone,
+  id,
+  as: Tag = 'section',
+  module,
+  containerClass = 'py-[clamp(4rem,12vh,6rem)]',
+} = Astro.props;
+const reveal = tone !== 'intro' && tone !== 'footer' && tone !== 'reading';
 ---
 
 <Tag id={id} class:list={['band', `band-${tone}`, 'w-full']} data-module={module}>
-  <div class:list={['site-container', containerClass]}>
+  <div class:list={['site-container', containerClass]} data-reveal={reveal ? '' : undefined}>
     <slot />
   </div>
 </Tag>

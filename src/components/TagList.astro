@@ -9,13 +9,13 @@ interface Props {
 
 const { tags, linkable = false } = Astro.props;
 
-const pillClass = 'rounded-full border border-hairline px-3 py-1 text-xs font-medium leading-5 text-ink-1';
+const pillClass = 'rounded-full border border-line px-3 py-1 text-xs font-medium leading-5 text-fg-1';
 ---
 
 <div class="flex flex-wrap gap-2">
   {tags.map((tag) =>
     linkable ? (
-      <a href={`/tags/${tag}`} class:list={[pillClass, 'transition-colors duration-150 hover:border-ink-0 hover:text-ink-0']}>
+      <a href={`/tags/${tag}`} class:list={[pillClass, 'transition-colors hover:border-line-strong hover:text-fg-0']}>
         {tag}
       </a>
     ) : (

@@ -1,7 +1,7 @@
 ---
-// Post card: a white card with a hairline on the off-white content band (article lists)
-// and on the white reading band (related posts). Ink text; the title underlines on hover
-// (design system §4: links take the band's text colour).
+// Post card: one level above its section with a hairline (article lists on level 1, related
+// posts on the white sheet). The title underlines on hover (design system §4: links take
+// the surface's text colour).
 import type { CollectionEntry } from 'astro:content';
 import TagList from './TagList.astro';
 import { formatDate, readingTime } from '../lib/utils';
@@ -13,11 +13,11 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<a href={`/articles/${post.id}`} class="group block rounded-lg border border-hairline bg-surface-0 p-5 transition-colors duration-150 hover:border-ink-0">
-  <h3 class="text-lg font-semibold text-ink-0 underline-offset-4 group-hover:underline">
+<a href={`/articles/${post.id}`} class="group block rounded-xl border border-line bg-surface-up p-5 transition-colors hover:border-line-2 hover:bg-surface-up-2">
+  <h3 class="text-lg font-semibold text-fg-0 underline-offset-4 group-hover:underline">
     {post.data.title}
   </h3>
-  <div class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-ink-1">
+  <div class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-fg-1">
     <time datetime={post.data.date.toISOString()}>
       {formatDate(post.data.date)}
     </time>
@@ -30,7 +30,7 @@ const { post } = Astro.props;
       </>
     )}
   </div>
-  <p class="mt-2 line-clamp-2 text-ink-1">{post.data.excerpt}</p>
+  <p class="mt-2 line-clamp-2 text-fg-1">{post.data.excerpt}</p>
   {post.data.tags.length > 0 && (
     <div class="mt-3">
       <TagList tags={post.data.tags} />

@@ -1,12 +1,15 @@
 ---
-// Header — site shell top bar (site/t2, visual reset).
-// Left: the boxed NEUROGENESIS DEV logo only (references/huberman-logo.png: square-cornered
-// rectangle, 3px accent border, accent uppercase text, wide tracking, the same padding on all
-// four sides — design system v2 §5).
+// Header — site shell top bar (DESIGN.md v3, Components › Header): 4 rem, fixed, z 100,
+// transparent over the hero and filled with a 20 px blur plus a hairline once the page has
+// scrolled (scroll-driven in global.css, no JS).
+// Left: the boxed NEUROGENESIS DEV wordmark (references/huberman-logo.png: square-cornered
+// rectangle, 2.5–3px accent border, accent uppercase text, wide tracking, the same padding on
+// all four sides). As a logotype it is exempt from the text-contrast rule.
 // Right: primary nav (Services · Projects · Articles · Newsletter · About), Contact as the
-// accent button-link, and the EN/DE LangSwitch (design system §4). Five links plus the logo need the bar from
-// lg; below lg the links live in the MobileMenu, Contact stays in the bar at every width.
-// Sticky, solid bg-0, no backdrop blur, no client JS on desktop.
+// accent button-link (32 px), and the EN/DE LangSwitch. Five links plus the wordmark need
+// the bar from lg; below lg the links live in the MobileMenu, Contact stays in the bar.
+// Contact loads fully (data-astro-reload): the Turnstile widget on /contact is not re-run
+// by the client router.
 import { NAV_LINKS, CONTACT_LINK, langRoot, isActivePath } from '../lib/constants';
 import type { Lang } from '../i18n/ui';
 import MobileMenu from './MobileMenu.astro';
@@ -29,9 +32,9 @@ const pathname = Astro.url.pathname;
 const isActive = (href: string): boolean => isActivePath(pathname, href);
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-bg-0">
-  <nav class="site-container flex items-center justify-between gap-2 py-3 sm:gap-4">
-    <!-- Logo link: min-h-11 keeps a 44px tap height. The box is the logo (no rounding).
+<header class="site-header fixed inset-x-0 top-0 z-[100]">
+  <nav class="site-container flex h-16 items-center justify-between gap-2 sm:gap-4">
+    <!-- Wordmark link: min-h-11 keeps a 44px tap height. The box is the logo (no rounding).
          Padding is the same on all four sides. Tracking adds a trailing space after the
          last letter, so the right padding is reduced by one tracking unit: the gap between
          text and border then measures the same left and right. -->
@@ -42,15 +45,15 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
     </a>
 
     <div class="flex items-center gap-2 sm:gap-4 lg:gap-6">
-      <!-- Desktop nav -->
-      <div class="hidden lg:flex items-center gap-6">
+      <!-- Desktop nav: label type, secondary text, primary on hover and when active. -->
+      <div class="hidden items-center gap-6 lg:flex">
         {links.map((link) => (
           <a
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'text-sm py-2 transition-colors duration-150',
-              isActive(link.href) ? 'text-paper-0 font-medium' : 'text-paper-1 hover:text-paper-0',
+              'py-2 text-sm font-medium transition-colors',
+              isActive(link.href) ? 'text-fg-0' : 'text-fg-1 hover:text-fg-0',
             ]}
           >
             {link.label}
@@ -62,6 +65,7 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
            ::after extends the tap area to 44px without enlarging the button. -->
       <a
         href={contact.href}
+        data-astro-reload
         class="btn relative px-2.5 py-1.5 text-sm after:absolute after:inset-x-0 after:-inset-y-1.5 sm:px-3.5"
       >
         {contact.label}
@@ -74,7 +78,7 @@ const isActive = (href: string): boolean => isActivePath(pathname, href);
 
       <!-- Mobile nav (below lg). The switch is in the bar from sm, so it shows here only below sm. -->
       <MobileMenu links={links}>
-        <div class="mt-1 border-t border-border px-3 pt-2 sm:hidden">
+        <div class="mt-1 border-t border-line-2 px-3 pt-2 sm:hidden">
           <LangSwitch lang={lang} alternates={alternates} switchTo={switchTo} />
         </div>
       </MobileMenu>

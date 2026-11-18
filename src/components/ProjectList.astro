@@ -26,16 +26,16 @@ interface Props {
 const { items, id } = Astro.props;
 ---
 
-<Band tone="content" id={id}>
+<Band tone="level-1" id={id}>
   <ol class="mx-auto max-w-[50rem] space-y-4">
     {items.map((item) => (
       <li
         class:list={[
-          'group relative grid gap-x-6 gap-y-2 rounded-lg p-4 transition-colors duration-150 motion-reduce:transition-none sm:grid-cols-[8.5rem_minmax(0,1fr)]',
-          item.href && 'hover:bg-surface-0 focus-within:bg-surface-0',
+          'group relative grid gap-x-6 gap-y-2 rounded-lg p-4 transition-colors motion-reduce:transition-none sm:grid-cols-[8.5rem_minmax(0,1fr)]',
+          item.href && 'hover:bg-surface-up focus-within:bg-surface-up',
         ]}
       >
-        <p class="text-xs font-semibold uppercase leading-7 tracking-wide tabular-nums text-ink-1">{item.date}</p>
+        <p class="text-xs font-semibold uppercase leading-7 tracking-wide tabular-nums text-fg-1">{item.date}</p>
         <div>
           <h2 class="text-lg font-semibold leading-snug">
             {item.href ? (
@@ -48,14 +48,14 @@ const { items, id } = Astro.props;
                 {item.title}
                 <span
                   aria-hidden="true"
-                  class="inline-block transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                  class="inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                 >{'↗︎'}</span>
               </a>
             ) : (
               item.title
             )}
           </h2>
-          <p class="mt-2 text-ink-1">{item.summary}</p>
+          <p class="mt-2 text-fg-1">{item.summary}</p>
           <div class="mt-4">
             <TagList tags={item.tags} />
           </div>
@@ -64,7 +64,7 @@ const { items, id } = Astro.props;
               <div class="aspect-video overflow-hidden rounded-lg bg-bg-1">
                 <img src={item.media.src} alt={item.media.alt} width="1280" height="720" loading="lazy" class="size-full object-cover" />
               </div>
-              {item.media.caption && <figcaption class="mt-2 text-sm text-ink-1">{item.media.caption}</figcaption>}
+              {item.media.caption && <figcaption class="mt-2 text-sm text-fg-1">{item.media.caption}</figcaption>}
             </figure>
           )}
         </div>

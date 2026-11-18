@@ -49,11 +49,11 @@ const { posts, currentPage, totalPages } = Astro.props;
 >
   <Intro title={c('en').articles.title} line={ARTICLES_EN.page(currentPage, totalPages)} />
 
-  <Band tone="content" id="list">
+  <Band tone="level-1" id="list">
     {posts.length > 0 ? (
       <ArticleList posts={posts} search pagination={{ currentPage, totalPages }} />
     ) : (
-      <p class="text-center text-ink-1">{ARTICLES_EN.emptyPage}</p>
+      <p class="text-center text-fg-1">{ARTICLES_EN.emptyPage}</p>
     )}
   </Band>
 

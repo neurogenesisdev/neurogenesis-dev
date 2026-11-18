@@ -21,7 +21,7 @@ const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${enco
   data-share-title={title}
   class="mt-8 flex flex-wrap items-center gap-3"
 >
-  <span class="text-sm text-ink-1">Share</span>
+  <span class="text-sm text-fg-1">Share</span>
 
   <button
     data-share-copy
@@ -108,7 +108,7 @@ const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${enco
     }
   }
 
-  initShareButtons();
+  document.addEventListener('astro:page-load', initShareButtons);
 </script>
 
 <style>
@@ -125,7 +125,7 @@ const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${enco
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    transition: color 0.16s var(--ease-out-quad), border-color 0.16s var(--ease-out-quad), background-color 0.16s var(--ease-out-quad);
   }
 
   .share-btn:hover {

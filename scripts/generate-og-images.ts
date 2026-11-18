@@ -47,7 +47,7 @@ if (existsSync(manifestPath)) {
 const newManifest: Record<string, string> = {};
 
 // Part of the cache hash so a template recolour invalidates cached images
-const ACCENT = '#1F6FEB';
+const ACCENT = '#5E6AD2';
 
 const files = globSync('**/*.mdx', { cwd: blogDir });
 

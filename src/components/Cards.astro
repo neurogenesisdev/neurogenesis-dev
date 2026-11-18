@@ -1,6 +1,7 @@
 ---
-// Cards — content band, centred H2, a row of equal-height cards, optional "→" link centred
-// under the grid (design system §5). Card title and body are left-aligned. Home and
+// Cards — a section one level up from the page (DESIGN.md v3, Components › Card), centred
+// H2, a row of equal-height cards one level above the section with a hairline, optional
+// "→" link centred under the grid. Card title and body are left-aligned. Home and
 // /services render the same three offer cards; the home project tiles use it with two.
 // The default slot continues the same band under the grid (/services: price line, process).
 import Band from './Band.astro';
@@ -13,18 +14,19 @@ interface Props {
   items: CardCopy[];
   link?: { label: string; href: string };
   id?: string;
+  tone?: 'level-0' | 'level-1';
 }
 
-const { title, items, link, id } = Astro.props;
+const { title, items, link, id, tone = 'level-1' } = Astro.props;
 ---
 
-<Band tone="content" id={id}>
+<Band tone={tone} id={id}>
   <BandHeading>{title}</BandHeading>
   <ul class:list={['mt-10 grid gap-4', items.length === 2 ? 'mx-auto max-w-3xl sm:grid-cols-2' : 'md:grid-cols-3']}>
     {items.map((item) => (
-      <li class="rounded-lg bg-surface-0 p-6">
+      <li class="rounded-xl border border-line bg-surface-up p-6 transition-colors hover:border-line-2 hover:bg-surface-up-2">
         <h3 class="text-lg font-semibold">{item.title}</h3>
-        <p class="mt-2 text-ink-1">{item.description}</p>
+        <p class="mt-2 text-fg-1">{item.description}</p>
       </li>
     ))}
   </ul>

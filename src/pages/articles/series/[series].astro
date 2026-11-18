@@ -44,7 +44,7 @@ const { series, posts } = Astro.props;
 <BaseLayout title={ARTICLES_EN.series(series)} description={`All posts in the "${series}" series.`}>
   <Intro title={ARTICLES_EN.series(series)} line={ARTICLES_EN.seriesCount(posts.length)} />
 
-  <Band tone="content" id="list">
+  <Band tone="level-1" id="list">
     <ArticleList posts={posts}>
       <p class="mt-8 text-sm"><TextLink href="/articles">{ARTICLES_EN.allArticles}</TextLink></p>
     </ArticleList>

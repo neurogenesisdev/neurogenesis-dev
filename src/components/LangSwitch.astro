@@ -30,9 +30,9 @@ const other = counterpart();
 const en = lang === 'en' ? { href: pathname } : other;
 const de = lang === 'de' ? { href: pathname } : other;
 
-const linkClass = 'px-1 py-2 text-sm transition-colors duration-150';
-const active = 'text-paper-0 font-medium';
-const inactive = 'text-paper-1 hover:text-paper-0';
+const linkClass = 'px-1 py-2 text-sm transition-colors';
+const active = 'text-fg-0 font-medium';
+const inactive = 'text-fg-1 hover:text-fg-0';
 ---
 
 <nav aria-label={strings.langSwitch.label} class="flex items-center gap-1">
@@ -46,7 +46,7 @@ const inactive = 'text-paper-1 hover:text-paper-0';
   >
     EN
   </a>
-  <span class="text-paper-2 text-sm" aria-hidden="true">/</span>
+  <span class="text-fg-2 text-sm" aria-hidden="true">/</span>
   <a
     href={de.href}
     hreflang="de"

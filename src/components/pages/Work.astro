@@ -39,8 +39,8 @@ const projects: ProjectRow[] = (await getCollection('projects', ({ data }) => da
   <Intro title={copy.title} line={copy.line} />
 
   {projects.length === 0 ? (
-    <Band tone="content" id="projects">
-      <p class="text-center text-ink-1">{copy.empty}</p>
+    <Band tone="level-1" id="projects">
+      <p class="text-center text-fg-1">{copy.empty}</p>
     </Band>
   ) : (
     <ProjectList id="projects" items={projects} />

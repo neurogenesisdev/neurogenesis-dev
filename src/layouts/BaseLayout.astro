@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+import type { TransitionDirectionalAnimations } from 'astro';
 import { SITE } from '../lib/constants';
 import type { Lang } from '../i18n/ui';
 import Header from '../components/Header.astro';
@@ -33,6 +35,17 @@ const {
   alternates,
   switchTo,
 } = Astro.props;
+
+// Page transition (DESIGN.md v3, Choreography): a level-0 panel covers from the bottom over
+// 0.4 s on ease-in-quart (the old page is clipped upward over the dark backdrop), then the
+// new page rises and fades in over 0.5 s on ease-out-quint. Keyframes live in global.css.
+// Same in both directions; the router skips it under prefers-reduced-motion.
+const cover = { name: 'vt-cover', duration: '0.4s', easing: 'cubic-bezier(0.895, 0.03, 0.685, 0.22)', fillMode: 'forwards' };
+const reveal = { name: 'vt-reveal', duration: '0.5s', delay: '0.4s', easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fillMode: 'backwards' };
+const pageTransition: TransitionDirectionalAnimations = {
+  forwards: { old: cover, new: reveal },
+  backwards: { old: cover, new: reveal },
+};
 
 // Trailing slash to match the canonical URL and the sitemap (build.format 'directory').
 const withSlash = (path: string): string => (path.endsWith('/') ? path : `${path}/`);
@@ -89,7 +102,7 @@ const jsonLd = buildJsonLd();
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} transition:animate={pageTransition}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -99,6 +112,9 @@ const jsonLd = buildJsonLd();
     {hreflangs.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
+
+    <!-- Entrances and scroll reveals only run once JS has: the no-JS build shows everything. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
 
     <!-- Favicon & manifest -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -129,17 +145,21 @@ const jsonLd = buildJsonLd();
     <!-- JSON-LD structured data -->
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
+    <!-- Client-side navigation with the page transition above (judged on staging). -->
+    <ClientRouter />
+
     <slot name="head" />
   </head>
-  <body class="min-h-screen flex flex-col bg-bg-0 text-paper-1">
+  <body class="flex min-h-screen flex-col bg-bg-0 text-fg-1">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[5000] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
     >
       Skip to content
     </a>
     <Header lang={lang} alternates={alternates} switchTo={switchTo} />
-    <!-- Every page is a column of bands; the last one takes the spare height (global.css). -->
+    <!-- Every page is a column of bands under the fixed header (main padding, global.css);
+         the last band takes the spare height. -->
     <main id="main-content" tabindex="-1" class="flex flex-1 flex-col">
       <slot />
     </main>
@@ -148,3 +168,28 @@ const jsonLd = buildJsonLd();
     <WebVitals />
   </body>
 </html>
+
+<script>
+  // Scroll reveals (DESIGN.md v3, Choreography): a section's content rises into view once
+  // it is 10 % inside the viewport, once. Without IntersectionObserver everything shows.
+  const reveal = (): void => {
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)');
+    if (targets.length === 0) return;
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    targets.forEach((el) => io.observe(el));
+  };
+  document.addEventListener('astro:page-load', reveal);
+</script>
