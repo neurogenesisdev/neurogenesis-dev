@@ -1,23 +1,34 @@
 ---
-// Marquee — the name repeated across a full-width strip (DESIGN.md v3, Components ›
-// Marquee), moved by the scroll itself (view timeline, global.css): still at rest, in the
-// scroll direction while the page scrolls, static where view timelines are unsupported and
-// under reduced motion. Decorative: aria-hidden, the hero eyebrow carries the name.
+// Marquee — the name in display type across the foot of the hero (DESIGN.md v3, Components ›
+// Marquee, revised 2026-11-19 after staging): part of the first screen, as on
+// dennissnellenberg.com. Two identical copies of the strip let a −50 % translation loop
+// without a seam. Two motions, both in global.css: the track drifts left on a clock
+// (`marquee-drift`), the wrapper is pushed further left by the first viewport of scroll
+// (`marquee-push`, scroll timeline). Static under reduced motion. Decorative: aria-hidden, the
+// hero eyebrow carries the name.
 interface Props {
   text: string;
+  class?: string;
 }
 
-const { text } = Astro.props;
-const repeats = Array.from({ length: 10 });
+const { text, class: className } = Astro.props;
+const copies = [0, 1];
+const repeats = Array.from({ length: 4 });
 ---
 
-<div class="marquee py-6 sm:py-8" aria-hidden="true">
-  <div class="marquee-track text-[clamp(2.25rem,6vw+1rem,3.5rem)] font-semibold leading-none tracking-tight text-fg-0">
-    {repeats.map(() => (
-      <>
-        <span>{text}</span>
-        <span class="size-1.5 shrink-0 rounded-full bg-paper-3"></span>
-      </>
-    ))}
+<div class:list={['marquee', className]} aria-hidden="true">
+  <div class="marquee-push">
+    <div class="marquee-track text-[clamp(3.5rem,11vw,10rem)] font-semibold leading-none tracking-tight text-fg-0">
+      {copies.map(() => (
+        <div class="marquee-copy">
+          {repeats.map(() => (
+            <>
+              <span>{text}</span>
+              <span class="marquee-dot size-[0.08em] shrink-0 rounded-full bg-paper-3"></span>
+            </>
+          ))}
+        </div>
+      ))}
+    </div>
   </div>
 </div>

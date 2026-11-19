@@ -173,7 +173,7 @@ function checkPage(html, path) {
     if (!/\bmin-h-svh\b/.test(hero)) errors.push('home: the hero is not the full viewport (min-h-svh)');
     if (!/data-hero-ambient/.test(hero)) errors.push('home: the hero has no ambient layer');
     if (!/<video\b/.test(hero) || !/<img\b[^>]*ambient-poster/.test(hero)) errors.push('home: ambient layer without video and poster');
-    if (!/class="marquee\b/.test(hero)) errors.push('home: no marquee under the hero');
+    if (!/class="marquee\b/.test(hero)) errors.push('home: no marquee in the hero');
   }
 
   const main = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1] ?? '';

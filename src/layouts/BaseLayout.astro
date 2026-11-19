@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import type { TransitionDirectionalAnimations } from 'astro';
-import { SITE } from '../lib/constants';
+import { SITE, NAV_LINKS, CONTACT_LINK, langRoot } from '../lib/constants';
+import { t } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -36,16 +36,16 @@ const {
   switchTo,
 } = Astro.props;
 
-// Page transition (DESIGN.md v3, Choreography): a level-0 panel covers from the bottom over
-// 0.4 s on ease-in-quart (the old page is clipped upward over the dark backdrop), then the
-// new page rises and fades in over 0.5 s on ease-out-quint. Keyframes live in global.css.
-// Same in both directions; the router skips it under prefers-reduced-motion.
-const cover = { name: 'vt-cover', duration: '0.4s', easing: 'cubic-bezier(0.895, 0.03, 0.685, 0.22)', fillMode: 'forwards' };
-const reveal = { name: 'vt-reveal', duration: '0.5s', delay: '0.4s', easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fillMode: 'backwards' };
-const pageTransition: TransitionDirectionalAnimations = {
-  forwards: { old: cover, new: reveal },
-  backwards: { old: cover, new: reveal },
-};
+// Page transition (DESIGN.md v3, Choreography, revised 2026-11-19): the curtain below the
+// footer carries the destination's name while it covers the page; its movement is scripted at
+// the end of this file, its shape lives in global.css. The root view transition itself has no
+// animation, the swap happens behind the curtain. The label is looked up by path in both
+// languages (home, the nav, Contact); any other page shows its H1.
+const curtainLabels: [string, string][] = (['en', 'de'] as const).flatMap((l) => [
+  [langRoot(l), t(l).nav.home] as [string, string],
+  ...NAV_LINKS(l).map((link): [string, string] => [link.href, link.label]),
+  [CONTACT_LINK(l).href, CONTACT_LINK(l).label] as [string, string],
+]);
 
 // Trailing slash to match the canonical URL and the sitemap (build.format 'directory').
 const withSlash = (path: string): string => (path.endsWith('/') ? path : `${path}/`);
@@ -102,7 +102,7 @@ const jsonLd = buildJsonLd();
 ---
 
 <!doctype html>
-<html lang={lang} transition:animate={pageTransition}>
+<html lang={lang} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -164,6 +164,13 @@ const jsonLd = buildJsonLd();
       <slot />
     </main>
     <Footer lang={lang} />
+    <!-- Page-transition curtain: persists across the swap so its animation is not cut. -->
+    <div class="vt-curtain" data-curtain data-labels={JSON.stringify(curtainLabels)} transition:persist="curtain" aria-hidden="true">
+      <p class="vt-label flex items-center gap-4 text-[clamp(1.5rem,3vw,2.25rem)] font-semibold tracking-tight text-fg-0">
+        <span class="size-2 shrink-0 rounded-full bg-accent"></span>
+        <span data-curtain-label></span>
+      </p>
+    </div>
     <CodeCopy />
     <WebVitals />
   </body>
@@ -192,4 +199,81 @@ const jsonLd = buildJsonLd();
     targets.forEach((el) => io.observe(el));
   };
   document.addEventListener('astro:page-load', reveal);
+</script>
+
+<script>
+  // Page-transition curtain (DESIGN.md v3, Choreography). Three steps around the router's own
+  // work: (1) before preparation the curtain rises from below over 0.65 s while the new page
+  // is fetched; (2) the destination's name fades in and holds for a moment; (3) once the new
+  // page has loaded the curtain lifts away upwards over 0.7 s and the hero entrances, which
+  // ran behind it, start again. Web Animations API, so no inline styles and nothing to clean
+  // up but the finished animations. Skipped under reduced motion: the router then swaps
+  // without any animation.
+  import type { TransitionBeforePreparationEvent } from 'astro:transitions/client';
+
+  const EASE_IN_OUT = 'cubic-bezier(0.76, 0, 0.24, 1)';
+  const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const OFF_BELOW = '0 calc(100% + 12vh)';
+  const OFF_ABOVE = '0 calc(-100% - 12vh)';
+
+  const curtain = document.querySelector<HTMLElement>('[data-curtain]');
+  const label = curtain?.querySelector<HTMLElement>('.vt-label');
+  const labelText = curtain?.querySelector<HTMLElement>('[data-curtain-label]');
+  const labels = JSON.parse(curtain?.dataset.labels ?? '[]') as [string, string][];
+  const trim = (path: string): string => path.replace(/\/+$/, '');
+  const reduced = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let covering = false;
+
+  const labelFor = (to: URL, doc: Document): string => {
+    const path = trim(to.pathname);
+    let best: [string, string] | undefined;
+    for (const entry of labels) {
+      const href = trim(entry[0]);
+      const hit = path === href || (href !== '' && path.startsWith(`${href}/`));
+      if (hit && (!best || href.length > trim(best[0]).length)) best = entry;
+    }
+    return best?.[1] ?? doc.querySelector('main h1')?.textContent?.trim() ?? doc.title.split(' | ')[0] ?? '';
+  };
+
+  const settle = (el: HTMLElement): void => el.getAnimations().forEach((a) => a.cancel());
+
+  document.addEventListener('astro:before-preparation', (ev) => {
+    const e = ev as TransitionBeforePreparationEvent;
+    if (!curtain || !label || !labelText || reduced()) return;
+    const load = e.loader;
+    e.loader = async () => {
+      covering = true;
+      curtain.dataset.active = '';
+      const rise = curtain.animate([{ translate: OFF_BELOW }, { translate: '0 0' }], { duration: 650, easing: EASE_IN_OUT, fill: 'forwards' });
+      try {
+        await Promise.all([load(), rise.finished]);
+      } catch (err) {
+        covering = false;
+        delete curtain.dataset.active;
+        settle(curtain);
+        throw err;
+      }
+      labelText.textContent = labelFor(e.to, e.newDocument);
+      await label.animate([{ opacity: 0, translate: '0 0.5em' }, { opacity: 1, translate: '0 0' }], { duration: 350, easing: EASE_OUT, fill: 'forwards' }).finished;
+      await new Promise((r) => setTimeout(r, 250));
+    };
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    if (!covering || !curtain || !label) return;
+    covering = false;
+    // The entrances ran behind the curtain; start them again as it lifts.
+    document.querySelectorAll<HTMLElement>('.hero-rise, [data-reveal].is-in').forEach((el) => {
+      el.getAnimations().forEach((a) => {
+        a.cancel();
+        a.play();
+      });
+    });
+    const lift = curtain.animate([{ translate: '0 0' }, { translate: OFF_ABOVE }], { duration: 700, easing: EASE_IN_OUT, fill: 'forwards' });
+    void lift.finished.then(() => {
+      delete curtain.dataset.active;
+      settle(label);
+      settle(curtain);
+    });
+  });
 </script>

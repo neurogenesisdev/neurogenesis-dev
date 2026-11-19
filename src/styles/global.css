@@ -76,11 +76,11 @@
   --tracking-wide: 0.08em;
 
   /* Motion: one temperament, ease-out. quint for movement and fades, quad for colour,
-     expo for entrances, in-quart for the one exit (the page-transition cover). */
+     expo for entrances, in-out-quart for the page-transition curtain alone. */
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
   /* `transition-*` utilities without an explicit duration: regular .16s on ease-out-quad.
      Tailwind's symmetric default curve is retired. */
   --default-transition-duration: 160ms;
@@ -346,31 +346,51 @@ html.js [data-reveal].is-in {
   animation: reveal 0.7s var(--ease-out-expo) both;
 }
 
-/* Marquee: the name across a full-width strip, moved by the scroll itself (view timeline),
-   never by a clock. At rest it stands still; where view timelines are unsupported it is a
-   static strip. */
+/* Marquee: the name in display type across the foot of the hero (Marquee.astro), part of
+   the first screen (revised 2026-11-19 after staging; it stood still below the fold before).
+   Two motions: the track drifts left on a clock, 50 % of its width (one of its two identical
+   copies) per cycle, so the loop has no seam; the wrapper is pushed a further 20 vw left by
+   the first viewport of scroll (scroll timeline), so scrolling visibly speeds the name up.
+   `overflow: clip`, not hidden: a hidden overflow makes the strip a scroll container and a
+   view timeline inside it would measure the strip's own, never-changing scroll (the staging
+   bug). Static under reduced motion. */
 .marquee {
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  overflow: clip;
   white-space: nowrap;
-  border-block: 1px solid var(--color-hairline);
+}
+
+.marquee-push {
+  display: flex;
+  animation: marquee-push linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 100vh;
 }
 
 .marquee-track {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.5rem;
+  display: flex;
+  width: max-content;
   will-change: transform;
-  animation: marquee linear both;
-  animation-timeline: view();
-  animation-range: entry 0% exit 100%;
+  animation: marquee-drift 40s linear infinite;
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
+.marquee-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding-right: 0.3em;
+}
+
+@keyframes marquee-drift {
   to {
-    transform: translateX(-30%);
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-push {
+  to {
+    transform: translateX(-20vw);
   }
 }
 
@@ -391,37 +411,55 @@ html.js [data-reveal].is-in {
 
 
 /* ── Page transition (Astro ClientRouter) ──────── */
-/* A level-0 panel covers from the bottom over 0.4 s on ease-in-quart (the old page is
-   clipped upward over the dark backdrop), then the new page rises and fades in over 0.5 s on
-   ease-out-quint. Keyframe names are referenced from BaseLayout's transition:animate. To be
-   judged on staging (Luis, 2026-11-09). */
+/* Page transition (BaseLayout.astro, Choreography): a level-0 curtain with the destination's
+   name rises from below over 0.65 s on ease-in-out-quart, holds while the label fades in,
+   then lifts away upwards over 0.7 s, both edges curved by the two pseudo-elements (the
+   dennissnellenberg.com model; revised 2026-11-19 after staging: the plain cover-and-reveal
+   was too quick and said nothing about where one had arrived). The movement itself is driven
+   by the Web Animations API in BaseLayout's script; at rest the curtain waits below the
+   viewport. The root view transition has no animation of its own (transition:animate="none"),
+   the swap happens behind the curtain. */
 ::view-transition {
   background-color: var(--color-bg-0);
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  mix-blend-mode: normal;
+.vt-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-bg-0);
+  translate: 0 calc(100% + 12vh);
+  pointer-events: none;
 }
 
-@keyframes vt-cover {
-  from {
-    clip-path: inset(0 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 100% 0);
-  }
+.vt-curtain[data-active] {
+  pointer-events: auto;
 }
 
-@keyframes vt-reveal {
-  from {
-    opacity: 0;
-    translate: 0 24px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
+.vt-curtain::before,
+.vt-curtain::after {
+  content: '';
+  position: absolute;
+  right: -5vw;
+  left: -5vw;
+  height: 12vh;
+  background-color: inherit;
+}
+
+.vt-curtain::before {
+  bottom: 100%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.vt-curtain::after {
+  top: 100%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.vt-label {
+  opacity: 0;
 }
 
 
@@ -447,6 +485,7 @@ html.js [data-reveal].is-in {
   }
 
   .marquee-track,
+  .marquee-push,
   .hero-cue-line {
     animation: none;
   }

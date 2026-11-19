@@ -309,7 +309,7 @@ Sources, all measured (see `design-refs/output/*/NOTES.md`):
   named speeds and eases, a tokenised z-index stack, non-standard Inter weight stops
   (510, 590), and the scrolled-header recipe. Architecture only; the values are ours.
 - **dennissnellenberg.com** gives the page choreography (entrance stagger, scroll
-  reveals, a short cover-and-reveal page transition, the scrolling name) and the
+  reveals, a curtain page transition that names the destination, the scrolling name) and the
   hairline discipline: two grounds, one accent, borders as the text colour at low alpha.
 - **nateherk.com** gives the ambient layer (Paper Shaders Fluted Glass, recoloured for a
   dark ground and tuned down), the ease-out temperament, soft stacked shadows and
@@ -458,7 +458,7 @@ and the ambient glass. Shadows are rare.
 - **6 px** on buttons, inputs, inline code and the wordmark's inner box.
 - **8 px** on code blocks and project rows.
 - **12 px** on cards and media tiles; **16 px** on the search modal and popovers.
-- **Full** on tags and the marquee dots. No circles elsewhere.
+- **Full** on tags, the marquee dots and the dot before the page-transition label. No circles elsewhere.
 - Hairlines are 1 px. The wordmark border is 2.5 px (3 px from `xs`), the one thick
   stroke on the site.
 
@@ -487,17 +487,23 @@ lower half. Eyebrow in caption type at text-tertiary (name and city, e.g. "Luis 
 sentence in body-lg at text-secondary under it; no button (the booking section follows).
 The three target groups leave the hero and become the first section below it ("What I
 do"), which is where Dennis puts his description too. A small scroll cue at the bottom
-right in caption type. Copy is drafted outside this file (copy.ts / web-presence.md).
+right of the text in caption type. The foot of the screen, about two sevenths of the
+viewport (`clamp(8rem, 28svh, 16rem)`), is the name marquee (revised 2026-11-19 after
+staging: Luis wants the name inside the first screen as on dennissnellenberg.com). Copy
+is drafted outside this file (copy.ts / web-presence.md).
 
-**Marquee.** The name in display type at text-primary, repeated across a full-width
-strip with a 6 px quaternary dot between repeats. **Scroll-driven, not ambient:** at
-rest it stands still; while the page scrolls it moves at a velocity proportional to
-scroll speed in the scroll direction and eases back to rest on ease-out-quint. This
-keeps Dennis's gesture without a second always-moving layer, which is the nausea risk
-Luis named. It sits directly under the hero, after the ambient layer has been masked
-back to level 0, as the seam into the first level-1 section. Paused entirely under
-reduced motion. Mobile: same, at the clamped display size. If the page still feels
-busy on staging, this is the element to cut, not the ambient layer.
+**Marquee.** The name in display type, `clamp(3.5rem, 11vw, 10rem)` at text-primary,
+repeated across the foot of the hero with a quaternary dot (0.08 em) between repeats; two
+identical copies of the strip so a −50 % translation loops without a seam. Two motions
+(revised 2026-11-19 after staging, where the scroll-only version stood still): the track
+drifts left on a clock, one copy per 40 s (≈ 90 px/s on desktop), and the first viewport
+of scroll pushes the strip a further 20 vw left (CSS scroll timeline), so scrolling
+visibly speeds it up. The ambient layer is masked out before the foot of the hero, so
+the name moves over plain level 0, never over the moving loop. The strip is
+`overflow: clip`, not hidden: a hidden overflow is a scroll container and a view
+timeline inside it measures the strip's own, never-changing scroll (the staging bug).
+Static under reduced motion. Mobile: same, at the clamped size. If the page feels busy,
+the drift goes first, then the strip, never the ambient layer.
 
 **Card.** Level 1, primary hairline, 12 px radius, 24 px padding, title in title-3,
 body in body at text-secondary. Hover: border to secondary, ground to level 2, 0.16 s.
@@ -528,11 +534,13 @@ settles; everything that enters arrives and settles; the few things that leave e
 
 - Speeds: `quick .1s` (colour on links, focus rings), `regular .16s` (buttons, cards,
   rows, nav), `slow .25s` (header fill, menu open), `reveal .7s` (sections entering on
-  scroll), `entrance 1s` (hero and page load). Nothing else.
+  scroll), `entrance 1s` (hero and page load), `curtain .65s / .7s` (the page-transition
+  curtain in and out), `drift 40s` (one marquee cycle). Nothing else.
 - Curves: `ease-out-quint cubic-bezier(.23,1,.32,1)` for anything that moves or fades;
   `ease-out-quad cubic-bezier(.25,.46,.45,.94)` for colour-only changes;
-  `ease-out-expo cubic-bezier(.16,1,.3,1)` for entrances; `ease-in-quart
-  cubic-bezier(.895,.03,.685,.22)` for the one exit (the page-transition cover).
+  `ease-out-expo cubic-bezier(.16,1,.3,1)` for entrances; `ease-in-out-quart
+  cubic-bezier(.76,0,.24,1)` for the page-transition curtain only (Dennis's curve: the
+  curtain both arrives and leaves). `ease-in-quart` is retired with the cover.
   Tailwind's default `cubic-bezier(.4,0,.2,1)` is retired.
 - `prefers-reduced-motion`: keep opacity fades, drop every translation, stop the
   marquee and the glass. Fewer and gentler, not off.
@@ -547,12 +555,16 @@ settles; everything that enters arrives and settles; the few things that leave e
   fade over 0.7 s on ease-out-expo when the section is 10 % into the viewport, once.
   Native CSS scroll-driven animation or one IntersectionObserver; no scroll library,
   no smooth-scroll hijack.
-- **Page transition.** View Transitions API (Astro's `<ClientRouter>`): a level-0 panel
-  covers from the bottom over 0.4 s on ease-in-quart, the new page reveals over 0.5 s on
-  ease-out-quint. No page name on the panel, no curved edge in this draft; total under a
-  second so a prospect reaching for the pricing is never kept waiting. **To be judged on
-  the staging build** (Luis, 2026-11-09): build as drafted, decide after seeing it.
-- **Marquee** as specified above; moves only with scroll.
+- **Page transition.** Astro's `<ClientRouter>` with a curtain (the dennissnellenberg.com
+  model, adopted 2026-11-19 after the plain cover-and-reveal was judged too quick and
+  mute on staging): a level-0 curtain with curved top and bottom edges rises from below
+  over 0.65 s on ease-in-out-quart while the next page loads; the destination's name
+  (Home, Services, Projects, …, else the page's H1) fades in with a 6 px accent dot and
+  holds 0.25 s; the curtain lifts away upwards over 0.7 s and the hero entrances start
+  again behind it. About two seconds in all. The root view transition has no animation
+  of its own; the swap happens behind the curtain. Contact and the footer links load
+  fully (Turnstile), without a curtain. Skipped under reduced motion.
+- **Marquee** as specified above: a slow drift, sped up by the first viewport of scroll.
 - **Ambient layer** as specified above; a video loop, or the live shader as fallback.
 - **Not adopted:** magnetic buttons, Locomotive-style smooth scroll, the spinning-globe
   and loader animations, Linear's dot plot.
@@ -583,15 +595,16 @@ dennissnellenberg.com's structure in linear.app's palette.
 
 Implemented 2026-11-18 (branch `design-v3`): tokens in `global.css` with contextual
 `fg-*`, `line*` and `surface*` utilities set per band; `Hero.astro` + `Marquee.astro`;
-fixed header with the scroll-driven fill; `ClientRouter` with the cover-and-reveal
-transition; scroll reveals; the ambient loop rendered offline (see Elevation & Depth).
+fixed header with the scroll-driven fill; `ClientRouter` with the curtain transition
+(2026-11-19); scroll reveals; the ambient loop rendered offline (see Elevation & Depth).
 
 Still open:
 
 1. **Hero copy:** the role line and the sentence in `copy.ts` are proposals (EN
    "Freelance web developer & automation engineer", DE "Freiberuflicher Web- &
    Automatisierungsentwickler"); Luis decides, then web-presence.md follows.
-2. **Page transition and marquee:** judged on staging. If the page feels busy, the
-   marquee goes first, not the ambient layer.
+2. **Page transition and marquee:** judged on staging 2026-11-19. Luis liked the levels
+   and the transition, wanted the name in the first screen, the marquee moving and a
+   slower transition that names the destination; all three are in. Second look pending.
 3. **Portrait:** not needed for this hero. When a photo exists it goes on /about, as v2
    already places it.

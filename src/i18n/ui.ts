@@ -10,6 +10,8 @@ export const DEFAULT_LANG: Lang = 'en';
 
 export interface UiStrings {
   nav: {
+    /** The home page, named only by the page-transition curtain. */
+    home: string;
     services: string;
     projects: string;
     articles: string;
@@ -42,6 +44,7 @@ export interface UiStrings {
 
 const en: UiStrings = {
   nav: {
+    home: 'Home',
     services: 'Services',
     projects: 'Projects',
     articles: 'Articles',
@@ -71,6 +74,7 @@ const en: UiStrings = {
 
 const de: UiStrings = {
   nav: {
+    home: 'Start',
     services: 'Leistungen',
     projects: 'Projekte',
     articles: 'Artikel',
