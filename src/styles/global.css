@@ -348,8 +348,9 @@ html.js [data-reveal].is-in {
 
 /* Marquee: the name in display type across the foot of the hero (Marquee.astro), part of
    the first screen (revised 2026-11-19 after staging; it stood still below the fold before).
-   Two motions: the track drifts left on a clock, 50 % of its width (one of its two identical
-   copies) per cycle, so the loop has no seam; the wrapper is pushed a further 20 vw left by
+   The type is 18vw, so the name is a little wider than the screen and never reads twice at
+   once (Luis, 2026-11-19). Two motions: the track drifts left on a clock, 50 % of its width
+   (one of its two identical copies) per cycle, so the loop has no seam; the wrapper is pushed a further 20 vw left by
    the first viewport of scroll (scroll timeline), so scrolling visibly speeds the name up.
    `overflow: clip`, not hidden: a hidden overflow makes the strip a scroll container and a
    view timeline inside it would measure the strip's own, never-changing scroll (the staging
@@ -378,8 +379,8 @@ html.js [data-reveal].is-in {
 .marquee-copy {
   display: flex;
   align-items: center;
-  gap: 0.3em;
-  padding-right: 0.3em;
+  gap: 0.25em;
+  padding-right: 0.25em;
 }
 
 @keyframes marquee-drift {

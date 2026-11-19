@@ -196,10 +196,8 @@ components:
     backgroundColor: "{colors.bg-level-0}"
     textColor: "{colors.text-primary}"
     typography: "{typography.display}"
-  marquee-dot:
-    backgroundColor: "{colors.text-quaternary}"
-    rounded: "{rounded.full}"
-    size: 6px
+  marquee-dash:
+    textColor: "{colors.text-quaternary}"
   section:
     backgroundColor: "{colors.bg-level-1}"
     textColor: "{colors.text-secondary}"
@@ -340,7 +338,7 @@ The palette is black, five greys and one blue.
   popover or the mobile menu. Never skip a level; never put level 0 on level 1.
 - **Text, primary to quaternary (#F7F8F8, #A3A3A3, #8A8F98, #62666D):** headings and
   links are primary; body is secondary; metadata, dates and captions are tertiary;
-  quaternary is decoration (marquee dots, disabled states) and is not for reading.
+  quaternary is decoration (the marquee dash, disabled states) and is not for reading.
   Contrast on level 0: 18.6, 7.9, 6.1 and 3.4 to one (measured; quaternary fails AA for text).
 - **Borders (white at 8 %, 14 %, 22 %):** every rule on the site is a hairline of the
   text colour at low alpha. Primary separates rows and outlines resting cards. Secondary
@@ -458,7 +456,7 @@ and the ambient glass. Shadows are rare.
 - **6 px** on buttons, inputs, inline code and the wordmark's inner box.
 - **8 px** on code blocks and project rows.
 - **12 px** on cards and media tiles; **16 px** on the search modal and popovers.
-- **Full** on tags, the marquee dots and the dot before the page-transition label. No circles elsewhere.
+- **Full** on tags and the dot before the page-transition label. No circles elsewhere.
 - Hairlines are 1 px. The wordmark border is 2.5 px (3 px from `xs`), the one thick
   stroke on the site.
 
@@ -488,13 +486,17 @@ sentence in body-lg at text-secondary under it; no button (the booking section f
 The three target groups leave the hero and become the first section below it ("What I
 do"), which is where Dennis puts his description too. A small scroll cue at the bottom
 right of the text in caption type. The foot of the screen, about two sevenths of the
-viewport (`clamp(8rem, 28svh, 16rem)`), is the name marquee (revised 2026-11-19 after
+viewport (`min-height: 28svh`, more on wide screens), is the name marquee (revised 2026-11-19 after
 staging: Luis wants the name inside the first screen as on dennissnellenberg.com). Copy
 is drafted outside this file (copy.ts / web-presence.md).
 
-**Marquee.** The name in display type, `clamp(3.5rem, 11vw, 10rem)` at text-primary,
-repeated across the foot of the hero with a quaternary dot (0.08 em) between repeats; two
-identical copies of the strip so a −50 % translation loops without a seam. Two motions
+**Marquee.** The name in display weight at `18vw`, text-primary, across the foot of the
+hero: at that size "Luis Gordon" is a little wider than the screen, so the name never
+reads twice in one view (Luis, second staging round 2026-11-19: several repeats on one
+screen looked like a placeholder; Dennis's name is longer and set larger). Repeats are
+separated by an en dash at text-quaternary with 0.25 em of air on both sides, Dennis's
+hyphen; two identical copies of the strip so a −50 % translation loops without a seam.
+The strip is at least 28 svh tall and grows with the type on wide screens. Two motions
 (revised 2026-11-19 after staging, where the scroll-only version stood still): the track
 drifts left on a clock, one copy per 40 s (≈ 90 px/s on desktop), and the first viewport
 of scroll pushes the strip a further 20 vw left (CSS scroll timeline), so scrolling

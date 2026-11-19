@@ -3,8 +3,9 @@
 // full viewport on level 0 over the ambient loop. Two rows: the text, left-aligned and
 // sitting low (eyebrow in caption type, the role line as H1 in display type, one sentence,
 // no button: the booking band is the call to action, a scroll cue bottom right), then the
-// name marquee across the foot of the screen, about two sevenths of the viewport, as on
-// dennissnellenberg.com (revised 2026-11-19: it used to follow below the fold). The ambient
+// name marquee across the foot of the screen, as on dennissnellenberg.com (revised 2026-11-19:
+// it used to follow below the fold). The strip is at least two sevenths of the viewport and
+// grows with its 18vw type on wide screens. The ambient
 // layer is masked out towards the foot, so the marquee moves over plain level 0.
 // Not a Band: the section is the intro band itself (check-design.mjs rule 7).
 // Ambient layer, linear.app/intake recipe: the poster shows at once (and alone under
@@ -43,7 +44,7 @@ const hero = copy.home.hero;
         <span class="hero-cue-line block h-8 w-px bg-fg-2"></span>
       </p>
     </div>
-    <Marquee text={LEGAL_NAME} class="hero-rise [--i:4] relative z-10 min-h-[clamp(8rem,28svh,16rem)]" />
+    <Marquee text={LEGAL_NAME} class="hero-rise [--i:4] relative z-10 min-h-[28svh]" />
   </div>
 </section>
 
