@@ -348,8 +348,7 @@ html.js [data-reveal].is-in {
 
 /* Marquee: the name in display type across the foot of the hero (Marquee.astro), part of
    the first screen (revised 2026-11-19 after staging; it stood still below the fold before).
-   The full name at 12vw, weight 450, is a little wider than the screen and never reads twice
-   at once (Luis, 2026-11-20). Two motions, both to the right as on dennissnellenberg.com:
+   12vw at weight 450 with an em dash between repeats, Dennis's measure (2026-11-20). Two motions, both to the right as on dennissnellenberg.com:
    the track drifts 50 % of its width (one of its two identical copies) per cycle, so the
    loop has no seam; the wrapper starts 20 vw to the left and is pushed back to 0 by the
    first viewport of scroll (scroll timeline), so scrolling visibly speeds the name up.
@@ -380,8 +379,8 @@ html.js [data-reveal].is-in {
 .marquee-copy {
   display: flex;
   align-items: center;
-  gap: 0.25em;
-  padding-right: 0.25em;
+  gap: 0.2em;
+  padding-right: 0.2em;
 }
 
 @keyframes marquee-drift {

@@ -1,15 +1,13 @@
 ---
-// Marquee — the name in display type across the foot of the hero (DESIGN.md v3, Components ›
-// Marquee, revised 2026-11-19 after staging): part of the first screen, as on
-// dennissnellenberg.com, measured there: 288 px at 1905 px wide (15 vw) at weight 450, the
-// name followed by a hyphen with a space on either side. Here 12vw at weight 450 (Luis,
-// 2026-11-20: the semibold 18vw version read as overbearing), the full name "Luis William
-// Gordon" a little wider than the screen so it never reads twice in one view, and an en dash
-// in the name's colour as the hyphen. Two identical copies of the strip let a 50 %
-// translation loop without a seam. It drifts to the right, as Dennis's does. Two motions, both in global.css: the track drifts left on a clock
-// (`marquee-drift`), the wrapper is pushed further left by the first viewport of scroll
-// (`marquee-push`, scroll timeline). Static under reduced motion. Decorative: aria-hidden, the
-// hero eyebrow carries the name.
+// Marquee — the name in display size across the foot of the hero (DESIGN.md v3, Components ›
+// Marquee, revised 2026-11-19/20 after staging): part of the first screen, as on
+// dennissnellenberg.com, measured there at 1280 × 800 on 2026-11-20: 192 px (15 vw), weight
+// 450, tracking normal, an em dash (1 em wide) with 0.2 em of air on either side as the
+// separator. Here 12vw at weight 450 (Luis: the semibold 18vw version read as overbearing),
+// the same em dash in the name's colour, and 0.2 em of air. The short name does read more
+// than once per screen; Luis prefers that to padding it out (the middle name was tried and
+// dropped). Two identical copies of the strip let a 50 % translation loop without a seam.
+// It drifts to the right, as Dennis's does.
 interface Props {
   text: string;
   class?: string;
@@ -28,7 +26,7 @@ const repeats = Array.from({ length: 3 });
           {repeats.map(() => (
             <>
               <span>{text}</span>
-              <span class="marquee-dash">–</span>
+              <span class="marquee-dash">—</span>
             </>
           ))}
         </div>

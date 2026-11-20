@@ -489,18 +489,21 @@ sentence in body-lg at text-secondary under it; no button (the booking section f
 The three target groups leave the hero and become the first section below it ("What I
 do"), which is where Dennis puts his description too. A small scroll cue at the bottom
 right of the text in caption type. The foot of the screen, about two sevenths of the
-viewport (`min-height: 28svh`, more on wide screens), is the name marquee (revised 2026-11-19 after
+viewport (the last 30 svh from `sm`, 24 svh on phones), is the name marquee (revised 2026-11-19 after
 staging: Luis wants the name inside the first screen as on dennissnellenberg.com). Copy
 is drafted outside this file (copy.ts / web-presence.md).
 
-**Marquee.** The full name, "Luis William Gordon", at `12vw` and weight 450 (the
-display weight 590 at 18 vw read as overbearing, Luis 2026-11-20; dennissnellenberg.com
-measures 15 vw at 450), text-primary, tracking −0.01em, across the foot of the hero: at
-that size the name is a little wider than the screen, so it never reads twice in one
-view, which Dennis's name manages by being long. Repeats are separated by an en dash in
-the name's colour with 0.25 em of air on both sides, Dennis's hyphen; two identical
-copies of the strip so a 50 % translation loops without a seam. The strip is at least
-28 svh tall. The name moves to the right, as Dennis's does.
+**Marquee.** The name at `12vw` and weight 450, text-primary, tracking −0.01em, across
+the foot of the hero. Measured on dennissnellenberg.com at 1280 × 800 (2026-11-20): 192 px
+(15 vw), weight 450, tracking normal, the repeats separated by an **em dash** (1 em wide)
+with 0.2 em of air on either side, the name's top edge at 70 % of the viewport. Ours
+follows that at the smaller size: the same em dash in the name's colour, 0.2 em of air,
+and from `sm` the strip is the last 30 svh with the name at its top edge, so air remains
+below it; on phones it is centred in the last 24 svh. The short name reads more than
+once per screen; Luis prefers that to padding it out (the middle name was tried on
+2026-11-20 and dropped; the display weight at 18 vw read as overbearing). Two identical
+copies of the strip so a 50 % translation loops without a seam. The name moves to the
+right, as Dennis's does.
 
 **Card.** Level 1, primary hairline, 12 px radius, 24 px padding, title in title-3,
 body in body at text-secondary. Hover: border to secondary, ground to level 2, 0.16 s.

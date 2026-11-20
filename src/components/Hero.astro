@@ -4,15 +4,16 @@
 // sitting low (eyebrow in caption type, the role line as H1 in display type, one sentence,
 // no button: the booking band is the call to action, a scroll cue bottom right), then the
 // name marquee across the foot of the screen, as on dennissnellenberg.com (revised 2026-11-19:
-// it used to follow below the fold). The strip is at least two sevenths of the viewport and
-// grows with its 18vw type on wide screens. The ambient
+// it used to follow below the fold). From sm the strip is the last 30 svh with the name at
+// its top edge, so the name starts at 70 % of the viewport as Dennis's does (measured
+// 2026-11-20) and air remains below it; on phones it is centred in the last 24 svh. The ambient
 // layer is masked out towards the foot, so the marquee moves over plain level 0.
 // Not a Band: the section is the intro band itself (check-design.mjs rule 7).
 // Ambient layer, linear.app/intake recipe: the poster shows at once (and alone under
 // reduced motion), the video fades in over 1 s once it can play. The files are rendered
 // offline from the Paper Shaders warp shader (design-refs/tools/ambient); no shader runs here.
 import Marquee from './Marquee.astro';
-import { LEGAL_NAME, MARQUEE_NAME } from '../lib/constants';
+import { LEGAL_NAME } from '../lib/constants';
 import { c } from '../i18n/copy';
 import type { Lang } from '../i18n/ui';
 
@@ -44,7 +45,7 @@ const hero = copy.home.hero;
         <span class="hero-cue-line block h-8 w-px bg-fg-2"></span>
       </p>
     </div>
-    <Marquee text={MARQUEE_NAME} class="hero-rise [--i:4] relative z-10 min-h-[28svh]" />
+    <Marquee text={LEGAL_NAME} class="hero-rise [--i:4] relative z-10 min-h-[24svh] items-center sm:min-h-[30svh] sm:items-start" />
   </div>
 </section>
 
