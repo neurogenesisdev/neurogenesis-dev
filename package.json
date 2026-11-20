@@ -13,8 +13,8 @@
     "lint:content": "tsx scripts/lint-content.ts",
     "publish:vault": "tsx scripts/publish-from-vault.ts",
     "check": "astro check",
-    "deploy:staging": "npm run build && wrangler pages deploy dist --project-name neurogenesis-dev --branch staging",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name neurogenesis-dev --branch main"
+    "deploy:staging": "bash scripts/deploy.sh staging",
+    "deploy": "bash scripts/deploy.sh production"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
