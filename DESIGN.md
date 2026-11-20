@@ -198,6 +198,9 @@ components:
     typography: "{typography.display}"
   marquee-dash:
     textColor: "{colors.text-primary}"
+  scroll-cue:
+    textColor: "{colors.text-quaternary}"
+    typography: "{typography.caption}"
   section:
     backgroundColor: "{colors.bg-level-1}"
     textColor: "{colors.text-secondary}"
