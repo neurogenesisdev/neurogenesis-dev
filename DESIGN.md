@@ -197,7 +197,7 @@ components:
     textColor: "{colors.text-primary}"
     typography: "{typography.display}"
   marquee-dash:
-    textColor: "{colors.text-quaternary}"
+    textColor: "{colors.text-primary}"
   section:
     backgroundColor: "{colors.bg-level-1}"
     textColor: "{colors.text-secondary}"
@@ -338,7 +338,7 @@ The palette is black, five greys and one blue.
   popover or the mobile menu. Never skip a level; never put level 0 on level 1.
 - **Text, primary to quaternary (#F7F8F8, #A3A3A3, #8A8F98, #62666D):** headings and
   links are primary; body is secondary; metadata, dates and captions are tertiary;
-  quaternary is decoration (the marquee dash, disabled states) and is not for reading.
+  quaternary is decoration (disabled states, the scroll cue) and is not for reading.
   Contrast on level 0: 18.6, 7.9, 6.1 and 3.4 to one (measured; quaternary fails AA for text).
 - **Borders (white at 8 %, 14 %, 22 %):** every rule on the site is a hairline of the
   text colour at low alpha. Primary separates rows and outlines resting cards. Secondary
@@ -490,22 +490,14 @@ viewport (`min-height: 28svh`, more on wide screens), is the name marquee (revis
 staging: Luis wants the name inside the first screen as on dennissnellenberg.com). Copy
 is drafted outside this file (copy.ts / web-presence.md).
 
-**Marquee.** The name in display weight at `18vw`, text-primary, across the foot of the
-hero: at that size "Luis Gordon" is a little wider than the screen, so the name never
-reads twice in one view (Luis, second staging round 2026-11-19: several repeats on one
-screen looked like a placeholder; Dennis's name is longer and set larger). Repeats are
-separated by an en dash at text-quaternary with 0.25 em of air on both sides, Dennis's
-hyphen; two identical copies of the strip so a −50 % translation loops without a seam.
-The strip is at least 28 svh tall and grows with the type on wide screens. Two motions
-(revised 2026-11-19 after staging, where the scroll-only version stood still): the track
-drifts left on a clock, one copy per 40 s (≈ 90 px/s on desktop), and the first viewport
-of scroll pushes the strip a further 20 vw left (CSS scroll timeline), so scrolling
-visibly speeds it up. The ambient layer is masked out before the foot of the hero, so
-the name moves over plain level 0, never over the moving loop. The strip is
-`overflow: clip`, not hidden: a hidden overflow is a scroll container and a view
-timeline inside it measures the strip's own, never-changing scroll (the staging bug).
-Static under reduced motion. Mobile: same, at the clamped size. If the page feels busy,
-the drift goes first, then the strip, never the ambient layer.
+**Marquee.** The full name, "Luis William Gordon", at `12vw` and weight 450 (the
+display weight 590 at 18 vw read as overbearing, Luis 2026-11-20; dennissnellenberg.com
+measures 15 vw at 450), text-primary, tracking −0.01em, across the foot of the hero: at
+that size the name is a little wider than the screen, so it never reads twice in one
+view, which Dennis's name manages by being long. Repeats are separated by an en dash in
+the name's colour with 0.25 em of air on both sides, Dennis's hyphen; two identical
+copies of the strip so a 50 % translation loops without a seam. The strip is at least
+28 svh tall. The name moves to the right, as Dennis's does.
 
 **Card.** Level 1, primary hairline, 12 px radius, 24 px padding, title in title-3,
 body in body at text-secondary. Hover: border to secondary, ground to level 2, 0.16 s.

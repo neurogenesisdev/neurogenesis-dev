@@ -82,6 +82,12 @@ export const TURNSTILE_SITE_KEY: string =
   import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000BB';
 export const BOOKING_URL = 'https://cal.com/luiswg-neurogenesis';
 export const LEGAL_NAME = 'Luis Gordon';
+/**
+ * The name in the hero marquee (Marquee.astro). With the middle name it is as long as
+ * "Dennis Snellenberg -", so at the marquee's size it never reads twice on one screen
+ * (Luis, 2026-11-20). Legal texts and the eyebrow keep LEGAL_NAME.
+ */
+export const MARQUEE_NAME = 'Luis William Gordon';
 export const LEGAL_ADDRESS = ['Am Poloplatz 8', '60528 Frankfurt am Main', 'Deutschland'] as const;
 /**
  * "Stand" of the Impressum, shown in its intro line. The text lives in ImpressumPage.astro and

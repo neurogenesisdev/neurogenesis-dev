@@ -12,7 +12,7 @@
 // reduced motion), the video fades in over 1 s once it can play. The files are rendered
 // offline from the Paper Shaders warp shader (design-refs/tools/ambient); no shader runs here.
 import Marquee from './Marquee.astro';
-import { LEGAL_NAME } from '../lib/constants';
+import { LEGAL_NAME, MARQUEE_NAME } from '../lib/constants';
 import { c } from '../i18n/copy';
 import type { Lang } from '../i18n/ui';
 
@@ -44,7 +44,7 @@ const hero = copy.home.hero;
         <span class="hero-cue-line block h-8 w-px bg-fg-2"></span>
       </p>
     </div>
-    <Marquee text={LEGAL_NAME} class="hero-rise [--i:4] relative z-10 min-h-[28svh]" />
+    <Marquee text={MARQUEE_NAME} class="hero-rise [--i:4] relative z-10 min-h-[28svh]" />
   </div>
 </section>
 
