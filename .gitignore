@@ -57,3 +57,12 @@ public/og/
 # Sandbox artefacts
 **/.mcp.json
 .shots/
+
+# Project notes, design references and agent tooling live in the private
+# neurogenesis-dev-notes repository (linked into the working copy locally)
+/neurogenesis-dev
+/references
+/docs
+/tools/mem0-ingest
+/tools/plan-review
+/tools/vault-retrieval

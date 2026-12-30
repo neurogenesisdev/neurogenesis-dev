@@ -32,10 +32,9 @@ content/         articles and project pages (MDX)
 functions/       Cloudflare Pages Function for the contact form
 scripts/         build-time generators, linters, deploy script
 .github/         deploy and scheduled publishing workflows
-neurogenesis-dev/  project notes: requirements, decisions, plans, session logs
 ```
 
-The `neurogenesis-dev/` folder is the working record of how the site was built with coding agents: requirements, specifications, decisions and session logs. The `.claude/` folder holds the agent rules, commands and hooks used for that.
+The `.claude/` folder and `CLAUDE.md` hold the rules, commands and hooks for the coding agents I build with. Planning notes, session logs and design references are kept in a separate private repository.
 
 ## Run it
 
